@@ -11,6 +11,8 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error" && !/youtube|favicon/i.test(m.text())) errors.push(m.text()); });
   await page.route(/youtube/, r => r.fulfill({ status: 200, contentType: "text/html", body: "<html><body>video</body></html>" }));
+  // Never talk to the real bot from tests.
+  await page.route("**/js/config.js", r => r.fulfill({ contentType: "text/javascript", body: 'export const API = ""; export const BOT = "";' }));
 });
 test.afterEach(() => { expect(errors, "console errors").toEqual([]); });
 
@@ -21,7 +23,14 @@ const mode = () => {
 };
 async function press(loc) {
   await loc.scrollIntoViewIfNeeded();
-  if (test.info().project.use.hasTouch) await loc.tap(); else await loc.click();
+  if (mode() === "touch") {
+    // Same CDP touch channel as the drags: mixing it with Playwright's tap() drops taps on CI.
+    await expect(loc).toBeEnabled();
+    const b = await loc.boundingBox();
+    const p = center(b);
+    await touchPath(loc.page(), p, p, 0);
+  } else if (test.info().project.use.hasTouch) await loc.tap();
+  else await loc.click();
 }
 const center = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 async function inView(page, loc) {
@@ -48,15 +57,19 @@ async function dragTo(page, src, dst) {
   if (process.env.DRAGLOG) console.log(`[drag] ${test.info().project.name}: ${m}`);
   return m;
 }
+const cdpSessions = new WeakMap();
+async function cdpFor(page) {
+  if (!cdpSessions.has(page)) cdpSessions.set(page, await page.context().newCDPSession(page));
+  return cdpSessions.get(page);
+}
 async function touchPath(page, a, b, steps = 12) {
-  const cdp = await page.context().newCDPSession(page);
+  const cdp = await cdpFor(page);
   const pt = p => [{ x: p.x, y: p.y, id: 1 }];
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pt(a) });
   for (let i = 1; i <= steps; i++) {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pt({ x: a.x + (b.x - a.x) * i / steps, y: a.y + (b.y - a.y) * i / steps }) });
   }
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  await cdp.detach();
 }
 async function noHorizontalScroll(page) {
   const o = await page.evaluate(() => {

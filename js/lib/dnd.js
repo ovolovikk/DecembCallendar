@@ -51,7 +51,9 @@ export function dnd(root, { item = ".dnd-item", zone = ".dnd-zone", onDrop, sign
     setTimeout(() => { suppressClick = null; delete d.it.dataset.dragged; }, 400);
     if (cancelled) return;
     const z = zoneAt(e.clientX, e.clientY);
-    if (z) onDrop(d.it, z);
+    // Apply after the gesture ends: onDrop often removes the dragged node, and removing the
+    // touch target before its touchend is dispatched leaves Chrome on Android ignoring the next taps.
+    if (z) setTimeout(() => onDrop(d.it, z), 0);
   };
   addEventListener("pointerup", e => end(e, false), opts);
   addEventListener("pointercancel", e => end(e, true), opts);

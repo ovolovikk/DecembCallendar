@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 export function fakeD1() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(readFileSync(new URL("../schema.sql", import.meta.url), "utf8"));
+  sqlite.exec(readFileSync(new URL("../hack-teacher-pin.sql", import.meta.url), "utf8")); // HACK
   const stmt = (sql, params = []) => ({
     bind: (...p) => stmt(sql, p),
     first: async () => sqlite.prepare(sql).get(...params) ?? null,

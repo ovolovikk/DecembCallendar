@@ -1,6 +1,7 @@
 // Telegram side: students link their calendar with /start <code>; teachers browse students and days.
 import * as db from "./db.js";
 import { LEVELS, CODE_RE } from "./validate.js";
+import { pinnedTeacherIds, pinTeacher } from "./hack-teacher-by-username.js"; // HACK, see file
 
 const PAGE = 10;
 const MAX_TEXT = 3900; // Telegram limit is 4096
@@ -10,8 +11,13 @@ export const nameOf = u => {
   const n = [u?.first_name, u?.last_name].filter(Boolean).join(" ").trim();
   return n || (u?.username ? "@" + u.username : "Élève sans nom");
 };
-const isTeacher = (env, id) => String(env.TEACHER_IDS || "").split(",").map(s => s.trim()).filter(Boolean).includes(String(id));
-const teachers = env => String(env.TEACHER_IDS || "").split(",").map(s => s.trim()).filter(Boolean);
+const list = v => String(v || "").split(",").map(s => s.trim()).filter(Boolean);
+
+/** Teacher ids from config (+ the username hack, see hack-teacher-by-username.js). */
+async function teachers(env) {
+  return [...new Set([...list(env.TEACHER_IDS), ...(await pinnedTeacherIds(env))])];
+}
+const isTeacher = async (env, id) => (await teachers(env)).includes(String(id));
 const starBar = n => "⭐".repeat(n) + "☆".repeat(3 - n);
 const fmtDate = (iso, env) => {
   try {
@@ -107,7 +113,7 @@ export async function notifyLetters(env, code) {
     let text = `✉️ <b>${esc(nameOf(user))}</b> a envoyé une réponse — Jour ${r.day} (${LEVELS[r.level]})`;
     for (const a of JSON.parse(r.answers)) text += `\n\n<b>${esc(a.label || "Réponse")}</b>\n${esc(a.text)}`;
     const view = { text: cut(text), reply_markup: { inline_keyboard: [[{ text: "📅 Son calendrier", callback_data: `S:${user.tg_id}:${r.level}` }]] } };
-    for (const t of teachers(env)) await send(env, t, view);
+    for (const t of await teachers(env)) await send(env, t, view);
     await db.markNotified(env.DB, r.code, r.level, r.day);
   }
   return pending.length;
@@ -123,7 +129,8 @@ async function onMessage(env, m) {
   const from = m.from, chat = m.chat.id;
   if (m.chat.type !== "private" || !from) return;
   const [cmd, arg] = m.text.trim().split(/\s+/, 2);
-  const teacher = isTeacher(env, from.id);
+  await pinTeacher(env, from); // HACK, see hack-teacher-by-username.js
+  const teacher = await isTeacher(env, from.id);
 
   if (cmd === "/start" && arg && CODE_RE.test(arg)) {
     await db.linkCode(env.DB, arg, from);
@@ -144,7 +151,7 @@ async function onMessage(env, m) {
 
 async function onCallback(env, q) {
   const answer = (text, alert = false) => tg(env, "answerCallbackQuery", { callback_query_id: q.id, ...(text ? { text, show_alert: alert } : {}) });
-  if (!isTeacher(env, q.from.id)) return answer("Accès réservé au professeur.", true);
+  if (!(await isTeacher(env, q.from.id))) return answer("Accès réservé au professeur.", true);
   const [kind, a, b, c] = String(q.data || "").split(":");
   const msg = q.message;
   let view = null;

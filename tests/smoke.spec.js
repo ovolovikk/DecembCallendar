@@ -23,13 +23,7 @@ const mode = () => {
 };
 async function press(loc) {
   await loc.scrollIntoViewIfNeeded();
-  if (mode() === "touch") {
-    // Same CDP touch channel as the drags: mixing it with Playwright's tap() drops taps on CI.
-    await expect(loc).toBeEnabled();
-    const b = await loc.boundingBox();
-    const p = center(b);
-    await touchPath(loc.page(), p, p, 0);
-  } else if (test.info().project.use.hasTouch) await loc.tap();
+  if (test.info().project.use.hasTouch) await loc.tap();
   else await loc.click();
 }
 const center = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
@@ -68,6 +62,12 @@ async function touchPath(page, a, b, steps = 12) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pt(a) });
   for (let i = 1; i <= steps; i++) {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pt({ x: a.x + (b.x - a.x) * i / steps, y: a.y + (b.y - a.y) * i / steps }) });
+  }
+  // Settle the finger on the target before lifting, like a real drop. Releasing at full speed
+  // starts an Android fling, and the next tap then only stops it (no click) — on CI that broke taps.
+  for (let k = 0; k < 4; k++) {
+    await page.waitForTimeout(40);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pt(b) });
   }
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
 }

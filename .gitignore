@@ -10,3 +10,5 @@ CONTEXT.md
 DEV.md
 prototype/
 .claude/
+worker/node_modules/
+worker/.wrangler/

@@ -30,7 +30,7 @@ jobs:
         run: node scripts/validate.mjs
 
       - name: Bot worker tests
-        run: node --test worker/test/
+        run: node --test "worker/test/*.test.js"
 
       - name: Install test browsers
         run: |

@@ -6,7 +6,7 @@ workers_dev = true
 [vars]
 ALLOWED_ORIGINS = "https://ovolovikk.github.io"
 TEACHER_IDS = ""
-BOT_USERNAME = ""
+BOT_USERNAME = "avent_francais_bot"
 TIMEZONE = "Europe/Kyiv"
 
 [[d1_databases]]

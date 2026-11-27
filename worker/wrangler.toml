@@ -3,9 +3,12 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
+# Secrets (not in git, set with `npx wrangler secret put NAME`):
+#   BOT_TOKEN, WEBHOOK_SECRET
+#   TEACHER_IDS        comma-separated Telegram ids of teachers
+#   TEACHER_USERNAMES  HACK (костыль): teachers by @username, see src/hack-teacher-by-username.js
 [vars]
 ALLOWED_ORIGINS = "https://ovolovikk.github.io"
-TEACHER_IDS = ""
 BOT_USERNAME = "avent_francais_bot"
 TIMEZONE = "Europe/Kyiv"
 

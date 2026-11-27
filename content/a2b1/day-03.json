@@ -1,0 +1,49 @@
+{
+  "day": 3,
+  "level": "a2b1",
+  "title": "Les marchés de Noël",
+  "review": "Vrai/faux : à vérifier avec la vidéo https://youtu.be/QWRH-nAmtLk (contenu pas encore regardé).",
+  "vocab": ["le chalet", "le vin chaud", "les bredele", "le pain d'épices", "la tarte flambée", "le bretzel", "le stand", "la foule", "les lumières"],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Avant de regarder · Les mots",
+      "intro": "Avant la vidéo, découvre les mots du marché de Noël.",
+      "cards": [
+        { "image": "🛖", "text": "le chalet" },
+        { "image": "🍷", "text": "le vin chaud" },
+        { "image": "🍪", "text": "les bredele" },
+        { "image": "🍯", "text": "le pain d'épices" },
+        { "image": "🍕", "text": "la tarte flambée" },
+        { "image": "🥨", "text": "le bretzel" },
+        { "image": "🏪", "text": "le stand" },
+        { "image": "👥", "text": "la foule" },
+        { "image": "✨", "text": "les lumières" }
+      ]
+    },
+    {
+      "type": "video",
+      "title": "Pendant · La vidéo",
+      "intro": "Regarde la vidéo sur les marchés de Noël.",
+      "youtube": "QWRH-nAmtLk",
+      "videoTitle": "Les marchés de Noël",
+      "watchFor": ["les chalets et les stands", "les lumières", "ce que les gens mangent et boivent"]
+    },
+    {
+      "type": "swipe",
+      "title": "Après · Vrai ou faux ?",
+      "intro": "Glisse la carte à droite si c'est vrai, à gauche si c'est faux. Tu peux aussi utiliser les boutons.",
+      "labels": { "left": "Faux", "right": "Vrai" },
+      "cards": [
+        { "text": "Au marché de Noël, on achète des cadeaux dans des petits chalets en bois.", "answer": true },
+        { "text": "Le vin chaud est une boisson froide.", "answer": false, "explanation": "Il est chaud, avec de la cannelle et de l'orange." },
+        { "text": "Les bredele sont des petits biscuits de Noël d'Alsace.", "answer": true },
+        { "text": "Le bretzel a la forme d'une étoile.", "answer": false, "explanation": "Il a la forme d'un nœud." },
+        { "text": "Le soir, il n'y a pas de lumières au marché.", "answer": false, "explanation": "Le soir, il y a des lumières partout !" },
+        { "text": "Le pain d'épices est fait avec du miel et des épices.", "answer": true },
+        { "text": "La tarte flambée est un dessert au chocolat.", "answer": false, "explanation": "C'est une tarte salée, avec de la crème, des oignons et des lardons." },
+        { "text": "Il y a souvent beaucoup de monde : c'est la foule.", "answer": true }
+      ]
+    }
+  ]
+}

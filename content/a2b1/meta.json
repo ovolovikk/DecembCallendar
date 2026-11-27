@@ -1,0 +1,32 @@
+{
+  "level": "a2b1",
+  "label": "Niveau A2–B1",
+  "year": 2026,
+  "available": [1, 2, 3, 4, 17],
+  "days": {
+    "1": { "title": "Les mots de la météo d'hiver", "emoji": "❄️" },
+    "2": { "title": "Les vêtements d'hiver", "emoji": "🧣" },
+    "3": { "title": "Les marchés de Noël", "emoji": "🎪" },
+    "4": { "title": "Le marché de Strasbourg", "emoji": "🥨" },
+    "5": { "title": "Lettre au Père Noël", "emoji": "✉️" },
+    "6": { "title": "Saint-Nicolas", "emoji": "🍊" },
+    "7": { "title": "Le sapin de Noël", "emoji": "🎄" },
+    "8": { "title": "La maison en fête", "emoji": "🧶" },
+    "9": { "title": "Cadeaux réussis ou ratés ?", "emoji": "🎁" },
+    "10": { "title": "Les chansons de Noël", "emoji": "🎶" },
+    "11": { "title": "Les films de Noël", "emoji": "🎬" },
+    "12": { "title": "Les vacances d'hiver", "emoji": "⛷️" },
+    "13": { "title": "La pub de Noël", "emoji": "📺" },
+    "14": { "title": "Noël dans le monde", "emoji": "🌍" },
+    "15": { "title": "L'ambiance et les émotions", "emoji": "🥰" },
+    "16": { "title": "Souhaiter de bonnes fêtes", "emoji": "💌" },
+    "17": { "title": "Quel type de fêtard es-tu ?", "emoji": "🥳" },
+    "18": { "title": "Une lettre à moi-même", "emoji": "📮" },
+    "19": { "title": "Les mots croisés de Noël", "emoji": "✏️" },
+    "20": { "title": "Le menu du réveillon", "emoji": "🦃" },
+    "21": { "title": "La bûche de Noël", "emoji": "🍰" },
+    "22": { "title": "Les traditions en France", "emoji": "🕯️" },
+    "23": { "title": "Es-tu prêt(e) pour Noël ?", "emoji": "✅" },
+    "24": { "title": "Cinq défis de Noël", "emoji": "🌟" }
+  }
+}

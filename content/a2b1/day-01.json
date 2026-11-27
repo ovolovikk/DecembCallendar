@@ -1,0 +1,73 @@
+{
+  "day": 1,
+  "level": "a2b1",
+  "title": "Les mots de la météo d'hiver",
+  "vocab": ["il neige", "il pleut", "il fait froid", "il fait moins dix degrés", "il gèle", "il y a du vent", "il y a du brouillard", "il y a du soleil", "il y a des nuages", "il y a une tempête de neige"],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Quel temps fait-il en hiver ? Touche la carte pour voir la phrase.",
+      "cards": [
+        { "image": "❄️", "text": "Il neige" },
+        { "image": "🌧️", "text": "Il pleut" },
+        { "image": "🥶", "text": "Il fait froid" },
+        { "image": "🌡️", "text": "Il fait moins dix degrés" },
+        { "image": "🧊", "text": "Il gèle" },
+        { "image": "💨", "text": "Il y a du vent" },
+        { "image": "🌫️", "text": "Il y a du brouillard" },
+        { "image": "☀️", "text": "Il y a du soleil" },
+        { "image": "☁️", "text": "Il y a des nuages" },
+        { "image": "🌨️", "text": "Il y a une tempête de neige" }
+      ]
+    },
+    {
+      "type": "memory",
+      "title": "Étape 2 · Memory",
+      "intro": "Retourne deux cartes et trouve les paires : une phrase et son image.",
+      "count": 6,
+      "pairs": [
+        { "word": "Il neige", "image": "❄️" },
+        { "word": "Il pleut", "image": "🌧️" },
+        { "word": "Il fait froid", "image": "🥶" },
+        { "word": "Il gèle", "image": "🧊" },
+        { "word": "Il y a du vent", "image": "💨" },
+        { "word": "Il y a du brouillard", "image": "🌫️" },
+        { "word": "Il y a du soleil", "image": "☀️" },
+        { "word": "Il y a des nuages", "image": "☁️" }
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 3 · Glisse",
+      "intro": "Glisse chaque phrase sous la bonne image. Tu peux aussi toucher la phrase, puis l'image.",
+      "hint": "« Il gèle » : l'eau devient de la glace.",
+      "pairs": [
+        { "text": "Il neige", "target": "❄️" },
+        { "text": "Il pleut", "target": "🌧️" },
+        { "text": "Il gèle", "target": "🧊" },
+        { "text": "Il y a du vent", "target": "💨" },
+        { "text": "Il y a du soleil", "target": "☀️" },
+        { "text": "Il fait moins dix degrés", "target": "🌡️" }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 4 · Quiz",
+      "intro": "Regarde l'image. Quel temps fait-il ?",
+      "questions": [
+        { "image": "🌧️", "options": ["Il neige", "Il pleut", "Il gèle"], "answer": "Il pleut", "explanation": "Il pleut : il tombe de l'eau.", "hint": "Ce n'est pas blanc, c'est de l'eau." },
+        { "image": "💨", "options": ["Il y a du soleil", "Il fait froid", "Il y a du vent"], "answer": "Il y a du vent", "explanation": "Le vent souffle fort.", "hint": "Les arbres bougent." },
+        { "image": "🌫️", "options": ["Il y a du brouillard", "Il y a des nuages", "Il pleut"], "answer": "Il y a du brouillard", "explanation": "On ne voit pas loin : c'est le brouillard.", "hint": "C'est gris et on ne voit rien." },
+        { "image": "🧊", "options": ["Il neige", "Il gèle", "Il y a du vent"], "answer": "Il gèle", "explanation": "L'eau devient de la glace : il gèle.", "hint": "Pense à la glace." },
+        { "image": "🌨️", "options": ["Il y a une tempête de neige", "Il neige", "Il y a des nuages"], "answer": "Il y a une tempête de neige", "explanation": "Beaucoup de neige et beaucoup de vent !", "hint": "C'est plus fort que « il neige »." }
+      ]
+    },
+    {
+      "type": "poll",
+      "title": "Pour finir",
+      "question": "Quel temps fait-il chez toi aujourd'hui ?",
+      "options": ["❄️ Il neige", "🌧️ Il pleut", "🥶 Il fait froid", "🧊 Il gèle", "💨 Il y a du vent", "🌫️ Il y a du brouillard", "☀️ Il y a du soleil", "☁️ Il y a des nuages", "🌨️ Il y a une tempête de neige"]
+    }
+  ]
+}

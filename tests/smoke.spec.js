@@ -1,0 +1,296 @@
+// Plays days 1–4 end to end like a student, on desktop (mouse), Android (touch) and iPhone (WebKit, taps).
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+const load = (lvl, d) => JSON.parse(readFileSync(new URL(`../content/${lvl}/day-${String(d).padStart(2, "0")}.json`, import.meta.url)));
+const date = d => `2026-12-${String(d).padStart(2, "0")}`;
+
+let errors;
+test.beforeEach(async ({ page }) => {
+  errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  page.on("console", m => { if (m.type() === "error" && !/youtube|favicon/i.test(m.text())) errors.push(m.text()); });
+  await page.route(/youtube/, r => r.fulfill({ status: 200, contentType: "text/html", body: "<html><body>video</body></html>" }));
+});
+test.afterEach(() => { expect(errors, "console errors").toEqual([]); });
+
+/* ---------- input helpers ---------- */
+const mode = () => {
+  const p = test.info().project.name;
+  return p === "desktop" ? "mouse" : p === "android" ? "touch" : "tap";
+};
+async function press(loc) {
+  await loc.scrollIntoViewIfNeeded();
+  if (test.info().project.use.hasTouch) await loc.tap(); else await loc.click();
+}
+const center = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+async function inView(page, loc) {
+  const b = await loc.boundingBox(); const v = page.viewportSize();
+  return b && b.y >= 0 && b.y + b.height <= v.height && b.x >= 0 && b.x + b.width <= v.width;
+}
+/** Drag src onto dst with the project's input; falls back to tap-tap if both aren't on screen. */
+async function dragTo(page, src, dst) {
+  const m = mode();
+  if (m !== "tap") {
+    await dst.scrollIntoViewIfNeeded();
+    if (!(await inView(page, src))) await src.scrollIntoViewIfNeeded();
+  }
+  if (m === "tap" || !(await inView(page, src)) || !(await inView(page, dst))) {
+    if (process.env.DRAGLOG) console.log(`[drag] ${test.info().project.name}: fallback tap`);
+    await press(src); await press(dst); return "tap";
+  }
+  const a = center(await src.boundingBox()), b = center(await dst.boundingBox());
+  if (m === "mouse") {
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    for (let i = 1; i <= 12; i++) await page.mouse.move(a.x + (b.x - a.x) * i / 12, a.y + (b.y - a.y) * i / 12);
+    await page.mouse.up();
+  } else await touchPath(page, a, b);
+  if (process.env.DRAGLOG) console.log(`[drag] ${test.info().project.name}: ${m}`);
+  return m;
+}
+async function touchPath(page, a, b, steps = 12) {
+  const cdp = await page.context().newCDPSession(page);
+  const pt = p => [{ x: p.x, y: p.y, id: 1 }];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pt(a) });
+  for (let i = 1; i <= steps; i++) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pt({ x: a.x + (b.x - a.x) * i / steps, y: a.y + (b.y - a.y) * i / steps }) });
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+}
+async function noHorizontalScroll(page) {
+  const o = await page.evaluate(() => {
+    const s = document.getElementById("sheet");
+    return { doc: document.documentElement.scrollWidth - innerWidth, sheet: s && !document.getElementById("modal").hidden ? s.scrollWidth - s.clientWidth : 0 };
+  });
+  expect(o.doc, "page wider than screen").toBeLessThanOrEqual(1);
+  expect(o.sheet, "task wider than screen").toBeLessThanOrEqual(1);
+}
+const btn = (page, name) => page.locator("#body").getByRole("button", { name, exact: true });
+
+/* ---------- one player per template ---------- */
+const play = {
+  async flip(page, a) {
+    for (let i = 0; i < a.cards.length; i++) {
+      await expect(page.locator("#fc")).toContainText(`${i + 1} / ${a.cards.length}`);
+      await press(page.locator("#card"));
+      await press(btn(page, "Je connais"));
+    }
+  },
+  async memory(page, a) {
+    await expect(page.locator(".tile")).toHaveCount(2 * Math.min(a.count || 6, a.pairs.length));
+    const map = Object.fromEntries(a.pairs.map(p => [p.word, p.image]));
+    const texts = await page.locator(".tile .face.back").allTextContents();
+    for (let i = 0; i < texts.length; i++) {
+      if (!(texts[i] in map)) continue;
+      const j = texts.indexOf(map[texts[i]]);
+      await press(page.locator(".tile").nth(i));
+      await press(page.locator(".tile").nth(j));
+      await expect(page.locator(".tile").nth(i)).toHaveClass(/ok/);
+    }
+  },
+  async drag(page, a) {
+    for (const [k, p] of a.pairs.entries()) {
+      const chip = page.locator(`.tray .chip[data-k="${k}"]`);
+      const zone = page.locator(`.zone[data-k="${k}"]`);
+      await dragTo(page, chip, zone);
+      await expect(page.locator(".zone.filled .slot", { hasText: p.text }).first()).toBeVisible();
+    }
+    await press(btn(page, "Continuer"));
+  },
+  async quiz(page, a) {
+    for (let i = 0; i < a.questions.length; i++) {
+      await expect(page.locator(".intro .k").first()).toContainText(`${i + 1} / ${a.questions.length}`);
+      await noHorizontalScroll(page);
+      await press(page.locator(".opt", { has: page.getByText(a.questions[i].answer, { exact: true }) }));
+      await press(btn(page, i === a.questions.length - 1 ? "Continuer" : "Question suivante"));
+    }
+  },
+  async poll(page) {
+    await press(page.locator(".pick button").first());
+    await press(btn(page, "Continuer"));
+  },
+  async points(page, a) {
+    const pts = page.locator(".pt");
+    for (let i = 0; i < a.points.length; i++) await press(pts.nth(i));
+    await press(btn(page, "Je suis prêt(e) !"));
+    for (let k = 0; k < a.points.length; k++) {
+      const w = await page.locator(".ask strong").textContent();
+      const idx = a.points.findIndex(p => p.word === w);
+      await press(pts.nth(idx));
+      await expect(pts.nth(idx)).toHaveClass(/found/);
+      if (k < a.points.length - 1) await expect(page.locator(".ask strong")).not.toHaveText(w);
+    }
+    await press(btn(page, "Continuer"));
+  },
+  async decor(page, a) {
+    for (let r = 0; r < a.rounds.length; r++) {
+      for (const q of a.rounds[r].require) {
+        if (q.color) await press(page.locator(`.sw[data-c="${q.color}"]`));
+        await dragTo(page, page.locator(`.sticker[data-piece="${q.piece}"]`), page.locator(".decor .scene-wrap"));
+        await expect(page.locator(`.sticker[data-piece="${q.piece}"]`)).toHaveClass(/on/);
+      }
+      await press(btn(page, "Vérifier"));
+      await expect(page.locator(".fb").first()).toContainText("Bravo");
+      await press(btn(page, r === a.rounds.length - 1 ? "Continuer" : "Mission suivante"));
+    }
+  },
+  async video(page) {
+    await expect(page.locator(".video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
+    await press(btn(page, "J'ai regardé la vidéo"));
+  },
+  async swipe(page, a) {
+    for (let i = 0; i < a.cards.length; i++) {
+      await expect(page.locator("#sc")).toHaveText(`${i + 1} / ${a.cards.length}`);
+      const right = a.cards[i].answer;
+      const card = page.locator(".scard");
+      const m = mode();
+      if (m === "tap") await press(page.locator(right ? "#br" : "#bl"));
+      else {
+        const c = center(await card.boundingBox()), to = { x: c.x + (right ? 160 : -160), y: c.y };
+        if (m === "mouse") {
+          await page.mouse.move(c.x, c.y); await page.mouse.down();
+          for (let s = 1; s <= 10; s++) await page.mouse.move(c.x + (to.x - c.x) * s / 10, c.y);
+          await page.mouse.up();
+        } else await touchPath(page, c, to);
+      }
+      await expect(page.locator(".fb").first()).toContainText("✓");
+    }
+    await press(btn(page, "Continuer"));
+  },
+  async highlight(page) {
+    const t = page.locator(".w[data-t]");
+    const n = await t.count();
+    for (let i = 0; i < n; i++) await press(t.nth(i));
+    await press(btn(page, "Continuer"));
+  },
+  async sort(page, a) {
+    for (const it of a.items) {
+      const chip = page.locator(".tray").getByRole("button", { name: it.text, exact: true });
+      const label = a.baskets.find(b => b.id === it.basket).label;
+      await dragTo(page, chip, page.locator(`.basket[data-b="${it.basket}"]`));
+      await expect(chip).toHaveCount(0);
+      void label;
+    }
+    if (a.feedback === "end") await press(btn(page, "Vérifier"));
+    await press(btn(page, "Continuer"));
+  },
+  async tree(page) {
+    for (let i = 0; i < 3; i++) await press(page.locator(".choice").first());
+    await press(btn(page, "Continuer"));
+  },
+};
+
+async function openDay(page, d) {
+  await press(page.locator(`.door[data-day="${d}"]`));
+  await expect(page.locator("#modal")).toBeVisible();
+}
+async function playDay(page, d, level = "a2b1") {
+  const data = load(level, d);
+  await openDay(page, d);
+  for (const [i, a] of data.activities.entries()) {
+    await expect(page.locator(".steps i.done")).toHaveCount(i);
+    await expect(page.locator(".steps i.on")).toHaveCount(1);
+    await expect(page.locator("#body > *").first()).toBeVisible();
+    await noHorizontalScroll(page);
+    await play[a.type](page, a);
+  }
+  await expect(page.locator(".bravo h3")).toHaveText("Bravo !");
+}
+
+/* ---------- tests ---------- */
+test("box: past days open, future days locked", async ({ page }) => {
+  await page.goto(`/?date=${date(2)}`);
+  await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
+  await expect(page.locator('.door[data-day="1"]')).toHaveClass(/available/);
+  await expect(page.locator('.door[data-day="2"]')).toHaveClass(/today/);
+  await expect(page.locator('.door[data-day="3"]')).toHaveClass(/locked/);
+  await noHorizontalScroll(page);
+  await press(page.locator('.door[data-day="3"]'));
+  await expect(page.locator("#toast")).toContainText("Patience ! Cette case s'ouvre le 3 décembre.");
+  await expect(page.locator("#modal")).toBeHidden();
+});
+
+for (const d of [1, 2, 3, 4]) {
+  test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
+    await page.goto(`/?date=${date(d)}`);
+    await playDay(page, d);
+    await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "3 étoiles sur 3");
+    await press(btn(page, "Retour au calendrier"));
+    await expect(page.locator(`.door[data-day="${d}"]`)).toHaveClass(/done/);
+    await expect(page.locator("#star-n")).toHaveText("3");
+    await page.reload();
+    await expect(page.locator(`.door[data-day="${d}"]`)).toHaveClass(/done/);
+    await press(page.locator("#carnet-btn"));
+    await expect(page.locator(".carnet .vw button")).toHaveCount(load("a2b1", d).vocab.length);
+  });
+}
+
+test("late completion is capped at 2★", async ({ page }) => {
+  await page.goto(`/?date=${date(6)}`);
+  await playDay(page, 4);
+  await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "2 étoiles sur 3");
+  await expect(page.locator(".bravo")).toContainText("2 ★ maximum");
+});
+
+test("mistakes cost stars and unlock 'Voir la solution' after 2", async ({ page }) => {
+  await page.goto(`/?date=${date(4)}`);
+  await openDay(page, 4);
+  const sol = btn(page, "Voir la solution");
+  await expect(sol).toBeHidden();
+  await press(page.locator(".w:not([data-t])").nth(0));
+  await expect(sol).toBeHidden();
+  await press(page.locator(".w:not([data-t])").nth(1));
+  await expect(sol).toBeVisible();
+  await press(sol);
+  await press(btn(page, "Continuer"));
+  const data = load("a2b1", 4);
+  await play.quiz(page, data.activities[1]);
+  await play.sort(page, data.activities[2]);
+  await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "2 étoiles sur 3");
+});
+
+test("teacher mode: everything open, solution always visible, nothing saved", async ({ page }) => {
+  await page.goto("/?teacher=1&date=2026-11-20");
+  await expect(page.locator(".door.locked")).toHaveCount(0);
+  await expect(page.locator("#today-line")).toContainText("Mode professeur");
+  await openDay(page, 4);
+  await expect(btn(page, "Voir la solution")).toBeVisible();
+  await press(btn(page, "Voir la solution"));
+  await expect(page.locator(".w.hit")).toHaveCount(5);
+  expect(await page.evaluate(() => Object.keys(localStorage).length)).toBe(0);
+});
+
+test("reset clears progress after confirmation", async ({ page }) => {
+  await page.goto(`/?date=${date(1)}`);
+  await page.evaluate(() => localStorage.setItem("avent-a2b1-v1", JSON.stringify({ done: { 1: 3 }, opened: {}, vocab: {}, outbox: [] })));
+  await page.reload();
+  await expect(page.locator("#count-n")).toHaveText("1");
+  await press(page.getByRole("button", { name: "Recommencer" }));
+  await press(page.getByRole("button", { name: "Oui, recommencer" }));
+  await expect(page.locator("#count-n")).toHaveText("0");
+  await expect(page.locator('.door[data-day="1"]')).toHaveClass(/available/);
+});
+
+test("b2c1 level loads with its own label and no content yet", async ({ page }) => {
+  await page.goto(`/?level=b2c1&date=${date(3)}`);
+  await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
+  await openDay(page, 1);
+  await expect(page.locator("#body")).toContainText("Bientôt");
+});
+
+test("day 17 (choice tree) plays to a profile", async ({ page }) => {
+  await page.goto(`/?date=${date(17)}`);
+  await playDay(page, 17);
+});
+
+test("all 24 done shows the final screen", async ({ page }) => {
+  await page.goto(`/?date=${date(24)}`);
+  await page.evaluate(() => {
+    const done = {}; for (let d = 1; d <= 24; d++) done[d] = 3;
+    localStorage.setItem("avent-a2b1-v1", JSON.stringify({ done, opened: {}, vocab: {}, outbox: [] }));
+  });
+  await page.reload();
+  await expect(page.locator("#final")).toBeVisible();
+  await expect(page.locator("#star-n")).toHaveText("72");
+});

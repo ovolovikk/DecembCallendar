@@ -1,0 +1,50 @@
+{
+  "day": 4,
+  "level": "a2b1",
+  "title": "Le marché de Strasbourg",
+  "vocab": ["Qu'est-ce que vous désirez ?", "je voudrais", "c'est combien ?", "ça fait…", "une boîte", "un morceau", "une part", "un euro, des euros"],
+  "activities": [
+    {
+      "type": "highlight",
+      "title": "Étape 1 · Au stand",
+      "intro": "Lis le dialogue. Touche tous les mots qui se mangent ou qui se boivent.",
+      "hint": "Il y a cinq choses à manger ou à boire.",
+      "text": "Vendeur : Bonjour ! Qu'est-ce que vous désirez ?\nCliente : Bonjour ! Je voudrais un [bretzel] et un [vin chaud], s'il vous plaît.\nVendeur : Voilà. Vous voulez aussi des [bredele] ? Ils sont tout frais !\nCliente : Oui, une petite boîte. Et un morceau de [pain d'épices] pour ma fille.\nVendeur : Très bien. Avec ça, une part de [tarte flambée] ?\nCliente : Non merci, ça va. C'est combien ?\nVendeur : Ça fait dix-huit euros cinquante.\nCliente : Voilà vingt euros. Merci et bonnes fêtes !"
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 2 · Les prix",
+      "intro": "Regarde les prix et calcule.",
+      "questions": [
+        { "board": "🥨 Bretzel : 2,50 €\n🍷 Vin chaud : 3,50 €", "text": "Un bretzel et un vin chaud, ça fait combien ?", "options": ["5 €", "6 €", "7 €"], "answer": "6 €", "explanation": "2,50 € + 3,50 € = 6 €." },
+        { "board": "🍪 Bredele : 6 € la boîte", "text": "Deux boîtes de bredele, ça coûte…", "options": ["10 €", "12 €", "14 €"], "answer": "12 €", "explanation": "2 × 6 € = 12 €." },
+        { "board": "🍕 Tarte flambée : 9 €", "text": "Tu as 20 €. Tu achètes une tarte flambée. Il te reste combien ?", "options": ["9 €", "11 €", "13 €"], "answer": "11 €", "explanation": "20 € − 9 € = 11 €." },
+        { "board": "« Ça fait dix-huit euros cinquante. »", "text": "C'est combien ?", "options": ["8,50 €", "18,15 €", "18,50 €"], "answer": "18,50 €", "hint": "Dix-huit = 18. Cinquante = 50." },
+        { "board": "🍯 Pain d'épices : 4,20 €", "text": "Comment on dit ce prix ?", "options": ["quatre euros vingt", "quarante euros deux", "quatorze euros vingt"], "answer": "quatre euros vingt" }
+      ]
+    },
+    {
+      "type": "sort",
+      "title": "Étape 3 · Dans le panier",
+      "intro": "Range tes achats : à manger, à boire ou pour décorer ? Glisse chaque carte, ou touche la carte puis le panier.",
+      "feedback": "instant",
+      "baskets": [
+        { "id": "manger", "label": "À manger", "emoji": "🍴" },
+        { "id": "boire", "label": "À boire", "emoji": "☕" },
+        { "id": "deco", "label": "Pour décorer", "emoji": "🎄" }
+      ],
+      "items": [
+        { "text": "un bretzel", "basket": "manger" },
+        { "text": "des bredele", "basket": "manger" },
+        { "text": "du pain d'épices", "basket": "manger" },
+        { "text": "une tarte flambée", "basket": "manger" },
+        { "text": "un vin chaud", "basket": "boire" },
+        { "text": "un chocolat chaud", "basket": "boire" },
+        { "text": "un jus de pomme chaud", "basket": "boire" },
+        { "text": "une boule de Noël", "basket": "deco" },
+        { "text": "une guirlande", "basket": "deco" },
+        { "text": "une bougie", "basket": "deco" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+.claude/settings.local.json
+# local notes and drafts
+TZ.txt
+PLAN.md
+CONTEXT.md
+DEV.md
+prototype/
+.claude/

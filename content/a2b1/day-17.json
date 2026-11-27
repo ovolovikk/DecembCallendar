@@ -1,0 +1,38 @@
+{
+  "day": 17,
+  "level": "a2b1",
+  "title": "Quel type de fêtard es-tu ?",
+  "vocab": ["le plaid", "un jeu de société", "la dinde", "la bûche", "la playlist", "le cadeau", "le chalet", "la valise"],
+  "activities": [
+    {
+      "type": "tree",
+      "root": {
+        "q": "Le 24 décembre au soir, tu es…",
+        "a": { "e": "👨‍👩‍👧", "t": "En famille", "q": "Où est-ce que tu passes la soirée ?",
+          "a": { "e": "🛋️", "t": "Au salon", "q": "Et qu'est-ce que tu fais ?",
+            "a": { "e": "🎬", "t": "Un plaid et un film", "r": "cosy" },
+            "b": { "e": "🎲", "t": "Des jeux de société", "r": "joueur" } },
+          "b": { "e": "🍳", "t": "En cuisine", "q": "Qu'est-ce que tu prépares ?",
+            "a": { "e": "🦃", "t": "Des plats salés", "r": "chef" },
+            "b": { "e": "🍰", "t": "Les desserts", "r": "patissier" } } },
+        "b": { "e": "🥂", "t": "Avec des amis", "q": "On fête Noël où ?",
+          "a": { "e": "🏠", "t": "À la maison", "q": "Ton rôle ce soir ?",
+            "a": { "e": "🎶", "t": "Je mets de la musique", "r": "dj" },
+            "b": { "e": "🎁", "t": "On échange des cadeaux", "r": "secret" } },
+          "b": { "e": "🌃", "t": "Dehors", "q": "Tu choisis…",
+            "a": { "e": "🎪", "t": "Le marché de Noël", "r": "marches" },
+            "b": { "e": "✈️", "t": "Un voyage", "r": "voyage" } } }
+      },
+      "profiles": {
+        "cosy": { "e": "🛋️", "n": "Le rêveur cosy", "p": "Pour toi, Noël, c'est le calme : un plaid, un chocolat chaud et un bon film. Tu n'aimes pas le bruit, tu préfères les petits moments tranquilles.", "w": ["le plaid", "le canapé", "le chocolat chaud", "un film", "se reposer"] },
+        "joueur": { "e": "🎲", "n": "Le joueur", "p": "Le soir de Noël, tu sors les jeux de société et tu veux toujours gagner ! Avec toi, toute la famille rit beaucoup.", "w": ["un jeu de société", "les cartes", "le dé", "gagner", "perdre"] },
+        "chef": { "e": "🦃", "n": "Le chef du réveillon", "p": "Tu passes la journée en cuisine et tout le monde attend ton plat. La dinde, le saumon, le foie gras : tu sais tout faire.", "w": ["la dinde", "le four", "la recette", "le saumon fumé", "goûter"] },
+        "patissier": { "e": "🍰", "n": "Le pâtissier", "p": "Pour toi, le meilleur moment du repas, c'est le dessert. Tu prépares la bûche et les biscuits, et ta cuisine sent la cannelle.", "w": ["la bûche", "la farine", "le sucre", "la cannelle", "décorer"] },
+        "dj": { "e": "🎶", "n": "Le DJ de Noël", "p": "Chez toi, la musique ne s'arrête jamais. Tu choisis les chansons et tout le monde danse jusqu'à minuit.", "w": ["la playlist", "danser", "chanter", "le haut-parleur", "minuit"] },
+        "secret": { "e": "🎁", "n": "Le Père Noël secret", "p": "Tu adores choisir des cadeaux et faire des surprises. Tu écris toujours une petite carte avec ton cadeau.", "w": ["le cadeau", "le papier cadeau", "le ruban", "la surprise", "offrir"] },
+        "marches": { "e": "🎪", "n": "L'explorateur des marchés", "p": "Tu aimes les lumières, la foule et l'odeur du vin chaud. Tu achètes toujours du pain d'épices.", "w": ["le chalet", "le vin chaud", "le pain d'épices", "les lumières", "la foule"] },
+        "voyage": { "e": "✈️", "n": "Le voyageur", "p": "Pour toi, Noël, c'est le moment de partir. Tu prends ta valise et tu découvres comment on fête Noël ailleurs.", "w": ["la valise", "le billet", "l'aéroport", "la montagne", "découvrir"] }
+      }
+    }
+  ]
+}

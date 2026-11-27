@@ -1,0 +1,105 @@
+{
+  "day": 2,
+  "level": "a2b1",
+  "title": "Les vêtements d'hiver",
+  "vocab": ["le bonnet", "l'écharpe", "les gants", "le manteau", "les bottes", "le pull", "le chapeau", "le nez-carotte", "les boutons", "les bras en bois"],
+  "activities": [
+    {
+      "type": "points",
+      "title": "Étape 1 · Découvre",
+      "intro": "Voici notre bonhomme de neige. Touche chaque point pour découvrir le mot.",
+      "scene": { "name": "snowman", "pieces": { "bonnet": "rouge", "echarpe": "vert", "gants": "jaune", "manteau": "bleu", "boutons": "jaune", "bottes": "noir", "nez": "orange", "sourire": true, "bras": true } },
+      "points": [
+        { "x": 50, "y": 13, "word": "le bonnet" },
+        { "x": 57, "y": 44, "word": "l'écharpe" },
+        { "x": 13, "y": 35, "word": "les gants" },
+        { "x": 77, "y": 41, "word": "les bras en bois" },
+        { "x": 33, "y": 56, "word": "le manteau" },
+        { "x": 50, "y": 53, "word": "les boutons" },
+        { "x": 61, "y": 29, "word": "le nez-carotte" },
+        { "x": 41, "y": 94, "word": "les bottes" }
+      ],
+      "quiz": true
+    },
+    {
+      "type": "decor",
+      "title": "Étape 2 · Habille le bonhomme",
+      "intro": "Choisis une couleur, puis touche (ou glisse) un vêtement. Touche encore pour l'enlever.",
+      "colors": ["rouge", "bleu", "vert", "jaune", "noir", "orange"],
+      "base": { "bras": true },
+      "stickers": [
+        { "piece": "bonnet", "word": "un bonnet" },
+        { "piece": "chapeau", "word": "un chapeau" },
+        { "piece": "echarpe", "word": "une écharpe" },
+        { "piece": "gants", "word": "des gants" },
+        { "piece": "manteau", "word": "un manteau" },
+        { "piece": "pull", "word": "un pull" },
+        { "piece": "bottes", "word": "des bottes" },
+        { "piece": "nez", "word": "un nez-carotte" },
+        { "piece": "boutons", "word": "des boutons" },
+        { "piece": "sourire", "word": "un sourire" }
+      ],
+      "rounds": [
+        {
+          "instruction": "Il fait moins dix ! Mets-lui un bonnet rouge, une écharpe bleue et des gants verts.",
+          "hint": "Choisis d'abord la couleur, puis le vêtement.",
+          "require": [
+            { "piece": "bonnet", "color": "rouge" },
+            { "piece": "echarpe", "color": "bleu" },
+            { "piece": "gants", "color": "vert" }
+          ]
+        },
+        {
+          "instruction": "Il a un nez orange, trois boutons noirs et un grand sourire.",
+          "hint": "Le nez, c'est une carotte !",
+          "require": [
+            { "piece": "nez", "color": "orange" },
+            { "piece": "boutons", "color": "noir" },
+            { "piece": "sourire" }
+          ]
+        }
+      ],
+      "keep": true
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3 · Quiz",
+      "intro": "Regarde bien et choisis la bonne réponse.",
+      "questions": [
+        {
+          "scene": { "name": "snowman", "pieces": { "chapeau": "noir", "echarpe": "rouge", "nez": "orange", "boutons": "noir", "sourire": true, "bras": true } },
+          "text": "Quelle phrase décrit ce bonhomme ?",
+          "options": ["Il a un chapeau noir et une écharpe rouge.", "Il a un bonnet rouge et des gants noirs.", "Il a un chapeau rouge et une écharpe noire."],
+          "answer": "Il a un chapeau noir et une écharpe rouge.",
+          "hint": "Regarde la couleur du chapeau."
+        },
+        {
+          "scene": { "name": "snowman", "pieces": { "bonnet": "bleu", "manteau": "vert", "gants": "jaune", "nez": "orange", "sourire": true, "bras": true, "bottes": "noir" } },
+          "text": "Et celui-ci ?",
+          "options": ["Il porte un bonnet bleu, un manteau vert et des gants jaunes.", "Il porte un chapeau bleu, un pull vert et des bottes jaunes.", "Il porte un bonnet vert, un manteau bleu et des gants jaunes."],
+          "answer": "Il porte un bonnet bleu, un manteau vert et des gants jaunes.",
+          "hint": "Le manteau est vert."
+        },
+        {
+          "image": "🥶",
+          "text": "Il fait moins dix degrés. Qu'est-ce que tu mets ?",
+          "options": ["Un manteau et des gants", "Un tee-shirt et un short", "Des lunettes de soleil"],
+          "answer": "Un manteau et des gants",
+          "explanation": "Quand il fait très froid, on met un manteau chaud et des gants."
+        },
+        {
+          "image": "🧤",
+          "text": "Les gants, on les met…",
+          "options": ["sur les mains", "sur la tête", "aux pieds"],
+          "answer": "sur les mains"
+        },
+        {
+          "image": "🧣",
+          "text": "L'écharpe, on la met…",
+          "options": ["autour du cou", "sur les mains", "aux pieds"],
+          "answer": "autour du cou"
+        }
+      ]
+    }
+  ]
+}

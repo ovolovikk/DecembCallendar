@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+// Checks every content JSON: structure per activity type, correct answers present, ids consistent.
+// Usage: node scripts/validate.mjs
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const contentDir = join(root, "content");
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree"];
+const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "bras"];
+const COLORS = ["rouge", "bleu", "vert", "noir", "jaune", "orange", "blanc", "violet", "rose", "marron"];
+
+let errors = 0, warnings = 0;
+const err = (f, m) => { errors++; console.error(`✗ ${f}: ${m}`); };
+const warn = (f, m) => { warnings++; console.warn(`! ${f}: ${m}`); };
+const str = v => typeof v === "string" && v.trim().length > 0;
+const arr = (v, min = 1) => Array.isArray(v) && v.length >= min;
+const uniq = a => new Set(a).size === a.length;
+
+function checkPieces(f, where, pieces) {
+  for (const [p, c] of Object.entries(pieces || {})) {
+    if (!PIECES.includes(p)) err(f, `${where}: pièce inconnue « ${p} »`);
+    if (typeof c === "string" && !COLORS.includes(c)) err(f, `${where}: couleur inconnue « ${c} »`);
+  }
+}
+
+const checkers = {
+  flip(f, a, w) {
+    if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
+    a.cards.forEach((c, i) => { if (!str(c.image) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" et "text" requis`); });
+  },
+  memory(f, a, w) {
+    if (!arr(a.pairs, 2)) return err(f, `${w}: au moins 2 "pairs"`);
+    a.pairs.forEach((p, i) => { if (!str(p.word) || !str(p.image)) err(f, `${w}.pairs[${i}]: "word" et "image" requis`); });
+    if (!uniq(a.pairs.map(p => p.image)) || !uniq(a.pairs.map(p => p.word))) err(f, `${w}: mots ou images en double`);
+    if (a.count && a.count > a.pairs.length) err(f, `${w}: "count" > nombre de paires`);
+  },
+  quiz(f, a, w) {
+    if (!arr(a.questions)) return err(f, `${w}: "questions" vide`);
+    a.questions.forEach((q, i) => {
+      const qw = `${w}.questions[${i}]`;
+      if (!str(q.text) && !str(q.image) && !str(q.board) && !q.scene) err(f, `${qw}: il faut "text", "image", "board" ou "scene"`);
+      if (!arr(q.options, 2)) err(f, `${qw}: au moins 2 options`);
+      else {
+        if (!q.options.includes(q.answer)) err(f, `${qw}: la réponse « ${q.answer} » n'est pas dans les options`);
+        if (!uniq(q.options)) err(f, `${qw}: options en double`);
+      }
+      if (q.scene) checkPieces(f, qw + ".scene", q.scene.pieces);
+    });
+  },
+  poll(f, a, w) {
+    if (!str(a.question)) err(f, `${w}: "question" requis`);
+    if (!arr(a.options, 2)) err(f, `${w}: au moins 2 options`);
+  },
+  drag(f, a, w) {
+    if (!arr(a.pairs, 2)) return err(f, `${w}: au moins 2 "pairs"`);
+    a.pairs.forEach((p, i) => { if (!str(p.text) || !str(p.target)) err(f, `${w}.pairs[${i}]: "text" et "target" requis`); });
+    if (!uniq(a.pairs.map(p => p.target))) err(f, `${w}: deux cibles identiques`);
+  },
+  points(f, a, w) {
+    if (!a.scene?.name) err(f, `${w}: "scene.name" requis`);
+    checkPieces(f, w + ".scene", a.scene?.pieces);
+    if (!arr(a.points, 2)) return err(f, `${w}: au moins 2 "points"`);
+    a.points.forEach((p, i) => {
+      if (!str(p.word)) err(f, `${w}.points[${i}]: "word" requis`);
+      if (!(p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100)) err(f, `${w}.points[${i}]: x et y en % (0–100)`);
+    });
+    if (!uniq(a.points.map(p => p.word))) err(f, `${w}: mots en double`);
+  },
+  decor(f, a, w) {
+    if (!arr(a.stickers)) err(f, `${w}: "stickers" vide`);
+    const avail = new Set((a.stickers || []).map(s => s.piece));
+    (a.stickers || []).forEach((s, i) => { if (!PIECES.includes(s.piece) || !str(s.word)) err(f, `${w}.stickers[${i}]: "piece" connue et "word" requis`); });
+    (a.colors || []).forEach(c => { if (!COLORS.includes(c)) err(f, `${w}: couleur inconnue « ${c} »`); });
+    checkPieces(f, w + ".base", a.base);
+    if (!arr(a.rounds)) return err(f, `${w}: "rounds" vide`);
+    a.rounds.forEach((r, i) => {
+      if (!str(r.instruction)) err(f, `${w}.rounds[${i}]: "instruction" requis`);
+      if (!arr(r.require)) err(f, `${w}.rounds[${i}]: "require" vide`);
+      (r.require || []).forEach(q => {
+        if (!avail.has(q.piece)) err(f, `${w}.rounds[${i}]: « ${q.piece} » n'est pas dans les stickers`);
+        if (q.color && !(a.colors || COLORS).includes(q.color)) err(f, `${w}.rounds[${i}]: couleur « ${q.color} » absente de la palette`);
+      });
+    });
+  },
+  video(f, a, w) {
+    if (!/^[\w-]{11}$/.test(a.youtube || "")) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères`);
+  },
+  swipe(f, a, w) {
+    if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
+    a.cards.forEach((c, i) => {
+      if (!str(c.text)) err(f, `${w}.cards[${i}]: "text" requis`);
+      if (typeof c.answer !== "boolean") err(f, `${w}.cards[${i}]: "answer" doit être true (droite) ou false (gauche)`);
+    });
+  },
+  highlight(f, a, w) {
+    if (!str(a.text)) return err(f, `${w}: "text" requis`);
+    const n = (a.text.match(/\[[^\]]+\]/g) || []).length;
+    if (!n) err(f, `${w}: aucun mot [entre crochets] à trouver`);
+    if ((a.text.match(/\[/g) || []).length !== (a.text.match(/\]/g) || []).length) err(f, `${w}: crochets non fermés`);
+  },
+  sort(f, a, w) {
+    if (!arr(a.baskets, 2) || a.baskets.length > 4) err(f, `${w}: 2 à 4 "baskets"`);
+    const ids = (a.baskets || []).map(b => b.id);
+    if (!uniq(ids)) err(f, `${w}: ids de paniers en double`);
+    (a.baskets || []).forEach((b, i) => { if (!str(b.id) || !str(b.label)) err(f, `${w}.baskets[${i}]: "id" et "label" requis`); });
+    if (!arr(a.items, 2)) return err(f, `${w}: au moins 2 "items"`);
+    a.items.forEach((it, i) => {
+      if (!str(it.text)) err(f, `${w}.items[${i}]: "text" requis`);
+      if (!ids.includes(it.basket)) err(f, `${w}.items[${i}]: panier « ${it.basket} » inconnu`);
+    });
+    if (a.feedback && !["instant", "end"].includes(a.feedback)) err(f, `${w}: "feedback" = "instant" ou "end"`);
+  },
+  tree(f, a, w) {
+    const walk = (n, path, depth) => {
+      if (n.r) { if (!a.profiles?.[n.r]) err(f, `${w}: profil « ${n.r} » manquant (${path})`); return; }
+      if (!str(n.q)) err(f, `${w}: question manquante (${path || "racine"})`);
+      for (const k of ["a", "b"]) {
+        if (!n[k]) { err(f, `${w}: branche "${k}" manquante (${path || "racine"})`); continue; }
+        if (!str(n[k].t) || !str(n[k].e)) err(f, `${w}: "t" et "e" requis (${path}${k})`);
+        if (depth > 6) { err(f, `${w}: arbre trop profond`); return; }
+        walk(n[k], path + k, depth + 1);
+      }
+    };
+    if (!a.root) return err(f, `${w}: "root" requis`);
+    walk(a.root, "", 0);
+    for (const [id, p] of Object.entries(a.profiles || {})) {
+      if (!str(p.n) || !str(p.p) || !arr(p.w)) err(f, `${w}: profil « ${id} » incomplet (n, p, w)`);
+    }
+  },
+};
+
+for (const level of readdirSync(contentDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)) {
+  const dir = join(contentDir, level);
+  const metaFile = join(dir, "meta.json");
+  let meta;
+  try { meta = JSON.parse(readFileSync(metaFile, "utf8")); }
+  catch (e) { err(`${level}/meta.json`, e.message); continue; }
+  if (meta.level !== level) err(`${level}/meta.json`, `"level" doit être "${level}"`);
+  if (!str(meta.label)) err(`${level}/meta.json`, `"label" requis`);
+  if (!Number.isInteger(meta.year)) err(`${level}/meta.json`, `"year" requis`);
+  const files = readdirSync(dir).filter(n => /^day-\d{2}\.json$/.test(n));
+  for (const d of meta.available || []) {
+    if (!existsSync(join(dir, `day-${String(d).padStart(2, "0")}.json`))) err(`${level}/meta.json`, `jour ${d} dans "available" mais fichier absent`);
+  }
+  for (const name of files) {
+    const f = `${level}/${name}`;
+    const num = Number(name.slice(4, 6));
+    let data;
+    try { data = JSON.parse(readFileSync(join(dir, name), "utf8")); }
+    catch (e) { err(f, `JSON invalide : ${e.message}`); continue; }
+    if (data.day !== num) err(f, `"day" = ${data.day}, attendu ${num}`);
+    if (data.level !== level) err(f, `"level" = ${data.level}, attendu ${level}`);
+    if (!str(data.title)) err(f, `"title" requis`);
+    if (!(meta.available || []).includes(num)) warn(f, `pas dans meta.available : la case affichera « Bientôt »`);
+    if (!arr(data.vocab)) err(f, `"vocab" requis (6–10 mots)`);
+    else if (data.vocab.length < 6 || data.vocab.length > 10) warn(f, `"vocab" a ${data.vocab.length} mots (conseillé : 6–10)`);
+    if (!arr(data.activities)) { err(f, `"activities" vide`); continue; }
+    data.activities.forEach((a, i) => {
+      const w = `activities[${i}] (${a.type})`;
+      if (!TYPES.includes(a.type)) return err(f, `${w}: type inconnu`);
+      checkers[a.type](f, a, w);
+    });
+    if (data.review) warn(f, `à relire : ${data.review}`);
+  }
+}
+
+console.log(errors ? `\n${errors} erreur(s), ${warnings} avertissement(s).` : `✓ Contenu valide (${warnings} avertissement(s)).`);
+process.exit(errors ? 1 : 0);

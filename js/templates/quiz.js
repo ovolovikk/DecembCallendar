@@ -1,0 +1,59 @@
+// T5 Quiz: one correct option, hint removes a wrong option, solution after 2 mistakes.
+import { el, esc, shuffle } from "../lib/util.js";
+import { say } from "../lib/speech.js";
+
+export default function quiz(body, act, api) {
+  return new Promise(done => {
+    const qs = act.questions;
+    let qi = 0;
+    const ask = async () => {
+      if (qi >= qs.length) { done(); return; }
+      const q = qs[qi];
+      let solved = false;
+      body.innerHTML = api.intro(q.intro || act.intro, `${act.title || api.step} · ${qi + 1} / ${qs.length}`);
+      if (q.image) body.appendChild(el("div", "q-emoji", esc(q.image))).setAttribute("aria-hidden", "true");
+      if (q.board) body.appendChild(el("div", "q-board", esc(q.board)));
+      if (q.scene) {
+        const { renderScene } = await import("../lib/scenes.js");
+        const w = el("div", "q-scene", renderScene(q.scene.name, q.scene.pieces || {}));
+        w.setAttribute("role", "img"); w.setAttribute("aria-label", "Image de la question");
+        body.appendChild(w);
+      }
+      if (q.text) body.appendChild(el("p", "q-text", esc(q.text)));
+      const opts = el("div", "opts"); body.appendChild(opts);
+      const options = act.shuffle === false || q.shuffle === false ? q.options : shuffle(q.options);
+      const btns = options.map(o => {
+        const b = el("button", "opt", `<span>${esc(o)}</span><span aria-hidden="true"></span>`);
+        b.type = "button"; b.dataset.o = o; b.onclick = () => choose(b, o); opts.appendChild(b); return b;
+      });
+      const nx = el("button", "btn gold", qi === qs.length - 1 ? "Continuer" : "Question suivante");
+      nx.type = "button"; nx.hidden = true;
+      const ck = api.checker(body, {
+        hint: q.hint,
+        onHint: q.options.length > 2 ? () => {
+          const cand = btns.filter(b => !b.disabled && b.dataset.o !== q.answer);
+          if (cand.length > 1) { cand[0].disabled = true; cand[0].classList.add("gone"); }
+        } : undefined,
+        onSolution: () => finish(true),
+      });
+      ck.row.append(el("span", "spacer"), nx);
+      const finish = asSolution => {
+        solved = true;
+        btns.forEach(b => { b.disabled = true; if (b.dataset.o === q.answer) { b.classList.add("good"); b.lastChild.textContent = "✓"; } });
+        ck.good((asSolution ? `Solution : ${q.answer}. ` : "✓ Oui ! ") + (q.explanation || ""));
+        ck.lock();
+        api.item(!asSolution && ck.wrong === 0);
+        nx.hidden = false; nx.focus();
+        say(q.answer);
+      };
+      const choose = (b, o) => {
+        if (solved) return;
+        if (o === q.answer) { finish(false); return; }
+        b.classList.add("bad"); b.disabled = true; b.lastChild.textContent = "✗";
+        ck.bad();
+      };
+      nx.onclick = () => { qi++; ask(); };
+    };
+    ask();
+  });
+}

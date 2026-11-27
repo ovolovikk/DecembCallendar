@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1833">
+<title>Calendrier de l'Avent</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="level-label">Français</div>
+      <h1 id="title">Calendrier <em>de l'Avent</em></h1>
+      <p class="today-line" id="today-line"></p>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="carnet-btn" type="button">📒 Carnet</button>
+    </div>
+  </header>
+
+  <section class="final" id="final" hidden>
+    <span class="e" aria-hidden="true">🎁</span>
+    <div>
+      <h2>Joyeux Noël !</h2>
+      <p>Tu as ouvert les 24 cases. Bravo pour ce mois de français, et bonnes fêtes !</p>
+    </div>
+  </section>
+
+  <section class="box" aria-label="Les 24 cases">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="progress">
+    <div class="count"><strong id="count-n">0</strong> / 24 cases ouvertes</div>
+    <div class="count"><strong id="star-n">0</strong> / 72 ★</div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <div class="reset-zone" id="reset-zone"></div>
+  </section>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="t-title">
+    <div class="sheet-head">
+      <div class="day-badge" id="t-num">1</div>
+      <div class="grow">
+        <div class="sub" id="t-sub">Jour 1</div>
+        <h2 id="t-title">…</h2>
+      </div>
+      <button class="sound-btn" id="sound" type="button" aria-pressed="false" aria-label="Activer le son" title="Activer le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="slash" d="M3 3l18 18"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+      <button class="back" id="close" type="button">Retour</button>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="sheet-body" id="body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:16px">Active JavaScript pour ouvrir le calendrier.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

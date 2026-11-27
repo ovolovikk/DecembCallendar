@@ -1,0 +1,13 @@
+{
+  "name": "calendrier-avent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 scripts/serve.py 8090",
+    "validate": "node scripts/validate.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

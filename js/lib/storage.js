@@ -1,0 +1,39 @@
+// Progress per level in localStorage. Teacher mode never writes.
+const empty = () => ({ done: {}, opened: {}, vocab: {}, outbox: [] });
+
+export function createStore(level, teacher) {
+  const key = `avent-${level}-v1`;
+  let prog = empty();
+  if (!teacher) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) prog = { ...empty(), ...JSON.parse(raw) };
+    } catch (e) { /* storage blocked: play without saving */ }
+  }
+  const save = () => {
+    if (teacher) return;
+    try { localStorage.setItem(key, JSON.stringify(prog)); } catch (e) { /* ignore */ }
+  };
+  return {
+    get prog() { return prog; },
+    stars: d => prog.done[d] || 0,
+    isDone: d => !!prog.done[d],
+    isOpened: d => !!prog.opened[d] || !!prog.done[d],
+    open(d) { if (!prog.opened[d] && !prog.done[d]) { prog.opened[d] = 1; save(); } },
+    /** Keeps the best score. Returns the stored stars. */
+    finish(d, stars, info = {}) {
+      prog.done[d] = Math.max(prog.done[d] || 0, stars);
+      delete prog.opened[d];
+      if (info.vocab?.length) prog.vocab[d] = info.vocab;
+      // Queued for a future results sync.
+      prog.outbox.push({ level, day: d, stars, errors: info.errors ?? null, late: !!info.late, at: new Date().toISOString() });
+      if (prog.outbox.length > 200) prog.outbox = prog.outbox.slice(-200);
+      save();
+      return prog.done[d];
+    },
+    openedCount: () => new Set([...Object.keys(prog.done), ...Object.keys(prog.opened)]).size,
+    doneCount: () => Object.keys(prog.done).length,
+    starTotal: () => Object.values(prog.done).reduce((a, b) => a + b, 0),
+    reset() { prog = empty(); save(); },
+  };
+}

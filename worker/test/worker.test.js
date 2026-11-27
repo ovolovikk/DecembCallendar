@@ -1,0 +1,125 @@
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.js";
+import { fakeD1 } from "./fake-d1.js";
+
+const SECRET = "s3cret-s3cret-s3cret";
+const TEACHER = 111, STUDENT = 222;
+const CODE = "abcdefghijklmnop0123";
+let env, sent;
+
+beforeEach(() => {
+  env = { DB: fakeD1(), BOT_TOKEN: "TEST", WEBHOOK_SECRET: SECRET, TEACHER_IDS: `${TEACHER}, 999`, ALLOWED_ORIGINS: "https://ovolovikk.github.io", BOT_USERNAME: "TestBot" };
+  sent = [];
+  globalThis.fetch = async (url, init) => {
+    const method = String(url).split("/").pop();
+    sent.push({ method, body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ ok: true, result: method === "getMe" ? { username: "TestBot" } : {} }));
+  };
+});
+
+const waits = [];
+const ctx = { waitUntil: p => waits.push(p) };
+const flush = () => Promise.all(waits.splice(0));
+const call = (path, { method = "GET", body, headers = {} } = {}) =>
+  worker.fetch(new Request("https://bot.example" + path, { method, headers: { "content-type": "application/json", ...headers }, body: body && JSON.stringify(body) }), env, ctx);
+const result = (extra = {}) => call("/api/result", { method: "POST", body: { code: CODE, level: "a2b1", day: 1, stars: 3, errors: 0, late: false, ...extra }, headers: { Origin: "https://ovolovikk.github.io" } });
+const update = u => call("/tg", { method: "POST", body: u, headers: { "X-Telegram-Bot-Api-Secret-Token": SECRET } });
+const msg = (from, text) => ({ message: { text, from: { id: from, first_name: from === STUDENT ? "Dima" : "Prof", username: "u" + from }, chat: { id: from, type: "private" } } });
+const cb = (from, data) => ({ callback_query: { id: "q1", data, from: { id: from }, message: { message_id: 5, chat: { id: from } } } });
+const texts = () => sent.filter(s => s.body.text).map(s => s.body.text);
+const buttons = m => (m.body.reply_markup?.inline_keyboard || []).flat().map(b => b.text);
+
+test("result: valid saved with CORS for the site, invalid rejected", async () => {
+  const r = await result();
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://ovolovikk.github.io");
+  assert.deepEqual(await r.json(), { ok: true, linked: false });
+  for (const bad of [{ day: 25 }, { stars: 4 }, { level: "x" }, { code: "short" }, { answers: "nope" }, { answers: [{ text: "x".repeat(4001) }] }]) {
+    assert.equal((await result(bad)).status, 400, JSON.stringify(bad).slice(0, 40));
+  }
+  const evil = await call("/api/result", { method: "POST", body: {}, headers: { Origin: "https://evil.example" } });
+  assert.equal(evil.headers.get("Access-Control-Allow-Origin"), null);
+});
+
+test("result: keeps the best stars, replay keeps the letter", async () => {
+  await result({ stars: 2, errors: 3, answers: [{ label: "Ma lettre", text: "Cher Père Noël" }] });
+  await result({ stars: 3, errors: 0 });
+  await result({ stars: 1, errors: 9 });
+  const row = env.DB.sqlite.prepare("SELECT * FROM results").get();
+  assert.equal(row.stars, 3); assert.equal(row.errors, 0);
+  assert.match(row.answers, /Cher Père Noël/);
+});
+
+test("webhook rejects a wrong secret", async () => {
+  const r = await call("/tg", { method: "POST", body: msg(STUDENT, "/start"), headers: { "X-Telegram-Bot-Api-Secret-Token": "nope" } });
+  assert.equal(r.status, 403);
+  assert.equal(sent.length, 0);
+});
+
+test("student links with /start <code>; status reports the profile name", async () => {
+  await update(msg(STUDENT, `/start ${CODE}`));
+  assert.match(texts()[0], /C'est bon, Dima/);
+  const s = await (await call(`/api/status?code=${CODE}`)).json();
+  assert.deepEqual(s, { linked: true, name: "Dima", bot: "TestBot" });
+});
+
+test("letter sent before linking reaches the teachers once, after /start", async () => {
+  await result({ day: 5, answers: [{ label: "Lettre au Père Noël", text: "Je voudrais <un vélo>" }] });
+  assert.equal(sent.length, 0);
+  await update(msg(STUDENT, `/start ${CODE}`));
+  const notes = sent.filter(s => /a envoyé une réponse/.test(s.body.text || ""));
+  assert.deepEqual(notes.map(n => n.body.chat_id).sort(), ["111", "999"]);
+  assert.match(notes[0].body.text, /Jour 5/);
+  assert.match(notes[0].body.text, /&lt;un vélo&gt;/); // HTML-escaped
+  sent = [];
+  await result({ day: 5, stars: 3, answers: [{ label: "Lettre au Père Noël", text: "Je voudrais <un vélo>" }] });
+  await flush();
+  assert.equal(sent.length, 0, "same letter not re-sent");
+  await result({ day: 5, answers: [{ label: "Lettre au Père Noël", text: "Nouvelle version" }] });
+  await flush();
+  assert.equal(sent.filter(s => /Nouvelle version/.test(s.body.text || "")).length, 2);
+});
+
+test("teacher: list → calendar → day detail; others are refused", async () => {
+  await update(msg(STUDENT, `/start ${CODE}`));
+  await result({ day: 1, stars: 3 });
+  await result({ day: 5, stars: 2, errors: 2, late: true, answers: [{ label: "Lettre", text: "Bonjour" }] });
+  await flush();
+  sent = [];
+  await update(msg(TEACHER, "/eleves"));
+  assert.ok(buttons(sent[0]).includes("Dima · ⭐5 · 2/24 ✉️"), buttons(sent[0]).join(" | "));
+
+  sent = [];
+  await update(cb(TEACHER, `S:${STUDENT}:`));
+  const cal = sent.find(s => s.method === "editMessageText");
+  assert.match(cal.body.text, /⭐ 5 \/ 72 · 2 \/ 24 cases/);
+  assert.ok(buttons(cal).includes("1 ⭐3") && buttons(cal).includes("5 ⭐2✉️") && buttons(cal).includes("2 ·"));
+
+  sent = [];
+  await update(cb(TEACHER, `D:${STUDENT}:a2b1:5`));
+  const day = sent.find(s => s.method === "editMessageText");
+  assert.match(day.body.text, /Jour 5/); assert.match(day.body.text, /en retard/); assert.match(day.body.text, /Bonjour/);
+
+  sent = [];
+  await update(cb(TEACHER, `D:${STUDENT}:a2b1:9`));
+  assert.match(sent[0].body.text, /pas encore fait/);
+
+  sent = [];
+  await update(cb(STUDENT, "L:0"));
+  assert.equal(sent[0].method, "answerCallbackQuery");
+  assert.match(sent[0].body.text, /réservé au professeur/);
+});
+
+test("unknown user gets instructions with their Telegram id", async () => {
+  await update(msg(STUDENT, "/start"));
+  assert.match(texts()[0], /Se connecter à Telegram/);
+  assert.match(texts()[0], /222/);
+});
+
+test("setup is protected by the secret", async () => {
+  assert.equal((await call("/setup?key=nope", { method: "POST" })).status, 403);
+  const r = await (await call(`/setup?key=${SECRET}`, { method: "POST" })).json();
+  assert.deepEqual(r, { webhook: true, commands: true, bot: "TestBot" });
+  assert.equal(sent.find(s => s.method === "setWebhook").body.url, "https://bot.example/tg");
+});

@@ -26,7 +26,7 @@ export function runDay(data, env) {
     ctrl = new AbortController();
     const signal = ctrl.signal;
     const acts = data.activities || [];
-    const ctx = { errors: 0, right: 0, total: 0 };
+    const ctx = { errors: 0, right: 0, total: 0, answers: [] };
     for (let i = 0; i < acts.length; i++) {
       if (signal.aborted) return;
       drawSteps(i, acts.length + 1);
@@ -51,7 +51,10 @@ export function runDay(data, env) {
     const raw = starsFor(ctx.errors);
     const late = !isOnTime(env.now(), env.year, data.day);
     const stars = late ? Math.min(2, raw) : raw;
-    if (!env.teacher) env.store.finish(data.day, stars, { errors: ctx.errors, late, vocab: data.vocab || [] });
+    if (!env.teacher) {
+      env.store.finish(data.day, stars, { errors: ctx.errors, late, vocab: data.vocab || [], answers: ctx.answers });
+      env.onFinish?.();
+    }
     const best = env.teacher ? stars : env.store.stars(data.day);
     const errTxt = ctx.errors === 0 ? "Aucune erreur, parfait !" : `${ctx.errors} ${ctx.errors > 1 ? "erreurs" : "erreur"}.`;
     env.body.innerHTML = `<div class="bravo">
@@ -61,6 +64,7 @@ export function runDay(data, env) {
         <p class="small">${errTxt}${late ? " Case terminée après la date : 2 ★ maximum." : ""}${best > stars ? ` Ton meilleur score reste ${best} ★.` : ""}</p>
         ${data.vocab?.length ? `<p class="small">📒 ${data.vocab.length} mots ajoutés au carnet.</p>` : ""}
         ${env.teacher ? `<p class="small"><strong>Mode prof</strong> : rien n'est enregistré.</p>` : ""}
+        ${!env.teacher && env.connectUrl?.() ? `<a class="btn ghost tg-nudge" href="${esc(env.connectUrl())}" target="_blank" rel="noopener">✈️ Envoyer mes résultats à ma prof</a>` : ""}
       </div>
       <div class="row center"><button class="btn ghost" id="again" type="button">Rejouer</button>
       <button class="btn gold" id="home" type="button">Retour au calendrier</button></div>`;
@@ -87,6 +91,8 @@ function makeApi({ env, ctx, signal, i, n, act }) {
       return `<p class="intro"><span class="k">${esc(k)}</span>${esc(text || "")}</p>`;
     },
     error(k = 1) { ctx.errors += k; },
+    /** Written answer for the teacher (sent with the day's result). */
+    answer(label, text) { if (String(text || "").trim()) ctx.answers.push({ label: String(label || ""), text: String(text).trim() }); },
     /** One graded item finished. */
     item(firstTry) { ctx.total++; if (firstTry) ctx.right++; },
     /** Feedback line + Indice / Voir la solution controls. */

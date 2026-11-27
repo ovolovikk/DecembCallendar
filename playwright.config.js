@@ -11,6 +11,7 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },          // mouse drag
     { name: "android", use: { ...devices["Pixel 7"] } },                 // real touch drag (Chromium)
-    { name: "iphone", use: { ...devices["iPhone 14"] } },                // Safari engine, tap-to-place
+    // Safari engine, tap-to-place. On CI, WebKit renders without a GPU, so animations are turned off there.
+    { name: "iphone", use: { ...devices["iPhone 14"], ...(process.env.CI ? { contextOptions: { reducedMotion: "reduce" } } : {}) } },
   ],
 });

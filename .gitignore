@@ -12,3 +12,4 @@ prototype/
 .claude/
 worker/node_modules/
 worker/.wrangler/
+worker/.webhook-secret

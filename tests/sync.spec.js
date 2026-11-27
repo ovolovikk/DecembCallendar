@@ -1,0 +1,60 @@
+// Telegram link + result sending, with the bot API mocked.
+import { test, expect } from "@playwright/test";
+
+const API = "https://api.test";
+async function withBot(page, { linked = false } = {}) {
+  const posts = [];
+  let isLinked = linked;
+  await page.route("**/js/config.js", r => r.fulfill({ contentType: "text/javascript", body: `export const API = "${API}"; export const BOT = "TestBot";` }));
+  await page.route(`${API}/**`, async r => {
+    const req = r.request();
+    const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type" };
+    if (req.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
+    if (req.url().includes("/api/status")) return r.fulfill({ headers: cors, json: { linked: isLinked, name: isLinked ? "Dima" : null } });
+    if (req.url().includes("/api/result")) { posts.push(req.postDataJSON()); return r.fulfill({ headers: cors, json: { ok: true, linked: isLinked } }); }
+    return r.fulfill({ status: 404 });
+  });
+  return { posts, link: () => { isLinked = true; } };
+}
+
+test("not linked: Telegram button opens the bot with this browser's code", async ({ page }) => {
+  await withBot(page);
+  await page.goto("/?date=2026-12-02");
+  const a = page.locator("#tg-btn");
+  await expect(a).toBeVisible();
+  await expect(a).toHaveAttribute("href", /^https:\/\/t\.me\/TestBot\?start=[A-Za-z0-9_-]{24}$/);
+  const code = await page.evaluate(() => localStorage.getItem("avent-code"));
+  await expect(a).toHaveAttribute("href", `https://t.me/TestBot?start=${code}`);
+});
+
+test("finished day is sent to the bot; queued results go out once online", async ({ page }) => {
+  const bot = await withBot(page);
+  await page.goto("/?date=2026-12-01");
+  // Pretend two days finished while the bot was unreachable.
+  await page.evaluate(() => localStorage.setItem("avent-a2b1-v1", JSON.stringify({
+    done: { 1: 3 }, opened: {}, vocab: {},
+    outbox: [{ level: "a2b1", day: 1, stars: 3, errors: 0, late: false, at: "x" }],
+  })));
+  await page.reload();
+  await expect.poll(() => bot.posts.length).toBe(1);
+  const code = await page.evaluate(() => localStorage.getItem("avent-code"));
+  expect(bot.posts[0]).toMatchObject({ code, level: "a2b1", day: 1, stars: 3, errors: 0, late: false });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("avent-a2b1-v1")).outbox.length)).toBe(0);
+});
+
+test("after linking, the button shows the Telegram name", async ({ page }) => {
+  const bot = await withBot(page);
+  await page.goto("/?date=2026-12-01");
+  await expect(page.locator("#tg-btn")).toContainText("Se connecter");
+  bot.link();
+  await page.reload();
+  await expect(page.locator("#tg-btn")).toHaveText("✅ Telegram · Dima");
+});
+
+test("teacher mode never sends anything", async ({ page }) => {
+  const bot = await withBot(page);
+  await page.goto("/?teacher=1");
+  await expect(page.locator("#tg-btn")).toBeHidden();
+  await page.waitForTimeout(500);
+  expect(bot.posts.length).toBe(0);
+});

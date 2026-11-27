@@ -49,6 +49,9 @@ h1 em{font-style:normal; color:var(--gold-2)}
   display:inline-flex; align-items:center; gap:6px; min-height:44px;
 }
 .chip-btn[aria-pressed=true]{border-color:var(--gold); color:var(--gold-2)}
+a.chip-btn{text-decoration:none; color:var(--snow)}
+a.chip-btn.linked{border-color:rgba(43,116,72,.8); cursor:default}
+.tg-nudge{text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
 
 /* ---------- final banner ---------- */
 .final{

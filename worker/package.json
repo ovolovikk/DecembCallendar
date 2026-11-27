@@ -1,0 +1,13 @@
+{
+  "name": "calendrier-avent-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute calendrier-avent --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.0"
+  }
+}

@@ -4,7 +4,7 @@ export function confetti() {
   if (reduced) return;
   const cc = document.getElementById("confetti");
   const cx = cc.getContext("2d");
-  const dpr = devicePixelRatio || 1;
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
   cc.width = innerWidth * dpr; cc.height = innerHeight * dpr;
   const cols = ["#e3b24d", "#f6dc98", "#b32f3a", "#eef2fb", "#2a6157"];
   const ps = Array.from({ length: 140 }, () => ({

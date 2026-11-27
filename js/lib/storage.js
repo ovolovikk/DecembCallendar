@@ -26,7 +26,7 @@ export function createStore(level, teacher) {
       delete prog.opened[d];
       if (info.vocab?.length) prog.vocab[d] = info.vocab;
       // Queued for a future results sync.
-      prog.outbox.push({ level, day: d, stars, errors: info.errors ?? null, late: !!info.late, at: new Date().toISOString() });
+      prog.outbox.push({ level, day: d, stars, errors: info.errors ?? null, late: !!info.late, answers: info.answers?.length ? info.answers : null, at: new Date().toISOString() });
       if (prog.outbox.length > 200) prog.outbox = prog.outbox.slice(-200);
       save();
       return prog.done[d];
@@ -34,6 +34,7 @@ export function createStore(level, teacher) {
     openedCount: () => new Set([...Object.keys(prog.done), ...Object.keys(prog.opened)]).size,
     doneCount: () => Object.keys(prog.done).length,
     starTotal: () => Object.values(prog.done).reduce((a, b) => a + b, 0),
-    reset() { prog = empty(); save(); },
+    shiftOutbox() { prog.outbox.shift(); save(); },
+    reset() { const keep = prog.outbox; prog = empty(); prog.outbox = keep; save(); },
   };
 }

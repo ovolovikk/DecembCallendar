@@ -3,9 +3,10 @@ import { $, el, esc, wait, reduced, starStr, toast } from "./lib/util.js";
 import { say, setSound, soundOn, stop } from "./lib/speech.js";
 import { makeClock, isUnlocked, todayDay } from "./lib/dates.js";
 import { createStore } from "./lib/storage.js";
-import { startSnow } from "./lib/snow.js";
+import { startSnow, pauseSnow } from "./lib/snow.js";
 import { confetti } from "./lib/confetti.js";
 import { runDay } from "./runner.js";
+import { syncEnabled, linkUrl, linkedName, checkStatus, flush } from "./lib/sync.js";
 
 const LEVELS = ["a2b1", "b2c1"];
 const ORDER = [14, 3, 19, 8, 22, 1, 11, 24, 6, 17, 5, 20, 9, 13, 2, 23, 16, 10, 4, 21, 7, 15, 12, 18];
@@ -89,6 +90,7 @@ function openModal({ num, sub, title }) {
   $("#steps").innerHTML = "";
   $("#body").innerHTML = "";
   $("#modal").hidden = false;
+  pauseSnow(true);
   document.body.style.overflow = "hidden";
   $("#sheet").scrollTop = 0;
   $("#close").focus();
@@ -96,6 +98,7 @@ function openModal({ num, sub, title }) {
 export function closeModal() {
   session?.abort(); session = null;
   $("#modal").hidden = true; document.body.style.overflow = "";
+  pauseSnow(false);
   stop();
   render();
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
@@ -117,6 +120,8 @@ async function openDay(d) {
   session = runDay(data, {
     body: $("#body"), steps: $("#steps"), sheet: $("#sheet"),
     teacher, now, year: meta.year, store, close: closeModal,
+    onFinish: () => flush(store),
+    connectUrl: () => (syncEnabled() && !teacher && !linkedName() ? linkUrl() : null),
   });
 }
 
@@ -179,5 +184,43 @@ async function init() {
   restoreReset();
   render();
   startSnow($("#snow"));
+  initSync();
+}
+
+/* ---------------- Telegram link ---------------- */
+function drawTg() {
+  const a = $("#tg-btn");
+  if (!syncEnabled() || teacher) { a.hidden = true; return; }
+  a.hidden = false;
+  const name = linkedName();
+  if (name) {
+    a.textContent = `✅ Telegram · ${name}`;
+    a.removeAttribute("href"); a.classList.add("linked");
+    a.setAttribute("aria-label", `Connecté à Telegram : ${name}`);
+  } else {
+    a.textContent = "✈️ Se connecter à Telegram";
+    a.href = linkUrl(); a.classList.remove("linked");
+    a.removeAttribute("aria-label");
+  }
+}
+async function refreshTg() {
+  if (!syncEnabled() || teacher) return;
+  await checkStatus();
+  drawTg();
+  flush(store);
+}
+function initSync() {
+  drawTg();
+  if (!syncEnabled() || teacher) return;
+  refreshTg();
+  // Coming back from Telegram after pressing "Démarrer".
+  let polls = 0;
+  $("#tg-btn").addEventListener("click", () => {
+    if (linkedName()) return;
+    polls = 0;
+    const t = setInterval(async () => { await refreshTg(); if (linkedName() || ++polls > 40) clearInterval(t); }, 3000);
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshTg(); });
+  addEventListener("online", () => flush(store));
 }
 init();

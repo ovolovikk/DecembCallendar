@@ -1,17 +1,14 @@
-// Calendar screen: box of 24 doors, dates, stars, carnet, level & URL params.
+// Calendar screen: 24 gifts under the tree, dates, stars, carnet, level & URL params.
 import { $, el, esc, wait, reduced, starStr, toast } from "./lib/util.js";
 import { say, setSound, soundOn, stop } from "./lib/speech.js";
 import { makeClock, isUnlocked, todayDay } from "./lib/dates.js";
 import { createStore } from "./lib/storage.js";
-import { startSnow, pauseSnow } from "./lib/snow.js";
+import { giftSvg, giftPlace } from "./lib/gifts.js";
 import { confetti } from "./lib/confetti.js";
 import { runDay } from "./runner.js";
 import { syncEnabled, linkUrl, linkedName, checkStatus, flush } from "./lib/sync.js";
 
 const LEVELS = ["a2b1", "b2c1"];
-const ORDER = [14, 3, 19, 8, 22, 1, 11, 24, 6, 17, 5, 20, 9, 13, 2, 23, 16, 10, 4, 21, 7, 15, 12, 18];
-const WIDE = new Set([6, 13, 19]);
-const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2"/><rect x="2.5" y="7" width="11" height="8" rx="2"/></svg>';
 
 const params = new URLSearchParams(location.search);
 const level = LEVELS.includes(params.get("level")) ? params.get("level") : "a2b1";
@@ -33,20 +30,15 @@ function status(d) {
 function render() {
   const g = $("#grid"); g.innerHTML = "";
   const today = teacher ? 0 : todayDay(now(), meta.year);
-  for (const d of ORDER) {
+  for (let d = 1; d <= 24; d++) {
     const st = status(d), info = dayInfo(d);
     const b = el("button", "door " + st);
     b.type = "button"; b.dataset.day = d;
-    if (d === 24) b.classList.add("big"); else if (WIDE.has(d)) b.classList.add("w2");
-    if (st === "opened" || st === "done") b.classList.add("ajar");
+    b.style.cssText = giftPlace(d);
     if (d === today) b.classList.add("today");
     const label = { locked: "fermée", available: "à ouvrir", opened: "ouverte", done: "terminée" }[st];
-    b.setAttribute("aria-label", `Jour ${d}, ${st === "locked" ? "" : info.title + ", "}${label}`);
-    const c = d === 24 ? "c3" : "c" + (d % 3);
-    b.innerHTML =
-      `<span class="inside"><span class="ie">${st === "locked" ? "" : esc(info.emoji)}</span></span>` +
-      `<span class="leaf ${c}"><span class="num">${d}</span>${st === "locked" ? LOCK : ""}</span>` +
-      (d === today ? `<span class="tag">Aujourd'hui</span>` : "") +
+    b.setAttribute("aria-label", `Jour ${d}, ${st === "locked" ? "" : info.title + ", "}${label}${st === "done" ? `, ${store.stars(d)} étoiles sur 3` : ""}`);
+    b.innerHTML = giftSvg(d, st === "done" ? "done" : st === "opened" ? "open" : "closed") +
       (st === "done" ? `<span class="stars" aria-hidden="true">${starStr(store.stars(d))}</span>` : "");
     b.addEventListener("click", () => onDoor(d, b));
     g.appendChild(b);
@@ -54,7 +46,6 @@ function render() {
   const n = store.openedCount();
   $("#count-n").textContent = n;
   $("#star-n").textContent = store.starTotal();
-  $("#bar").style.width = (n / 24 * 100) + "%";
 
   const dt = now();
   const txt = dt.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
@@ -71,9 +62,10 @@ async function onDoor(d, btn) {
   const st = status(d);
   if (st === "locked") { toast(`Patience ! Cette case s'ouvre le ${d} décembre.`); return; }
   if (st === "available") {
-    btn.classList.add("opening");
+    btn.classList.add("opened");
+    btn.querySelector(".lid")?.classList.add("up");
     store.open(d);
-    await wait(reduced ? 0 : 650);
+    await wait(reduced ? 0 : 600);
   }
   openDay(d);
 }
@@ -90,7 +82,7 @@ function openModal({ num, sub, title }) {
   $("#steps").innerHTML = "";
   $("#body").innerHTML = "";
   $("#modal").hidden = false;
-  pauseSnow(true);
+  document.body.classList.add("modal-open");
   document.body.style.overflow = "hidden";
   $("#sheet").scrollTop = 0;
   $("#close").focus();
@@ -98,7 +90,7 @@ function openModal({ num, sub, title }) {
 export function closeModal() {
   session?.abort(); session = null;
   $("#modal").hidden = true; document.body.style.overflow = "";
-  pauseSnow(false);
+  document.body.classList.remove("modal-open");
   stop();
   render();
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
@@ -162,7 +154,7 @@ $("#sound").onclick = e => {
 };
 function askReset() {
   const z = $("#reset-zone");
-  z.innerHTML = `<span class="small" style="color:var(--snow-dim)">Effacer tout le progrès ?</span>
+  z.innerHTML = `<span class="small">Effacer tout le progrès ?</span>
     <button class="link-btn danger" id="yes-reset" type="button">Oui, recommencer</button>
     <button class="link-btn" id="no-reset" type="button">Annuler</button>`;
   $("#yes-reset").onclick = () => { store.reset(); celebrated = false; restoreReset(); render(); toast("Le calendrier est remis à zéro."); };
@@ -183,7 +175,6 @@ async function init() {
   document.title = `Calendrier de l'Avent · ${meta.label || level}`;
   restoreReset();
   render();
-  startSnow($("#snow"));
   initSync();
 }
 

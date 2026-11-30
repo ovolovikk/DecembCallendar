@@ -28,7 +28,7 @@ export function reminderText(env, day, level, info) {
   const link = SITE + (LEVEL_PATH[level] || "");
   const head = info ? `Jour ${day} : ${info.title} ${info.emoji || ""}`.trim() : `Jour ${day} 🎄`;
   const contact = String(env.CONTACT || "").replace(/^@/, "");
-  return `<b>${esc(head)}</b>\nВідкривай календар 👉 ${link}` +
+  return `<b>${esc(head)}</b>\nВідкривай календар 👉 <a href="${link}">тиць</a>` +
     (contact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "");
 }
 

@@ -158,9 +158,9 @@ test("daily reminder: each student once, own level link and title, teachers skip
   const to = Object.fromEntries(sent.map(s => [s.body.chat_id, s.body.text]));
   assert.deepEqual(Object.keys(to).map(Number).sort(), [STUDENT, OTHER]);
   assert.match(to[STUDENT], /Jour 2 🎄/); // level unknown: no title
-  assert.match(to[STUDENT], /DecembCallendar\/\n|DecembCallendar\/$|DecembCallendar\/\s/); // no level known yet: plain link
+  assert.match(to[STUDENT], /href="https:\/\/ovolovikk.github.io\/DecembCallendar\/">тиць/); // no level known yet: plain link
   assert.match(to[OTHER], /Jour 2 : Paré pour le grand froid/);
-  assert.match(to[OTHER], /DecembCallendar\/advanced\//);
+  assert.match(to[OTHER], /<a href="[^"]*DecembCallendar\/advanced\/">тиць<\/a>/);
   assert.match(to[OTHER], /пиши @prof/);
   sent = [];
   await run();

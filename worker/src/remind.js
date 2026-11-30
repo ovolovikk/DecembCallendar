@@ -29,7 +29,8 @@ export function reminderText(env, day, level, info, code) {
   const head = info ? `Jour ${day} : ${info.title} ${info.emoji || ""}`.trim() : `Jour ${day} 🎄`;
   const contact = String(env.CONTACT || "").replace(/^@/, "");
   return `<b>${esc(head)}</b>\nВідкривай календар 👉 <a href="${link}">тиць</a>` +
-    (contact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "");
+    (contact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "") +
+    "\n\nBonne chance 🎄";
 }
 
 /** Students (not teachers) still to remind today, with their level. */

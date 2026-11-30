@@ -2,6 +2,10 @@
   "level": "b2c1",
   "label": "Niveau B2–C1",
   "year": 2026,
-  "available": [],
-  "days": {}
+  "available": [1, 2],
+  "days": {
+    "1": { "title": "Un froid de canard", "emoji": "🥶" },
+    "2": { "title": "Paré pour le grand froid", "emoji": "🧤" },
+    "3": { "title": "D'où vient le marché de Noël ?", "emoji": "🎪" }
+  }
 }

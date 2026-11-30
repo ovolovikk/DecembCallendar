@@ -27,3 +27,9 @@ CREATE TABLE IF NOT EXISTS results (
   notified INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (code, level, day)
 );
+-- Per student: the level of the last teacher link they opened (restored on a new device).
+CREATE TABLE IF NOT EXISTS prefs (
+  tg_id INTEGER PRIMARY KEY,
+  level TEXT,
+  updated_at TEXT
+);

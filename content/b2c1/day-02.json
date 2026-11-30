@@ -1,0 +1,60 @@
+{
+  "day": 2,
+  "level": "b2c1",
+  "title": "Paré pour le grand froid",
+  "vocab": ["une cagoule", "un passe-montagne", "des moufles", "des mitaines", "une parka", "un cache-nez", "un anorak", "des après-ski", "un bonnet à pompon", "un col roulé"],
+  "activities": [
+    {
+      "type": "points",
+      "title": "Étape 1 · Le bonhomme bien équipé",
+      "intro": "Touche chaque point pour découvrir le mot précis. Ensuite, on vérifie !",
+      "scene": { "name": "snowman", "pieces": { "bonnet": "rouge", "echarpe": "vert", "gants": "jaune", "manteau": "bleu", "bottes": "marron", "nez": "orange", "cailloux": true, "bras": true } },
+      "points": [
+        { "x": 50, "y": 12, "word": "le bonnet à pompon" },
+        { "x": 44, "y": 24, "word": "les yeux en charbon" },
+        { "x": 62, "y": 28, "word": "le nez en carotte" },
+        { "x": 50, "y": 37, "word": "le sourire en cailloux" },
+        { "x": 58, "y": 45, "word": "le cache-nez" },
+        { "x": 13, "y": 35, "word": "les moufles" },
+        { "x": 80, "y": 41, "word": "les bras en brindilles" },
+        { "x": 33, "y": 56, "word": "la parka" },
+        { "x": 41, "y": 94, "word": "les après-ski" }
+      ],
+      "quiz": true
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 2 · Le mot juste",
+      "intro": "Ces vêtements se ressemblent, mais ils ne sont pas pareils. Choisis le mot précis.",
+      "questions": [
+        { "image": "🥷", "text": "Il couvre toute la tête et le visage ; on ne voit que les yeux (et parfois la bouche).", "options": ["un passe-montagne", "un bonnet à pompon", "un cache-nez"], "answer": "un passe-montagne" },
+        { "image": "🧤", "text": "Des gants sans doigts séparés : seul le pouce est à part.", "options": ["des moufles", "des mitaines", "des après-ski"], "answer": "des moufles", "explanation": "Les moufles gardent les doigts ensemble, c'est plus chaud." },
+        { "image": "✍️", "text": "Des gants qui laissent le bout des doigts libre, pratiques pour écrire ou utiliser son téléphone.", "options": ["des mitaines", "des moufles", "une cagoule"], "answer": "des mitaines" },
+        { "image": "🧥", "text": "Un long manteau très chaud, avec une capuche souvent bordée de fourrure.", "options": ["une parka", "un anorak", "un col roulé"], "answer": "une parka", "explanation": "L'anorak est plutôt une veste courte et imperméable, qu'on enfile souvent par la tête." },
+        { "image": "🧶", "text": "Un pull dont le col monte haut et se replie autour du cou.", "options": ["un col roulé", "un cache-nez", "un anorak"], "answer": "un col roulé" },
+        { "image": "🧣", "text": "Une longue écharpe qu'on remonte jusqu'au nez.", "options": ["un cache-nez", "une cagoule", "un col roulé"], "answer": "un cache-nez" },
+        { "image": "🎿", "text": "Les grosses bottes chaudes qu'on met à la station, quand on enlève les chaussures de ski.", "options": ["des après-ski", "des mitaines", "des moufles"], "answer": "des après-ski" }
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Étape 3 · Grammaire du bonhomme",
+      "intro": "Complète chaque phrase : choisis la bonne forme. Attention au conditionnel, aux pronoms et à l'accord.",
+      "heading": "On habille le bonhomme de neige",
+      "doneText": "✓ Bravo, toutes les phrases sont justes !",
+      "lines": [
+        { "text": "Si j'étais toi, je lui {mettrais|mettrai|mettais} une cagoule." },
+        { "text": "Si le bonhomme avait froid aux mains, on lui {enfilerait|enfilera|enfilait} des moufles." },
+        { "text": "S'il portait une parka, il n'{aurait|avait|aurait eu} pas froid." },
+        { "text": "Les bottes ? Mets-{les|leur|lui} au bonhomme !" },
+        { "text": "Donne-{lui|le|leur} une carotte." },
+        { "text": "L'écharpe ? Mets-{la-lui|lui-la|le-lui} !" },
+        { "text": "Les boutons ? Colle-{lui-en|en-lui|les-lui} trois sur le ventre." },
+        { "text": "Les bottes que je lui ai {données|donné|donnés} sont trop petites." },
+        { "text": "Si tu m'avais prévenu, je lui {aurais offert|offrirais|avais offert} un cache-nez." },
+        { "text": "Tu {aurais dû|avais dû|auras dû} lui mettre un bonnet !" },
+        { "text": "S'il avait fait moins froid, nous ne lui {aurions|avions|aurons} pas {enfilé|enfiler|enfilés} de passe-montagne." }
+      ]
+    }
+  ]
+}

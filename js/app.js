@@ -16,21 +16,23 @@ const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A
 
 const params = new URLSearchParams(location.search);
 const teacher = params.get("teacher") === "1";
-const level = pickLevel();
+const { level, levelFromLink } = pickLevel();
 
 // The teacher sends one link per level. The first visit remembers it, so opening the site
-// later from the plain address still shows the student their own level.
+// later from the plain address still shows the student their own level. Once linked to
+// Telegram, the bot also remembers it for the student's other devices (see refreshTg).
 function pickLevel() {
   const folder = location.pathname.split("/").filter(Boolean).pop();
   const fromUrl = params.get("level") || LEVEL_PATHS[folder];
+  if (LEVELS.includes(fromUrl)) {
+    if (!teacher) saveLevel(fromUrl);
+    return { level: fromUrl, levelFromLink: true };
+  }
   let saved = null;
   try { saved = localStorage.getItem("avent-level"); } catch (e) { /* storage blocked */ }
-  if (LEVELS.includes(fromUrl)) {
-    if (!teacher && fromUrl !== saved) try { localStorage.setItem("avent-level", fromUrl); } catch (e) { /* ignore */ }
-    return fromUrl;
-  }
-  return LEVELS.includes(saved) ? saved : "a2b1";
+  return { level: LEVELS.includes(saved) ? saved : "a2b1", levelFromLink: false };
 }
+function saveLevel(lv) { try { localStorage.setItem("avent-level", lv); } catch (e) { /* ignore */ } }
 const now = makeClock(params.get("date"));
 const store = createStore(level, teacher);
 let meta = { label: "", year: 2026, available: [], days: {} };
@@ -202,6 +204,8 @@ function drawTg() {
   if (!syncEnabled() || teacher) { a.hidden = true; return; }
   a.hidden = false;
   const name = linkedName();
+  // Once linked, progress comes back from the bot, so a local reset would only be undone.
+  $("#reset-zone").hidden = !!name;
   if (name) {
     a.innerHTML = `${TG_ICON}<span>Telegram · ${esc(name)}</span>`;
     a.removeAttribute("href"); a.classList.add("linked");
@@ -214,8 +218,16 @@ function drawTg() {
 }
 async function refreshTg() {
   if (!syncEnabled() || teacher) return;
-  await checkStatus();
+  const s = await checkStatus(levelFromLink ? level : null);
   drawTg();
+  if (s?.linked) {
+    // Another device of this student opened a teacher link: follow that level.
+    if (!levelFromLink && s.level && s.level !== level && LEVELS.includes(s.level)) {
+      saveLevel(s.level); location.reload(); return;
+    }
+    // Days finished on another device show up here too.
+    if (store.mergeRemote(s.progress?.[level])) render();
+  }
   flush(store);
 }
 function initSync() {

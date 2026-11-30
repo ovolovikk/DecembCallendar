@@ -32,7 +32,7 @@ export default function gaps(body, act, api) {
     const show = () => {
       body.querySelector("#gc").textContent = `${Math.min(cur + 1, all.length)} / ${all.length}`;
       if (cur >= all.length) {
-        opts.remove(); ck.lock(); ck.good("✓ Bravo, le dialogue est complet !");
+        opts.remove(); ck.lock(); ck.good(act.doneText || "✓ Bravo, le dialogue est complet !");
         const go = el("button", "btn gold", "Continuer"); go.type = "button"; go.onclick = () => done();
         ck.row.append(go); go.focus(); return;
       }

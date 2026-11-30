@@ -61,8 +61,9 @@ export default function points(body, act, api) {
       }
       wrongHere = 0;
       const w = pts[order[qi]].word;
-      ask.innerHTML = `Où est <strong>${esc(w)}</strong> ?`;
-      say(`Où est ${w} ?`);
+      const v = /^les /i.test(w) ? "sont" : "est";
+      ask.innerHTML = `Où ${v} <strong>${esc(w)}</strong> ?`;
+      say(`Où ${v} ${w} ?`);
       ck.reset(act.hint);
     }
     async function onGuess(i, b) {

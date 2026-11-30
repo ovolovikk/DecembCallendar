@@ -22,11 +22,13 @@ export function getCode() {
 export const linkUrl = () => `https://t.me/${BOT}?start=${getCode()}`;
 export function linkedName() { try { return localStorage.getItem(NAME_KEY); } catch (e) { return null; } }
 
-export async function checkStatus() {
+/** Asks the bot whether this browser is linked. `level`: only when it came from the teacher's link. */
+export async function checkStatus(level = null) {
   const code = getCode();
   if (!syncEnabled() || !code) return null;
   try {
-    const r = await fetch(`${API}/api/status?code=${encodeURIComponent(code)}`, { cache: "no-store" });
+    const q = `code=${encodeURIComponent(code)}${level ? `&level=${encodeURIComponent(level)}` : ""}`;
+    const r = await fetch(`${API}/api/status?${q}`, { cache: "no-store" });
     if (!r.ok) return null;
     const s = await r.json();
     try { s.linked ? localStorage.setItem(NAME_KEY, s.name || "✓") : localStorage.removeItem(NAME_KEY); } catch (e) { /* ignore */ }

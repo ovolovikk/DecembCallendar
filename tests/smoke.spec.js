@@ -23,8 +23,9 @@ const mode = () => {
 };
 async function press(loc) {
   await loc.scrollIntoViewIfNeeded();
-  if (test.info().project.use.hasTouch) await loc.tap();
-  else await loc.click();
+  if (!test.info().project.use.hasTouch) return loc.click();
+  // Emulated WebKit sometimes never finishes a tap right after a scroll (CI only); a click is the same event for the page.
+  await loc.tap({ timeout: 10000 }).catch(e => { if (/Timeout/.test(e.message)) return loc.click(); throw e; });
 }
 const center = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 async function inView(page, loc) {
@@ -199,6 +200,13 @@ const play = {
     await expect(page.locator(".read-text strong").first()).toBeVisible();
     await press(btn(page, a.button || "J'ai lu le texte"));
   },
+  async order(page, a) {
+    if (a.youtube) await expect(page.locator(".video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
+    for (const t of a.items.flat()) await press(page.locator(".tray").getByRole("button", { name: t, exact: true }));
+    await press(btn(page, "Vérifier"));
+    await expect(page.locator(".ord-slot.ok")).toHaveCount(a.items.flat().length);
+    await press(btn(page, "Continuer"));
+  },
   async gaps(page, a) {
     const answers = a.lines.flatMap(l => [...l.text.matchAll(/\{([^}|]+)\|/g)].map(m => m[1].trim()));
     for (const [i, ans] of answers.entries()) {
@@ -316,10 +324,18 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-test("b2c1 level loads with its own label and no content yet", async ({ page }) => {
+for (const d of [1, 2]) {
+  test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
+    await page.goto(`/advanced/?date=${date(d)}`);
+    await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
+    await playDay(page, d, "b2c1");
+    await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "3 étoiles sur 3");
+  });
+}
+
+test("b2c1 day without content says Bientôt", async ({ page }) => {
   await page.goto(`/?level=b2c1&date=${date(3)}`);
-  await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
-  await openDay(page, 1);
+  await openDay(page, 3);
   await expect(page.locator("#body")).toContainText("Bientôt");
 });
 

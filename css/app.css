@@ -41,6 +41,7 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
   width:min(760px, 100%); max-height:100%; overflow:auto; overscroll-behavior:contain; border-radius:18px;
   background:var(--paper); color:var(--ink); box-shadow:0 40px 80px rgba(0,0,0,.5);
   animation:pop .35s cubic-bezier(.3,.8,.3,1.2); color-scheme:light;
+  scroll-padding-top:96px; scroll-padding-bottom:16px; /* keep scrolled-to items clear of the sticky header */
 }
 @keyframes pop{from{transform:scale(.94); opacity:0}}
 .sheet-head{
@@ -343,3 +344,24 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important; transition:none!important}
 }
+
+/* order: tap cards into numbered places (optional thermometer) */
+.ord-area{display:flex; flex-direction:column; gap:14px}
+.ord{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; flex:1; min-width:0}
+.ord-slot{
+  width:100%; display:flex; align-items:center; gap:10px; text-align:left; min-height:44px; padding:6px 10px;
+  border:2px dashed var(--paper-2); border-radius:12px; background:#fff; color:var(--ink); font-weight:700; font-size:14px
+}
+.ord-slot .no{flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--paper-2); color:var(--muted); font-size:12px}
+.ord-slot.filled{border-style:solid; border-color:var(--gold)}
+.ord-slot.ok{border-color:var(--ok); background:#e6f3ea; opacity:1}
+.ord-slot.ok .no{background:var(--ok); color:#fff}
+.ord-slot.bad{animation:shake .4s; border-color:var(--bad)}
+.ord-scale{display:flex; gap:10px; align-items:stretch}
+.thermo{flex:none; width:52px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; font-weight:800; color:var(--muted); text-align:center}
+.thermo i{flex:1; width:14px; border-radius:7px; background:linear-gradient(#f0a35b, #f3d9a6 18%, #a9cdf2 40%, #3f6fbf 75%, #1f3b7a)}
+.reread.vid .video{margin-top:8px}
+.zones:has(.zone.def){grid-template-columns:1fr}
+.zone.def{min-height:0; flex-direction:row; text-align:left; align-items:center}
+.zone.def .d{flex:1; font-size:14px; line-height:1.35}
+.zone.def .slot{width:42%; flex:none}

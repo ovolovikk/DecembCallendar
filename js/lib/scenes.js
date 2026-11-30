@@ -26,6 +26,7 @@ const PIECES = {
   bottes: col => `<g fill="${col}"><path d="M60 250 h26 v14 h10 q4 0 4 6 h-40 Z"/><path d="M114 250 h26 v20 h-40 q0-6 4-6 h10 Z"/></g>`,
   nez: col => `<path d="M100 70 L136 77 L100 83 Z" fill="${col}"/>`,
   sourire: col => `<path d="M84 86 Q100 100 116 86" stroke="${col}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  cailloux: () => `<g fill="#6f7480">${[[84, 86], [90, 92], [97, 95], [104, 95], [111, 92], [117, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.8"/>`).join("")}</g>`,
   echarpe: col => `<rect x="64" y="94" width="72" height="14" rx="7" fill="${col}"/>
       <rect x="110" y="100" width="14" height="40" rx="5" fill="${col}"/>
       <path d="M112 134 v8 M117 134 v8 M122 134 v8" stroke="${col}" stroke-width="2.5"/>`,
@@ -39,7 +40,7 @@ const PIECES = {
       <circle cx="20" cy="86" r="4.5"/><circle cx="180" cy="86" r="4.5"/></g>`,
 };
 // Draw order (back to front).
-const ORDER = ["bras", "manteau", "pull", "boutons", "bottes", "HEAD", "nez", "sourire", "echarpe", "bonnet", "chapeau", "gants"];
+const ORDER = ["bras", "manteau", "pull", "boutons", "bottes", "HEAD", "nez", "sourire", "cailloux", "echarpe", "bonnet", "chapeau", "gants"];
 
 const BODY = `<ellipse cx="100" cy="272" rx="110" ry="10" fill="#fff" opacity=".8"/>
   <circle cx="100" cy="216" r="52" fill="#fbfdff" stroke="#c9d6ea" stroke-width="2"/>
@@ -67,7 +68,7 @@ export function snowman(pieces = {}, { bg = true, cls = "" } = {}) {
 const ICON_VB = {
   bonnet: "56 -4 88 66", chapeau: "50 -4 100 60", echarpe: "58 88 84 60", gants: "-2 76 36 30",
   manteau: "44 94 112 100", pull: "50 94 100 90", bottes: "54 244 92 30", nez: "94 62 46 28",
-  boutons: "80 112 40 66", sourire: "78 76 44 30", bras: "4 80 60 50",
+  boutons: "80 112 40 66", sourire: "78 76 44 30", cailloux: "78 76 44 30", bras: "4 80 60 50",
 };
 export function pieceIcon(piece, color) {
   const col = c(color, piece);

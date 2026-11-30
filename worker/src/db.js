@@ -86,6 +86,29 @@ export async function pendingLetters(db, code) {
   return results;
 }
 
+export function setLevel(db, tgId, level, now = new Date().toISOString()) {
+  return db.prepare(
+    `INSERT INTO prefs (tg_id, level, updated_at) VALUES (?1, ?2, ?3)
+     ON CONFLICT (tg_id) DO UPDATE SET level = excluded.level, updated_at = excluded.updated_at`
+  ).bind(tgId, level, now).run();
+}
+
+export async function levelOf(db, tgId) {
+  const row = await db.prepare(`SELECT level FROM prefs WHERE tg_id = ?1`).bind(tgId).first();
+  return row?.level ?? null;
+}
+
+/** Best stars per level and day over all the student's browsers: { a2b1: { "1": 3 } }. */
+export async function progressOf(db, tgId) {
+  const { results } = await db.prepare(
+    `SELECT r.level, r.day, MAX(r.stars) AS stars FROM results r JOIN students s ON s.code = r.code
+     WHERE s.tg_id = ?1 GROUP BY r.level, r.day`
+  ).bind(tgId).all();
+  const out = {};
+  for (const r of results) (out[r.level] ||= {})[r.day] = r.stars;
+  return out;
+}
+
 export function markNotified(db, code, level, day) {
   return db.prepare(`UPDATE results SET notified = 1 WHERE code = ?1 AND level = ?2 AND day = ?3`).bind(code, level, day).run();
 }

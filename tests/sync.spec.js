@@ -2,19 +2,22 @@
 import { test, expect } from "@playwright/test";
 
 const API = "https://api.test";
-async function withBot(page, { linked = false } = {}) {
-  const posts = [];
+async function withBot(page, { linked = false, level = null, progress = {} } = {}) {
+  const posts = [], statusLevels = [];
   let isLinked = linked;
   await page.route("**/js/config.js", r => r.fulfill({ contentType: "text/javascript", body: `export const API = "${API}"; export const BOT = "TestBot";` }));
   await page.route(`${API}/**`, async r => {
     const req = r.request();
     const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type" };
     if (req.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
-    if (req.url().includes("/api/status")) return r.fulfill({ headers: cors, json: { linked: isLinked, name: isLinked ? "Dima" : null } });
+    if (req.url().includes("/api/status")) {
+      statusLevels.push(new URL(req.url()).searchParams.get("level"));
+      return r.fulfill({ headers: cors, json: isLinked ? { linked: true, name: "Dima", level, progress } : { linked: false, name: null } });
+    }
     if (req.url().includes("/api/result")) { posts.push(req.postDataJSON()); return r.fulfill({ headers: cors, json: { ok: true, linked: isLinked } }); }
     return r.fulfill({ status: 404 });
   });
-  return { posts, link: () => { isLinked = true; } };
+  return { posts, statusLevels, link: () => { isLinked = true; } };
 }
 
 test("not linked: Telegram button opens the bot with this browser's code", async ({ page }) => {
@@ -57,4 +60,23 @@ test("teacher mode never sends anything", async ({ page }) => {
   await expect(page.locator("#tg-btn")).toBeHidden();
   await page.waitForTimeout(500);
   expect(bot.posts.length).toBe(0);
+});
+
+test("teacher link level is reported to the bot; plain address does not send one", async ({ page }) => {
+  const bot = await withBot(page, { linked: true, level: "b2c1" });
+  await page.goto("/advanced/");
+  await expect.poll(() => bot.statusLevels[0]).toBe("b2c1");
+  await page.goto("/");
+  await expect.poll(() => bot.statusLevels.length).toBeGreaterThan(1);
+  expect(bot.statusLevels.at(-1)).toBeNull();
+});
+
+test("new device: after linking, the level and stars from the bot come back", async ({ page }) => {
+  await withBot(page, { linked: true, level: "b2c1", progress: { b2c1: { 1: 3, 2: 2 }, a2b1: { 5: 1 } } });
+  await page.goto("/?date=2026-12-03");
+  await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
+  await expect(page.locator('.door[data-day="1"]')).toHaveClass(/done/);
+  await expect(page.locator('.door[data-day="2"]')).toHaveClass(/done/);
+  await expect(page.locator("#star-n")).toHaveText("5");
+  await expect(page.locator("#reset-zone")).toBeHidden();
 });

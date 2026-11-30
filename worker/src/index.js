@@ -1,6 +1,6 @@
 // Cloudflare Worker: receives results from the calendar site and runs the Telegram bot webhook.
-import { validateResult, CODE_RE } from "./validate.js";
-import { saveResult, userByCode } from "./db.js";
+import { validateResult, CODE_RE, LEVELS } from "./validate.js";
+import { saveResult, userByCode, setLevel, levelOf, progressOf } from "./db.js";
 import { handleUpdate, notifyLetters, nameOf, tg } from "./bot.js";
 
 const MAX_BODY = 32 * 1024;
@@ -48,7 +48,13 @@ export default {
         const code = url.searchParams.get("code") || "";
         if (!CODE_RE.test(code)) return json({ error: "code" }, 400, cors);
         const user = await userByCode(env.DB, code);
-        return json({ linked: !!user, name: user ? nameOf(user) : null, bot: env.BOT_USERNAME || null }, 200, cors);
+        const bot = env.BOT_USERNAME || null;
+        if (!user) return json({ linked: false, name: null, bot }, 200, cors);
+        // The site sends ?level= only when it came from the teacher's link; a new device gets it back.
+        const lv = url.searchParams.get("level");
+        if (Object.hasOwn(LEVELS, lv)) await setLevel(env.DB, user.tg_id, lv);
+        const [level, progress] = await Promise.all([levelOf(env.DB, user.tg_id), progressOf(env.DB, user.tg_id)]);
+        return json({ linked: true, name: nameOf(user), bot, level, progress }, 200, cors);
       }
 
       if (url.pathname === "/tg" && req.method === "POST") {

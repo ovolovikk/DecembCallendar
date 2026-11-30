@@ -35,6 +35,18 @@ export function createStore(level, teacher) {
     doneCount: () => Object.keys(prog.done).length,
     starTotal: () => Object.values(prog.done).reduce((a, b) => a + b, 0),
     shiftOutbox() { prog.outbox.shift(); save(); },
+    /** Best stars from the bot ({ day: stars }, all devices). Keeps the better score; true if anything changed. */
+    mergeRemote(days) {
+      if (teacher || !days) return false;
+      let changed = false;
+      for (const [d, s] of Object.entries(days)) {
+        const n = Number(d), stars = Number(s);
+        if (!(n >= 1 && n <= 24 && stars >= 1 && stars <= 3) || (prog.done[n] || 0) >= stars) continue;
+        prog.done[n] = stars; delete prog.opened[n]; changed = true;
+      }
+      if (changed) save();
+      return changed;
+    },
     reset() { const keep = prog.outbox; prog = empty(); prog.outbox = keep; save(); },
   };
 }

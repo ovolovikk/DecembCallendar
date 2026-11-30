@@ -61,7 +61,23 @@ test("student links with /start <code>; status reports the profile name", async 
   await update(msg(STUDENT, `/start ${CODE}`));
   assert.match(texts()[0], /C'est bon, Dima/);
   const s = await (await call(`/api/status?code=${CODE}`)).json();
-  assert.deepEqual(s, { linked: true, name: "Dima", bot: "TestBot" });
+  assert.deepEqual(s, { linked: true, name: "Dima", bot: "TestBot", level: null, progress: {} });
+});
+
+test("a second device gets the student's level and best stars back", async () => {
+  const PHONE = "phonephonephone012345";
+  await result({ day: 1, stars: 2 });
+  await result({ day: 2, stars: 3, level: "b2c1" });
+  await update(msg(STUDENT, `/start ${CODE}`));
+  await call(`/api/status?code=${CODE}&level=b2c1`); // laptop opened the teacher's B2–C1 link
+  await call("/api/result", { method: "POST", body: { code: PHONE, level: "a2b1", day: 1, stars: 3, errors: 0, late: false } });
+  assert.deepEqual(await (await call(`/api/status?code=${PHONE}`)).json(), { linked: false, name: null, bot: "TestBot" });
+  await update(msg(STUDENT, `/start ${PHONE}`));
+  const s = await (await call(`/api/status?code=${PHONE}`)).json();
+  assert.equal(s.level, "b2c1");
+  assert.deepEqual(s.progress, { a2b1: { 1: 3 }, b2c1: { 2: 3 } });
+  await call(`/api/status?code=${PHONE}&level=nope`);
+  assert.equal((await (await call(`/api/status?code=${CODE}`)).json()).level, "b2c1");
 });
 
 test("letter sent before linking reaches the teachers once, after /start", async () => {

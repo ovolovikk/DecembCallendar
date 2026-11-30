@@ -16,9 +16,10 @@ export default function drag(body, act, api) {
       tray.appendChild(b);
     }
     for (const p of shuffle(pairs)) {
-      const z = el("button", "zone dnd-zone", (p.photo ? `<img class="ph" src="${esc(api.asset(p.photo))}" alt="">` : `<span class="pic" aria-hidden="true">${esc(p.target)}</span>`) + `<span class="slot">?</span>`);
-      z.type = "button"; z.dataset.k = p.k; z.setAttribute("aria-label", p.photo ? `Photo ${+p.k + 1}` : `Case ${p.targetLabel || p.target}`);
+      const z = el("button", "zone dnd-zone", (p.photo ? `<img class="ph" src="${esc(api.asset(p.photo))}" alt="">` : p.def ? `<span class="d">${esc(p.def)}</span>` : `<span class="pic" aria-hidden="true">${esc(p.target)}</span>`) + `<span class="slot">?</span>`);
+      z.type = "button"; z.dataset.k = p.k; z.setAttribute("aria-label", p.photo ? `Photo ${+p.k + 1}` : p.def ? `Définition : ${p.def}` : `Case ${p.targetLabel || p.target}`);
       if (p.photo) z.classList.add("photo");
+      if (p.def) z.classList.add("def");
       zones.appendChild(z);
     }
     const area = el("div"); area.style.cssText = "display:flex;flex-direction:column;gap:14px";
@@ -32,7 +33,7 @@ export default function drag(body, act, api) {
     const fill = (z, p) => {
       z.classList.add("filled"); z.disabled = true;
       z.querySelector(".slot").textContent = p.text;
-      z.setAttribute("aria-label", `${p.photo ? "Photo" : p.target} : ${p.text}`);
+      z.setAttribute("aria-label", `${p.photo ? "Photo" : p.def || p.target} : ${p.text}`);
       tray.querySelector(`[data-k="${p.k}"]`)?.remove();
       left--;
     };

@@ -1,0 +1,59 @@
+{
+  "day": 1,
+  "level": "b2c1",
+  "title": "Un froid de canard",
+  "vocab": ["il fait frais", "être en dessous de zéro", "il gèle", "un froid mordant", "un froid vif", "il fait un froid de canard", "il fait un temps de chien", "il gèle à pierre fendre", "ça caille à mort", "s'emmitoufler"],
+  "activities": [
+    {
+      "type": "order",
+      "title": "Étape 1 · Du frais au glacial",
+      "intro": "Range les expressions de la plus « chaude » à la plus froide : touche-les dans l'ordre, de +5 °C à −25 °C. Touche une place pour la vider.",
+      "hint": "Il gèle à partir de 0 °C. Les expressions familières comme « ça caille à mort » sont tout en bas.",
+      "scale": { "top": "+5 °C", "bottom": "−25 °C" },
+      "doneText": "✓ Bravo ! Tu sais parler du froid comme un Français.",
+      "items": [
+        "il fait frais",
+        "il fait froid",
+        "être en dessous de zéro",
+        "il gèle",
+        ["il fait un froid de canard", "un froid mordant", "le froid vif", "il fait un temps de chien"],
+        ["il gèle à pierre fendre", "ça caille à mort"]
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Étape 2 · La vague de froid",
+      "intro": "Regarde le reportage, puis remets les événements dans l'ordre : touche-les du premier au dernier.",
+      "youtube": "vNGy8iUF-qI",
+      "videoTitle": "Reportage : vague de froid en France",
+      "hint": "Le reportage commence en plateau avec la présentatrice et finit sur la météo des prochains jours.",
+      "doneText": "✓ Bravo, tu as bien suivi le reportage !",
+      "items": [
+        "La présentatrice parle d'une vague de froid qui touche plusieurs régions de France.",
+        "Le reportage présente une vague d'air polaire venue de Scandinavie qui s'est installée dans le nord-est du pays.",
+        "Deux promeneuses admirent le paysage gelé et profitent du soleil qui se lève.",
+        "Le journaliste annonce une température de 4 degrés, avec un ressenti de −7 degrés, notamment à cause de l'humidité.",
+        "Une femme raconte comment elle s'habille pour promener son chien : plusieurs couches de vêtements et deux paires de chaussettes.",
+        "Un sportif explique que ses doigts sont d'abord gelés, mais qu'après un échauffement, il supporte mieux le froid.",
+        "Une cliente explique qu'une raclette est une excellente occasion de rester au chaud avec sa famille et ses proches.",
+        "Un commerçant explique que les ventes de raclette, de reblochon et de Mont d'Or augmentent quand les températures baissent.",
+        "Les terrasses des cafés sont presque désertes : les clients préfèrent boire un café chaud à l'intérieur.",
+        "Un journaliste précise que les températures devraient repasser au-dessus de zéro dans les prochains jours."
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 3 · Les mots du reportage",
+      "intro": "Glisse chaque expression à côté de sa définition. Tu peux aussi toucher l'expression, puis la définition.",
+      "hint": "« Se ruer », c'est courir vers quelque chose, tous en même temps.",
+      "pairs": [
+        { "text": "s'emmitoufler", "def": "S'envelopper chaudement dans des vêtements épais." },
+        { "text": "porter plusieurs couches", "def": "Mettre plusieurs vêtements les uns sur les autres pour garder la chaleur." },
+        { "text": "se ruer sur quelque chose", "def": "Se précipiter, tous en même temps, pour acheter ou prendre quelque chose." },
+        { "text": "l'humidité", "def": "L'eau présente dans l'air, qui rend le froid plus pénétrant." },
+        { "text": "un gilet polaire", "def": "Une veste douce et légère en tissu synthétique très chaud." },
+        { "text": "avoir les doigts gelés", "def": "Avoir si froid aux mains qu'on ne sent presque plus ses doigts." }
+      ]
+    }
+  ]
+}

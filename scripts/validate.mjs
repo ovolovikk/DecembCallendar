@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps"];
-const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "bras"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order"];
+const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const COLORS = ["rouge", "bleu", "vert", "noir", "jaune", "orange", "blanc", "violet", "rose", "marron"];
 
 let errors = 0, warnings = 0;
@@ -85,10 +85,10 @@ const checkers = {
   drag(f, a, w) {
     if (!arr(a.pairs, 2)) return err(f, `${w}: au moins 2 "pairs"`);
     a.pairs.forEach((p, i) => {
-      if (!str(p.text) || !(str(p.target) || str(p.photo))) err(f, `${w}.pairs[${i}]: "text" et "target" (ou "photo") requis`);
+      if (!str(p.text) || !(str(p.target) || str(p.photo) || str(p.def))) err(f, `${w}.pairs[${i}]: "text" et "target" (ou "photo", "def") requis`);
       if (p.photo) checkPhoto(f, `${w}.pairs[${i}]`, p.photo);
     });
-    if (!uniq(a.pairs.map(p => p.target || p.photo))) err(f, `${w}: deux cibles identiques`);
+    if (!uniq(a.pairs.map(p => p.target || p.photo || p.def))) err(f, `${w}: deux cibles identiques`);
   },
   points(f, a, w) {
     if (!a.scene?.name) err(f, `${w}: "scene.name" requis`);
@@ -115,6 +115,13 @@ const checkers = {
         if (q.color && !(a.colors || COLORS).includes(q.color)) err(f, `${w}.rounds[${i}]: couleur « ${q.color} » absente de la palette`);
       });
     });
+  },
+  order(f, a, w) {
+    if (!arr(a.items, 2)) return err(f, `${w}: au moins 2 "items"`);
+    const flat = a.items.flat();
+    if (!flat.every(str)) err(f, `${w}: "items" = textes (ou groupes de textes)`);
+    if (!uniq(flat)) err(f, `${w}: cartes en double`);
+    if (a.youtube && !/^[\w-]{11}$/.test(a.youtube)) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères`);
   },
   video(f, a, w) {
     if (!/^[\w-]{11}$/.test(a.youtube || "")) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères`);

@@ -1,7 +1,7 @@
 // Cloudflare Worker: receives results from the calendar site and runs the Telegram bot webhook.
 import { validateResult, CODE_RE, LEVELS } from "./validate.js";
 import { saveResult, userByCode, setLevel, levelOf, progressOf } from "./db.js";
-import { handleUpdate, notifyLetters, nameOf, tg, teachers } from "./bot.js";
+import { handleUpdate, notifyLetters, nameOf, tg, teachers, STUDENT_COMMANDS } from "./bot.js";
 import { adventDay, sendReminders, sendTestReminder } from "./remind.js";
 import { rosterLevel } from "./roster.js";
 
@@ -79,7 +79,7 @@ export default {
           url: `${url.origin}/tg`, secret_token: env.WEBHOOK_SECRET,
           allowed_updates: ["message", "callback_query"], drop_pending_updates: true,
         });
-        const cmds = await tg(env, "setMyCommands", { commands: [{ command: "eleves", description: "Liste des élèves" }] });
+        const cmds = await tg(env, "setMyCommands", { commands: STUDENT_COMMANDS });
         const me = await tg(env, "getMe", {});
         return json({ webhook: hook.ok, commands: cmds.ok, bot: me.result?.username }, 200);
       }

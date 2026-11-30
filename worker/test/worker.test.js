@@ -7,13 +7,15 @@ const SECRET = "s3cret-s3cret-s3cret";
 const TEACHER = 111, STUDENT = 222;
 const CODE = "abcdefghijklmnop0123";
 let env, sent;
+const menuCalls = []; // setMyCommands, kept apart: the bot sets menus once per worker instance
 
 beforeEach(() => {
   env = { DB: fakeD1(), BOT_TOKEN: "TEST", WEBHOOK_SECRET: SECRET, TEACHER_IDS: `${TEACHER}, 999`, ALLOWED_ORIGINS: "https://ovolovikk.github.io", BOT_USERNAME: "TestBot" };
   sent = [];
   globalThis.fetch = async (url, init) => {
     const method = String(url).split("/").pop();
-    sent.push({ method, body: JSON.parse(init.body) });
+    if (method === "setMyCommands") menuCalls.push({ method, body: JSON.parse(init.body) });
+    else sent.push({ method, body: JSON.parse(init.body) });
     return new Response(JSON.stringify({ ok: true, result: method === "getMe" ? { username: "TestBot" } : {} }));
   };
 });
@@ -144,10 +146,15 @@ test("Start in the bot: personal link, same code every time, linked; ?start=leve
   assert.notEqual(texts()[0].match(/\?c=([^"]+)/)[1], code);
 });
 
-test("anything else from a student: instructions with their Telegram id", async () => {
-  await update(msg(STUDENT, "salut"));
-  assert.match(texts()[0], /Se connecter à Telegram/);
-  assert.match(texts()[0], /222/);
+test("command menus: students get /calendrier only, the teacher also /eleves; any student message gets the link", async () => {
+  await update(msg(STUDENT, "/eleves"));
+  assert.match(texts()[0], /\?c=[A-Za-z0-9_-]{24}">тиць/);
+  await update(msg(TEACHER, "/eleves"));
+  const menus = menuCalls;
+  const global = menus.find(s => !s.body.scope), mine = menus.find(s => s.body.scope?.chat_id === TEACHER);
+  assert.deepEqual(global.body.commands.map(c => c.command), ["calendrier"]);
+  assert.deepEqual(mine.body.commands.map(c => c.command), ["eleves", "calendrier"]);
+  assert.ok(!menus.some(s => s.body.scope?.chat_id === STUDENT));
 });
 
 test("setup is protected by the secret", async () => {

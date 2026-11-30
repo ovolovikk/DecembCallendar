@@ -128,12 +128,27 @@ export async function handleUpdate(env, u) {
   if (u.callback_query) return onCallback(env, u.callback_query);
 }
 
+// Command menus: students see only /calendrier, the teacher also /eleves. Set once per worker
+// instance (cheap, idempotent), so no manual setup step is needed after a deploy.
+export const STUDENT_COMMANDS = [{ command: "calendrier", description: "Mon calendrier de l'Avent 🎄" }];
+export const TEACHER_COMMANDS = [{ command: "eleves", description: "Liste des élèves" }, ...STUDENT_COMMANDS];
+let menuSet = false;
+const teacherMenus = new Set();
+async function menus(env, chatId, teacher) {
+  if (!menuSet) { menuSet = true; await tg(env, "setMyCommands", { commands: STUDENT_COMMANDS }); }
+  if (teacher && !teacherMenus.has(chatId)) {
+    teacherMenus.add(chatId);
+    await tg(env, "setMyCommands", { commands: TEACHER_COMMANDS, scope: { type: "chat", chat_id: chatId } });
+  }
+}
+
 async function onMessage(env, m) {
   const from = m.from, chat = m.chat.id;
   if (m.chat.type !== "private" || !from) return;
   const [cmd, arg] = m.text.trim().split(/\s+/, 2);
   await pinTeacher(env, from); // HACK, see hack-teacher-by-username.js
   const teacher = await isTeacher(env, from.id);
+  await menus(env, chat, teacher);
 
   if (cmd === "/start" && arg && CODE_RE.test(arg)) {
     await db.linkCode(env.DB, arg, from);
@@ -149,8 +164,8 @@ async function onMessage(env, m) {
   }
   // A student presses Start in the bot (the teacher shares t.me/<bot>, optionally ?start=a2b1|b2c1):
   // link their personal code and send their own calendar link.
-  if (!teacher && cmd === "/start") {
-    if (Object.hasOwn(LEVELS, arg)) await db.setLevel(env.DB, from.id, arg);
+  if (!teacher || cmd === "/calendrier") {
+    if (cmd === "/start" && Object.hasOwn(LEVELS, arg)) await db.setLevel(env.DB, from.id, arg);
     const code = await personalCode(env, from.id);
     await db.linkCode(env.DB, code, from);
     const level = rosterLevel(env, from.username) ?? await db.levelOf(env.DB, from.id);
@@ -161,14 +176,8 @@ async function onMessage(env, m) {
     });
     return;
   }
-  if (teacher && ["/start", "/eleves", "/menu"].includes(cmd.split("@")[0])) {
-    await send(env, chat, await studentsView(env));
-    return;
-  }
-  await send(env, chat, {
-    text: "👋 Bonjour ! Ouvre le calendrier de l'Avent et appuie sur « Se connecter à Telegram ».\n\n" +
-      `<i>Ton identifiant Telegram : <code>${from.id}</code></i>`,
-  });
+  // The teacher: anything else opens the list of students.
+  await send(env, chat, await studentsView(env));
 }
 
 async function onCallback(env, q) {

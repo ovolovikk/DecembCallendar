@@ -99,7 +99,7 @@ export default {
     }
   },
 
-  // Cron (wrangler.toml): daily reminders to students, 1–24 December at noon Kyiv time.
+  // Cron (wrangler.toml): daily reminders to students, 1–24 December at 10:00 Kyiv time.
   async scheduled(event, env, ctx) {
     const day = adventDay(new Date(event.scheduledTime), env.TIMEZONE);
     if (!day) return;

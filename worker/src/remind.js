@@ -1,5 +1,5 @@
-// Daily reminder at noon (Kyiv): "Jour N : <title>", the student's own level link, who to ask.
-// Cron runs every 10 minutes from 12:00 to 12:50; each run sends to at most BATCH students who
+// Daily reminder at 10:00 (Kyiv): "Jour N : <title>", the student's own level link, who to ask.
+// Cron runs every 10 minutes from 10:00 to 10:50; each run sends to at most BATCH students who
 // haven't had today's reminder yet, so the free plan's subrequest limit is never hit.
 import { LEVELS } from "./validate.js";
 import { tg, esc } from "./bot.js";

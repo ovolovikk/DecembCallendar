@@ -3,6 +3,7 @@ import { validateResult, CODE_RE, LEVELS } from "./validate.js";
 import { saveResult, userByCode, setLevel, levelOf, progressOf } from "./db.js";
 import { handleUpdate, notifyLetters, nameOf, tg, teachers } from "./bot.js";
 import { adventDay, sendReminders, sendTestReminder } from "./remind.js";
+import { rosterLevel } from "./roster.js";
 
 const MAX_BODY = 32 * 1024;
 
@@ -54,7 +55,8 @@ export default {
         // The site sends ?level= only when it came from the teacher's link; a new device gets it back.
         const lv = url.searchParams.get("level");
         if (Object.hasOwn(LEVELS, lv)) await setLevel(env.DB, user.tg_id, lv);
-        const [level, progress] = await Promise.all([levelOf(env.DB, user.tg_id), progressOf(env.DB, user.tg_id)]);
+        const [saved, progress] = await Promise.all([levelOf(env.DB, user.tg_id), progressOf(env.DB, user.tg_id)]);
+        const level = rosterLevel(env, user.username) ?? saved;
         return json({ linked: true, name: nameOf(user), bot, level, progress }, 200, cors);
       }
 

@@ -182,3 +182,23 @@ test("/rappel previews the reminder to the sender", async () => {
   assert.match(sent.at(-1).body.text, /^<b>Jour \d+ : /);
   assert.match(sent.at(-1).body.text, /intermediate\//);
 });
+
+test("A2_STUDENTS roster: listed usernames are A2–B1, everyone else B2–C1", async () => {
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url, init) => String(url).includes("/meta.json")
+    ? new Response(JSON.stringify({ days: { 3: { title: String(url).includes("b2c1") ? "Marché B2" : "Marché A2", emoji: "🎪" } } }))
+    : base(url, init);
+  env.A2_STUDENTS = `@Nobody, @U${STUDENT}`; // case and @ don't matter
+  const A = "rosterAAAAAAAAAAAAAAA", B = "rosterBBBBBBBBBBBBBBB", NOUSER = 444;
+  await update(msg(STUDENT, `/start ${A}`));
+  await update({ message: { text: `/start ${B}`, from: { id: NOUSER, first_name: "Ira" }, chat: { id: NOUSER, type: "private" } } });
+  assert.equal((await (await call(`/api/status?code=${A}&level=b2c1`)).json()).level, "a2b1", "roster beats a wrong link");
+  assert.equal((await (await call(`/api/status?code=${B}`)).json()).level, "b2c1");
+  sent = [];
+  await new Promise(r => worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 3, 8, 0) }, env, { waitUntil: p => p.then(r) }));
+  const to = Object.fromEntries(sent.map(s => [s.body.chat_id, s.body.text]));
+  assert.match(to[STUDENT], /Marché A2[\s\S]*intermediate\//);
+  assert.match(to[NOUSER], /Marché B2[\s\S]*advanced\//);
+  delete env.A2_STUDENTS;
+  globalThis.fetch = base;
+});

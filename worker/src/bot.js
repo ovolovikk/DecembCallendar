@@ -3,6 +3,7 @@ import * as db from "./db.js";
 import { LEVELS, CODE_RE } from "./validate.js";
 import { pinnedTeacherIds, pinTeacher } from "./hack-teacher-by-username.js"; // HACK, see file
 import { adventDay, sendTestReminder } from "./remind.js";
+import { rosterLevel } from "./roster.js";
 
 const PAGE = 10;
 const MAX_TEXT = 3900; // Telegram limit is 4096
@@ -142,7 +143,7 @@ async function onMessage(env, m) {
   }
   // Hidden: preview of today's daily reminder (day 1 before December), for checking the wording.
   if (cmd === "/rappel") {
-    await sendTestReminder(env, chat, adventDay(new Date(), env.TIMEZONE) || 1, await db.levelOf(env.DB, from.id));
+    await sendTestReminder(env, chat, adventDay(new Date(), env.TIMEZONE) || 1, rosterLevel(env, from.username) ?? await db.levelOf(env.DB, from.id));
     return;
   }
   if (teacher && ["/start", "/eleves", "/menu"].includes(cmd.split("@")[0])) {

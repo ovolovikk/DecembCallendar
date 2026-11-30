@@ -3,6 +3,7 @@
 // haven't had today's reminder yet, so the free plan's subrequest limit is never hit.
 import { LEVELS } from "./validate.js";
 import { tg, esc } from "./bot.js";
+import { rosterLevel } from "./roster.js";
 
 export const SITE = "https://ovolovikk.github.io/DecembCallendar/";
 const LEVEL_PATH = { a2b1: "intermediate/", b2c1: "advanced/" };
@@ -35,7 +36,7 @@ export function reminderText(env, day, level, info) {
 /** Students (not teachers) still to remind today, with their level. */
 async function pending(env, day, teacherIds) {
   const { results } = await env.DB.prepare(
-    `SELECT u.tg_id,
+    `SELECT u.tg_id, u.username,
        COALESCE((SELECT level FROM prefs p WHERE p.tg_id = u.tg_id),
                 (SELECT r.level FROM results r JOIN students s ON s.code = r.code WHERE s.tg_id = u.tg_id ORDER BY r.last_at DESC LIMIT 1)) AS level
      FROM users u
@@ -43,7 +44,8 @@ async function pending(env, day, teacherIds) {
        AND NOT EXISTS (SELECT 1 FROM reminders m WHERE m.tg_id = u.tg_id AND m.day = ?1)
      ORDER BY u.tg_id`
   ).bind(day).all();
-  return results.filter(r => !teacherIds.includes(String(r.tg_id))).slice(0, BATCH);
+  return results.filter(r => !teacherIds.includes(String(r.tg_id))).slice(0, BATCH)
+    .map(r => ({ ...r, level: rosterLevel(env, r.username) ?? r.level }));
 }
 
 export async function sendReminders(env, day, teacherIds) {

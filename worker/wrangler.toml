@@ -7,6 +7,7 @@ workers_dev = true
 #   BOT_TOKEN, WEBHOOK_SECRET
 #   TEACHER_IDS        comma-separated Telegram ids of teachers
 #   CONTACT            @username students write to with questions (in the daily reminder)
+#   A2_STUDENTS        @usernames of the A2–B1 students, comma-separated; everyone else is B2–C1 (src/roster.js)
 #   TEACHER_USERNAMES  HACK (костыль): teachers by @username, see src/hack-teacher-by-username.js
 [vars]
 ALLOWED_ORIGINS = "https://ovolovikk.github.io"

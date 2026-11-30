@@ -171,7 +171,7 @@ async function onMessage(env, m) {
     const level = rosterLevel(env, from.username) ?? await db.levelOf(env.DB, from.id);
     await send(env, chat, {
       text: `Bonjour, ${esc(from.first_name || "")} ! 🎄\nТвій календар 👉 <a href="${calendarLink(level, code)}">тиць</a>\n\n` +
-        "<i>Це твоє особисте посилання: з ним календар пам’ятає твої зірочки на будь-якому пристрої. Щодня о 10:00 я надсилатиму тобі нове завдання.</i>",
+        "<i>Це твоє особисте посилання: з ним календар пам’ятає твої зірочки на будь-якому пристрої. Щодня я надсилатиму тобі нове завдання.</i>",
       disable_web_page_preview: true,
     });
     return;

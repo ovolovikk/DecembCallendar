@@ -29,7 +29,10 @@ async function press(loc) {
 const center = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 async function inView(page, loc) {
   const b = await loc.boundingBox(); const v = page.viewportSize();
-  return b && b.y >= 0 && b.y + b.height <= v.height && b.x >= 0 && b.x + b.width <= v.width;
+  // The task header is sticky: anything under it is not really reachable by a finger.
+  const head = await page.locator(".sheet-head").boundingBox().catch(() => null);
+  const top = head ? head.y + head.height : 0;
+  return b && b.y >= top && b.y + b.height <= v.height && b.x >= 0 && b.x + b.width <= v.width;
 }
 /** Drag src onto dst with the project's input; falls back to tap-tap if both aren't on screen. */
 async function dragTo(page, src, dst) {
@@ -199,6 +202,7 @@ const play = {
   async gaps(page, a) {
     const answers = a.lines.flatMap(l => [...l.text.matchAll(/\{([^}|]+)\|/g)].map(m => m[1].trim()));
     for (const [i, ans] of answers.entries()) {
+      if (i < (a.skip || 0)) continue;
       await expect(page.locator("#gc")).toHaveText(`${i + 1} / ${answers.length}`);
       await press(page.locator(".gap-opts").getByRole("button", { name: ans, exact: true }));
     }
@@ -263,15 +267,18 @@ test("mistakes cost stars and unlock 'Voir la solution' after 2", async ({ page 
   await openDay(page, 4);
   const sol = btn(page, "Voir la solution");
   await expect(sol).toBeHidden();
-  await press(page.locator(".w:not([data-t])").nth(0));
+  const wrong = () => page.locator(".gap-opts .chip:not(:disabled)").filter({ hasNotText: /^Excusez-moi$/ }).first();
+  await press(wrong());
   await expect(sol).toBeHidden();
-  await press(page.locator(".w:not([data-t])").nth(1));
+  await press(wrong());
   await expect(sol).toBeVisible();
   await press(sol);
-  await press(btn(page, "Continuer"));
+  await expect(page.locator(".gap.shown")).toHaveCount(1);
+  // Finish the dialogue without mistakes, then the other steps.
   const data = load("a2b1", 4);
-  await play.quiz(page, data.activities[1]);
-  await play.sort(page, data.activities[2]);
+  await play.gaps(page, { ...data.activities[0], skip: 1 });
+  await play.sort(page, data.activities[1]);
+  await play.drag(page, data.activities[2]);
   await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "2 étoiles sur 3");
 });
 
@@ -282,7 +289,7 @@ test("teacher mode: everything open, solution always visible, nothing saved", as
   await openDay(page, 4);
   await expect(btn(page, "Voir la solution")).toBeVisible();
   await press(btn(page, "Voir la solution"));
-  await expect(page.locator(".w.hit")).toHaveCount(5);
+  await expect(page.locator(".gap.shown")).toHaveCount(1);
   expect(await page.evaluate(() => Object.keys(localStorage).length)).toBe(0);
 });
 

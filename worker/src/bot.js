@@ -4,6 +4,7 @@ import { LEVELS, CODE_RE } from "./validate.js";
 import { pinnedTeacherIds, pinTeacher } from "./hack-teacher-by-username.js"; // HACK, see file
 import { adventDay, sendTestReminder } from "./remind.js";
 import { rosterLevel } from "./roster.js";
+import { personalCode, calendarLink } from "./personal.js";
 
 const PAGE = 10;
 const MAX_TEXT = 3900; // Telegram limit is 4096
@@ -144,6 +145,20 @@ async function onMessage(env, m) {
   // Hidden: preview of today's daily reminder (day 1 before December), for checking the wording.
   if (cmd === "/rappel") {
     await sendTestReminder(env, chat, adventDay(new Date(), env.TIMEZONE) || 1, rosterLevel(env, from.username) ?? await db.levelOf(env.DB, from.id));
+    return;
+  }
+  // A student presses Start in the bot (the teacher shares t.me/<bot>, optionally ?start=a2b1|b2c1):
+  // link their personal code and send their own calendar link.
+  if (!teacher && cmd === "/start") {
+    if (Object.hasOwn(LEVELS, arg)) await db.setLevel(env.DB, from.id, arg);
+    const code = await personalCode(env, from.id);
+    await db.linkCode(env.DB, code, from);
+    const level = rosterLevel(env, from.username) ?? await db.levelOf(env.DB, from.id);
+    await send(env, chat, {
+      text: `Bonjour, ${esc(from.first_name || "")} ! 🎄\nТвій календар 👉 <a href="${calendarLink(level, code)}">тиць</a>\n\n` +
+        "<i>Це твоє особисте посилання: з ним календар пам’ятає твої зірочки на будь-якому пристрої. Щодня о 10:00 я надсилатиму тобі нове завдання.</i>",
+      disable_web_page_preview: true,
+    });
     return;
   }
   if (teacher && ["/start", "/eleves", "/menu"].includes(cmd.split("@")[0])) {

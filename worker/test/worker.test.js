@@ -127,8 +127,25 @@ test("teacher: list → calendar → day detail; others are refused", async () =
   assert.match(sent[0].body.text, /réservé au professeur/);
 });
 
-test("unknown user gets instructions with their Telegram id", async () => {
+test("Start in the bot: personal link, same code every time, linked; ?start=level is kept", async () => {
+  await update(msg(STUDENT, "/start b2c1"));
+  const link = texts()[0].match(/href="([^"]+)">тиць/)[1];
+  assert.match(link, /DecembCallendar\/advanced\/\?c=[A-Za-z0-9_-]{24}$/);
+  const code = link.split("?c=")[1];
+  const st = await (await call(`/api/status?code=${code}`)).json();
+  assert.equal(st.linked, true);
+  assert.equal(st.level, "b2c1");
+  sent = [];
   await update(msg(STUDENT, "/start"));
+  assert.equal(texts()[0].match(/\?c=([^"]+)/)[1], code, "same code on every Start");
+  // A different Telegram id gets a different code.
+  sent = [];
+  await update(msg(TEACHER + 1, "/start"));
+  assert.notEqual(texts()[0].match(/\?c=([^"]+)/)[1], code);
+});
+
+test("anything else from a student: instructions with their Telegram id", async () => {
+  await update(msg(STUDENT, "salut"));
   assert.match(texts()[0], /Se connecter à Telegram/);
   assert.match(texts()[0], /222/);
 });
@@ -158,9 +175,9 @@ test("daily reminder: each student once, own level link and title, teachers skip
   const to = Object.fromEntries(sent.map(s => [s.body.chat_id, s.body.text]));
   assert.deepEqual(Object.keys(to).map(Number).sort(), [STUDENT, OTHER]);
   assert.match(to[STUDENT], /Jour 2 🎄/); // level unknown: no title
-  assert.match(to[STUDENT], /href="https:\/\/ovolovikk.github.io\/DecembCallendar\/">тиць/); // no level known yet: plain link
+  assert.match(to[STUDENT], /href="https:\/\/ovolovikk.github.io\/DecembCallendar\/\?c=[A-Za-z0-9_-]{24}">тиць/); // no level known yet: plain link + personal code
   assert.match(to[OTHER], /Jour 2 : Paré pour le grand froid/);
-  assert.match(to[OTHER], /<a href="[^"]*DecembCallendar\/advanced\/">тиць<\/a>/);
+  assert.match(to[OTHER], /<a href="[^"]*DecembCallendar\/advanced\/\?c=[^"]+">тиць<\/a>/);
   assert.match(to[OTHER], /пиши @prof/);
   sent = [];
   await run();

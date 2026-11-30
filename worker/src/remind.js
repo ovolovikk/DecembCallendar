@@ -5,8 +5,7 @@ import { LEVELS } from "./validate.js";
 import { tg, esc } from "./bot.js";
 import { rosterLevel } from "./roster.js";
 
-export const SITE = "https://ovolovikk.github.io/DecembCallendar/";
-const LEVEL_PATH = { a2b1: "intermediate/", b2c1: "advanced/" };
+import { SITE, personalCode, ensureCode, calendarLink } from "./personal.js";
 const BATCH = 40;
 
 /** Advent day (1–24) for this instant in the teacher's time zone, or null outside 1–24 December. */
@@ -25,8 +24,8 @@ async function dayInfo(level, day) {
   return null;
 }
 
-export function reminderText(env, day, level, info) {
-  const link = SITE + (LEVEL_PATH[level] || "");
+export function reminderText(env, day, level, info, code) {
+  const link = calendarLink(level, code);
   const head = info ? `Jour ${day} : ${info.title} ${info.emoji || ""}`.trim() : `Jour ${day} 🎄`;
   const contact = String(env.CONTACT || "").replace(/^@/, "");
   return `<b>${esc(head)}</b>\nВідкривай календар 👉 <a href="${link}">тиць</a>` +
@@ -55,10 +54,12 @@ export async function sendReminders(env, day, teacherIds) {
   for (const s of todo) {
     const lv = Object.hasOwn(LEVELS, s.level) ? s.level : null;
     if (lv && !(lv in infos)) infos[lv] = await dayInfo(lv, day);
+    const code = await personalCode(env, s.tg_id);
+    await ensureCode(env.DB, code, s.tg_id);
     // Recorded first: a blocked bot or a Telegram error must not make us retry every 10 minutes.
     await env.DB.prepare(`INSERT OR IGNORE INTO reminders (tg_id, day, sent_at) VALUES (?1, ?2, ?3)`)
       .bind(s.tg_id, day, new Date().toISOString()).run();
-    const r = await tg(env, "sendMessage", { chat_id: s.tg_id, parse_mode: "HTML", disable_web_page_preview: true, text: reminderText(env, day, lv, lv ? infos[lv] : null) });
+    const r = await tg(env, "sendMessage", { chat_id: s.tg_id, parse_mode: "HTML", disable_web_page_preview: true, text: reminderText(env, day, lv, lv ? infos[lv] : null, code) });
     if (r.ok) ok++;
   }
   return { day, tried: todo.length, sent: ok };
@@ -67,5 +68,7 @@ export async function sendReminders(env, day, teacherIds) {
 /** Test send to one chat, nothing recorded. */
 export async function sendTestReminder(env, chatId, day, level) {
   const lv = Object.hasOwn(LEVELS, level) ? level : "a2b1";
-  return tg(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true, text: reminderText(env, day, lv, await dayInfo(lv, day)) });
+  const code = await personalCode(env, chatId);
+  await ensureCode(env.DB, code, chatId);
+  return tg(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true, text: reminderText(env, day, lv, await dayInfo(lv, day), code) });
 }

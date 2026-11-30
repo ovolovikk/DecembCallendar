@@ -6,8 +6,23 @@ const NAME_KEY = "avent-tg-name";
 
 export const syncEnabled = () => !!(API && BOT);
 
+let urlCode = null;
+/** Links from the bot carry the student's personal code (?c=): this browser takes it over, so the
+ *  student is recognised even where storage was wiped (Telegram's in-app browser). */
+export function adoptCode(params) {
+  const c = params.get("c");
+  if (!c || !/^[A-Za-z0-9_-]{16,64}$/.test(c)) return;
+  urlCode = c;
+  try {
+    if (localStorage.getItem(CODE_KEY) !== c) { localStorage.setItem(CODE_KEY, c); localStorage.removeItem(NAME_KEY); }
+  } catch (e) { /* storage blocked: urlCode still works for this visit */ }
+  const u = new URL(location.href); u.searchParams.delete("c");
+  history.replaceState(history.state, "", u);
+}
+
 /** Random id of this browser, shared by both levels. */
 export function getCode() {
+  if (urlCode) return urlCode;
   try {
     let c = localStorage.getItem(CODE_KEY);
     if (!c) {

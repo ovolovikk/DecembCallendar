@@ -6,7 +6,7 @@ import { createStore } from "./lib/storage.js";
 import { giftSvg, giftPlace } from "./lib/gifts.js";
 import { confetti } from "./lib/confetti.js";
 import { runDay } from "./runner.js";
-import { syncEnabled, linkUrl, linkedName, checkStatus, flush } from "./lib/sync.js";
+import { syncEnabled, linkUrl, linkedName, checkStatus, flush, adoptCode } from "./lib/sync.js";
 
 const LEVELS = ["a2b1", "b2c1"];
 // Pretty links the teacher sends: …/intermediate/ and …/advanced/ (same page, see the Pages build).
@@ -16,6 +16,7 @@ const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A
 
 const params = new URLSearchParams(location.search);
 const teacher = params.get("teacher") === "1";
+if (!teacher) adoptCode(params);
 const { level, levelFromLink } = pickLevel();
 
 // The teacher sends one link per level. The first visit remembers it, so opening the site

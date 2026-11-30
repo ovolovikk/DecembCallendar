@@ -250,6 +250,7 @@ test("box: past days open, future days locked", async ({ page }) => {
 
 for (const d of [1, 2, 3, 4]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
+    test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}`);
     await playDay(page, d);
     await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "3 étoiles sur 3");

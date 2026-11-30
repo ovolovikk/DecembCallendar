@@ -192,6 +192,18 @@ const play = {
     for (let i = 0; i < 3; i++) await press(page.locator(".choice").first());
     await press(btn(page, "Continuer"));
   },
+  async read(page, a) {
+    await expect(page.locator(".read-text strong").first()).toBeVisible();
+    await press(btn(page, a.button || "J'ai lu le texte"));
+  },
+  async gaps(page, a) {
+    const answers = a.lines.flatMap(l => [...l.text.matchAll(/\{([^}|]+)\|/g)].map(m => m[1].trim()));
+    for (const [i, ans] of answers.entries()) {
+      await expect(page.locator("#gc")).toHaveText(`${i + 1} / ${answers.length}`);
+      await press(page.locator(".gap-opts").getByRole("button", { name: ans, exact: true }));
+    }
+    await press(btn(page, "Continuer"));
+  },
 };
 
 async function openDay(page, d) {

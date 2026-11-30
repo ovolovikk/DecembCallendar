@@ -25,7 +25,14 @@ body{background:#c6d2ef; color:#33142a}
 .chip strong{font-weight:800}
 button.chip, a.chip[href]{cursor:pointer}
 button.chip:hover, a.chip[href]:hover{background:#fff}
-a.chip.linked{background:rgba(231,244,234,.92); color:#1f6b45}
+/* Telegram button, styled like the usual "Log in with Telegram" button */
+.tg-btn{display:inline-flex; align-items:center; gap:9px; min-height:40px; padding:8px 18px 8px 12px; border-radius:99px;
+  background:#54a9eb; color:#fff; font:800 15px/1.2 var(--f-body); text-decoration:none;
+  box-shadow:0 4px 12px rgba(36,129,204,.35); cursor:pointer; transition:background .15s}
+.tg-btn:hover{background:#4a9ad8}
+.tg-btn svg{width:24px; height:24px; flex:none; fill:currentColor}
+.tg-btn.linked{background:rgba(255,255,255,.88); color:#2481cc; box-shadow:0 4px 12px rgba(54,48,110,.2); cursor:default}
+.tg-btn.linked:hover{background:rgba(255,255,255,.88)}
 .head :focus-visible, .gifts :focus-visible{outline:3px solid #4d0d24; outline-offset:3px; border-radius:12px}
 
 .final{display:flex; gap:12px; align-items:center; text-align:left; margin:14px auto 0; max-width:430px; padding:12px 16px;

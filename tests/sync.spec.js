@@ -48,7 +48,7 @@ test("after linking, the button shows the Telegram name", async ({ page }) => {
   await expect(page.locator("#tg-btn")).toContainText("Se connecter");
   bot.link();
   await page.reload();
-  await expect(page.locator("#tg-btn")).toHaveText("✅ Telegram · Dima");
+  await expect(page.locator("#tg-btn")).toHaveText("Telegram · Dima");
 });
 
 test("teacher mode never sends anything", async ({ page }) => {

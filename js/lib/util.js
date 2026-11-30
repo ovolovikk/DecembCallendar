@@ -25,3 +25,7 @@ export function flash(node, cls = "shake") {
   node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls);
   setTimeout(() => node.classList.remove(cls), 450);
 }
+
+/** Plain text → HTML paragraphs; **word** becomes bold. Everything else is escaped. */
+export const richText = s => String(s || "").split(/\n\s*\n/).map(p =>
+  `<p>${esc(p.trim()).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");

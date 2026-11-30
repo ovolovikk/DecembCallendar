@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "bras"];
 const COLORS = ["rouge", "bleu", "vert", "noir", "jaune", "orange", "blanc", "violet", "rose", "marron"];
 
@@ -25,10 +25,39 @@ function checkPieces(f, where, pieces) {
   }
 }
 
+// Photos live next to the day file: content/<level>/img/…
+let curDir = "";
+function checkPhoto(f, where, p) {
+  if (!/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(p)) return err(f, `${where}: photo « ${p} » doit être img/nom.jpg`);
+  if (!existsSync(join(curDir, p))) err(f, `${where}: photo introuvable « ${p} »`);
+}
+
 const checkers = {
+  read(f, a, w) {
+    if (!str(a.text)) return err(f, `${w}: "text" requis`);
+    if ((a.text.match(/\*\*/g) || []).length % 2) err(f, `${w}: ** non fermés`);
+  },
+  gaps(f, a, w) {
+    if (!arr(a.lines)) return err(f, `${w}: "lines" vide`);
+    let n = 0;
+    a.lines.forEach((l, i) => {
+      if (!str(l.text)) return err(f, `${w}.lines[${i}]: "text" requis`);
+      if ((l.text.match(/\{/g) || []).length !== (l.text.match(/\}/g) || []).length) err(f, `${w}.lines[${i}]: accolades non fermées`);
+      for (const m of l.text.matchAll(/\{([^}]+)\}/g)) {
+        n++;
+        const o = m[1].split("|").map(s => s.trim());
+        if (o.length < 2 || o.some(x => !x)) err(f, `${w}.lines[${i}]: « ${m[1]} » : au moins 2 options (la bonne en premier)`);
+        if (!uniq(o)) err(f, `${w}.lines[${i}]: options en double « ${m[1]} »`);
+      }
+    });
+    if (!n) err(f, `${w}: aucun trou {bonne|fausse}`);
+  },
   flip(f, a, w) {
     if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
-    a.cards.forEach((c, i) => { if (!str(c.image) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" et "text" requis`); });
+    a.cards.forEach((c, i) => {
+      if (!(str(c.image) || str(c.photo)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo") et "text" requis`);
+      if (c.photo) checkPhoto(f, `${w}.cards[${i}]`, c.photo);
+    });
   },
   memory(f, a, w) {
     if (!arr(a.pairs, 2)) return err(f, `${w}: au moins 2 "pairs"`);
@@ -55,8 +84,11 @@ const checkers = {
   },
   drag(f, a, w) {
     if (!arr(a.pairs, 2)) return err(f, `${w}: au moins 2 "pairs"`);
-    a.pairs.forEach((p, i) => { if (!str(p.text) || !str(p.target)) err(f, `${w}.pairs[${i}]: "text" et "target" requis`); });
-    if (!uniq(a.pairs.map(p => p.target))) err(f, `${w}: deux cibles identiques`);
+    a.pairs.forEach((p, i) => {
+      if (!str(p.text) || !(str(p.target) || str(p.photo))) err(f, `${w}.pairs[${i}]: "text" et "target" (ou "photo") requis`);
+      if (p.photo) checkPhoto(f, `${w}.pairs[${i}]`, p.photo);
+    });
+    if (!uniq(a.pairs.map(p => p.target || p.photo))) err(f, `${w}: deux cibles identiques`);
   },
   points(f, a, w) {
     if (!a.scene?.name) err(f, `${w}: "scene.name" requis`);
@@ -131,8 +163,9 @@ const checkers = {
   },
 };
 
-for (const level of readdirSync(contentDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)) {
+for (const level of readdirSync(contentDir, { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== "memes").map(d => d.name)) {
   const dir = join(contentDir, level);
+  curDir = dir;
   const metaFile = join(dir, "meta.json");
   let meta;
   try { meta = JSON.parse(readFileSync(metaFile, "utf8")); }

@@ -1,49 +1,72 @@
 {
   "day": 4,
   "level": "a2b1",
-  "title": "Le marché de Strasbourg",
-  "vocab": ["Qu'est-ce que vous désirez ?", "je voudrais", "c'est combien ?", "ça fait…", "une boîte", "un morceau", "une part", "un euro, des euros"],
+  "title": "Faire ses achats au marché",
+  "vocab": ["Excusez-moi…", "Pourriez-vous me montrer… ?", "Je voudrais…", "Combien ça coûte ?", "Est-ce que vous avez… ?", "Je vais le/la prendre.", "Je vais en prendre deux.", "Ça fait combien au total ?", "Tenez, voilà.", "Gardez la monnaie.", "Merci beaucoup, bonne journée !"],
   "activities": [
     {
-      "type": "highlight",
-      "title": "Étape 1 · Au stand",
-      "intro": "Lis le dialogue. Touche tous les mots qui se mangent ou qui se boivent.",
-      "hint": "Il y a cinq choses à manger ou à boire.",
-      "text": "Vendeur : Bonjour ! Qu'est-ce que vous désirez ?\nCliente : Bonjour ! Je voudrais un [bretzel] et un [vin chaud], s'il vous plaît.\nVendeur : Voilà. Vous voulez aussi des [bredele] ? Ils sont tout frais !\nCliente : Oui, une petite boîte. Et un morceau de [pain d'épices] pour ma fille.\nVendeur : Très bien. Avec ça, une part de [tarte flambée] ?\nCliente : Non merci, ça va. C'est combien ?\nVendeur : Ça fait dix-huit euros cinquante.\nCliente : Voilà vingt euros. Merci et bonnes fêtes !"
-    },
-    {
-      "type": "quiz",
-      "title": "Étape 2 · Les prix",
-      "intro": "Regarde les prix et calcule.",
-      "questions": [
-        { "board": "🥨 Bretzel : 2,50 €\n🍷 Vin chaud : 3,50 €", "text": "Un bretzel et un vin chaud, ça fait combien ?", "options": ["5 €", "6 €", "7 €"], "answer": "6 €", "explanation": "2,50 € + 3,50 € = 6 €." },
-        { "board": "🍪 Bredele : 6 € la boîte", "text": "Deux boîtes de bredele, ça coûte…", "options": ["10 €", "12 €", "14 €"], "answer": "12 €", "explanation": "2 × 6 € = 12 €." },
-        { "board": "🍕 Tarte flambée : 9 €", "text": "Tu as 20 €. Tu achètes une tarte flambée. Il te reste combien ?", "options": ["9 €", "11 €", "13 €"], "answer": "11 €", "explanation": "20 € − 9 € = 11 €." },
-        { "board": "« Ça fait dix-huit euros cinquante. »", "text": "C'est combien ?", "options": ["8,50 €", "18,15 €", "18,50 €"], "answer": "18,50 €", "hint": "Dix-huit = 18. Cinquante = 50." },
-        { "board": "🍯 Pain d'épices : 4,20 €", "text": "Comment on dit ce prix ?", "options": ["quatre euros vingt", "quarante euros deux", "quatorze euros vingt"], "answer": "quatre euros vingt" }
+      "type": "gaps",
+      "title": "Étape 1 · Poli au marché",
+      "intro": "Complète le dialogue avec les mots de politesse. Choisis la bonne réponse pour chaque trou.",
+      "box": {
+        "title": "Expressions utiles pour faire des achats",
+        "items": ["Bonjour, excusez-moi…", "Pourriez-vous me montrer… ?", "Je voudrais…", "Combien ça coûte ?", "Combien coûte cet article ?", "Est-ce que vous avez… ?", "Je vais le/la prendre.", "Je vais en prendre deux.", "Je peux payer par carte ?", "Ça fait combien au total ?", "Tenez, voilà.", "Gardez la monnaie.", "Merci beaucoup, bonne journée !"]
+      },
+      "heading": "Au marché de Noël de Strasbourg 🎄",
+      "lines": [
+        { "who": "Le client", "text": "Bonjour, Madame ! {Excusez-moi|Écoute|Hé}, {pourriez-vous|tu peux|tu pourrais} me montrer les boules de Noël, {s'il vous plaît|s'il te plaît|vite} ?" },
+        { "who": "La vendeuse", "text": "Bonjour ! Bien sûr ! Vous préférez les boules rouges, dorées ou argentées ?" },
+        { "who": "Le client", "text": "{Je voudrais|Donne-moi|J'exige} acheter une boule de Noël dorée. {Combien coûte-t-elle|Elle coûte quoi|C'est quoi le prix} ?" },
+        { "who": "La vendeuse", "text": "Elle coûte 8 euros." },
+        { "who": "Le client", "text": "D'accord, {je vais la prendre|je vais le prendre|je la vais prendre}. Et pourriez-vous me montrer quelques décorations pour le sapin ?" },
+        { "who": "La vendeuse", "text": "{Avec plaisir|Si tu veux|Pas maintenant} ! Regardez, nous avons de jolies décorations faites à la main." },
+        { "who": "Le client", "text": "Elles sont très belles ! {Je vais en prendre deux|Je vais les prendre deux|Je vais prendre deux d'elles}. Et dites-moi, combien coûte ce petit chalet en bois ?" },
+        { "who": "La vendeuse", "text": "Il coûte 15 euros." },
+        { "who": "Le client", "text": "{Je vous remercie|Je te remercie|De rien}. Je vais aussi acheter du pain d'épices pour ma famille. {Est-ce que vous en avez|Est-ce que vous l'avez|Vous avez en} ?" },
+        { "who": "La vendeuse", "text": "Bien sûr ! Il est juste ici. Vous pouvez également goûter nos crêpes." },
+        { "who": "Le client", "text": "Oh, avec plaisir ! Une crêpe au chocolat, {s'il vous plaît|s'il te plaît|tout de suite}. Et un chocolat chaud à emporter." },
+        { "who": "La vendeuse", "text": "Très bien ! Alors, {ça vous fera|ça te fera|tu me dois} 32 euros au total." },
+        { "who": "Le client", "text": "Voilà. {Tenez|Tiens|Prends}, 40 euros." },
+        { "who": "La vendeuse", "text": "{Merci beaucoup|De rien|Pardon} ! Voici votre monnaie et vos achats. {Bonne journée|Bonne nuit|Bon appétit} !" },
+        { "who": "Le client", "text": "Merci beaucoup ! Bonne journée et {bonnes fêtes|bon anniversaire|bonne chance} !" }
       ]
     },
     {
       "type": "sort",
-      "title": "Étape 3 · Dans le panier",
-      "intro": "Range tes achats : à manger, à boire ou pour décorer ? Glisse chaque carte, ou touche la carte puis le panier.",
+      "title": "Étape 2 · Dans le panier",
+      "intro": "À manger, à boire ou pour décorer ? Glisse chaque carte dans le bon panier, ou touche la carte puis le panier.",
       "feedback": "instant",
       "baskets": [
-        { "id": "manger", "label": "À manger", "emoji": "🍴" },
-        { "id": "boire", "label": "À boire", "emoji": "☕" },
-        { "id": "deco", "label": "Pour décorer", "emoji": "🎄" }
+        { "id": "manger", "label": "Manger", "emoji": "🍴" },
+        { "id": "boire", "label": "Boire", "emoji": "☕" },
+        { "id": "deco", "label": "Décorer", "emoji": "🎄" }
       ],
       "items": [
-        { "text": "un bretzel", "basket": "manger" },
-        { "text": "des bredele", "basket": "manger" },
-        { "text": "du pain d'épices", "basket": "manger" },
-        { "text": "une tarte flambée", "basket": "manger" },
-        { "text": "un vin chaud", "basket": "boire" },
-        { "text": "un chocolat chaud", "basket": "boire" },
-        { "text": "un jus de pomme chaud", "basket": "boire" },
+        { "text": "le pain d'épices", "basket": "manger" },
+        { "text": "les crêpes", "basket": "manger" },
+        { "text": "le vin chaud", "basket": "boire" },
+        { "text": "le chocolat chaud", "basket": "boire" },
         { "text": "une boule de Noël", "basket": "deco" },
-        { "text": "une guirlande", "basket": "deco" },
-        { "text": "une bougie", "basket": "deco" }
+        { "text": "une décoration", "basket": "deco" },
+        { "text": "les lumières", "basket": "deco" }
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 3 · Les photos du marché",
+      "intro": "Mets chaque mot sous sa photo. Glisse le mot, ou touche le mot puis la photo.",
+      "pairs": [
+        { "text": "le vin chaud", "photo": "img/vin-chaud.jpg" },
+        { "text": "le pain d'épices", "photo": "img/pain-d-epices.jpg" },
+        { "text": "une boule de Noël", "photo": "img/boule-de-noel.jpg" },
+        { "text": "un chalet", "photo": "img/chalet.jpg" },
+        { "text": "le sapin", "photo": "img/sapin.jpg" },
+        { "text": "la patinoire", "photo": "img/patinoire.jpg" },
+        { "text": "le chocolat chaud", "photo": "img/chocolat-chaud.jpg" },
+        { "text": "une décoration", "photo": "img/decoration.jpg" },
+        { "text": "le manège", "photo": "img/manege.jpg" },
+        { "text": "les crêpes", "photo": "img/crepes.jpg" },
+        { "text": "les lumières", "photo": "img/lumieres.jpg" }
       ]
     }
   ]

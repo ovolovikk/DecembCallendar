@@ -1,5 +1,5 @@
 // T20 Swipe: one card at a time, swipe right/left, arrow keys, or the two buttons. No timer.
-import { el, esc, flash, wait, reduced } from "../lib/util.js";
+import { el, esc, flash, wait, reduced, richText } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 
 export default function swipe(body, act, api) {
@@ -7,7 +7,9 @@ export default function swipe(body, act, api) {
     const L = act.labels?.left || "Faux", R = act.labels?.right || "Vrai";
     const cards = act.cards;
     let i = 0, wrongHere = 0, busy = false;
-    body.innerHTML = api.intro(act.intro) + `<div class="swipe-stage">
+    body.innerHTML = api.intro(act.intro) +
+      (act.text ? `<details class="reread"><summary>${esc(act.textTitle || "Relire le texte")}</summary><div class="read-text">${richText(act.text)}</div></details>` : "") +
+      `<div class="swipe-stage">
         <div class="counter" id="sc"></div>
         <div class="deck" id="deck"></div>
         <div class="swipe-btns"><button class="btn no" type="button" id="bl">← ${esc(L)}</button><button class="btn yes" type="button" id="br">${esc(R)} →</button></div>

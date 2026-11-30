@@ -19,7 +19,7 @@ export default function order(body, act, api) {
 
     body.innerHTML = api.intro(act.intro) + (act.youtube ? videoBox(act) : "");
     const tray = el("div", "tray"); tray.setAttribute("aria-label", "Cartes à placer");
-    for (const it of shuffle(items)) tray.appendChild(chip(it));
+    for (const it of mixed(items)) tray.appendChild(chip(it));
     const list = el("ol", "ord");
     const slotEls = items.map((_, i) => {
       const li = el("li"); const b = el("button", "ord-slot", `<span class="no">${i + 1}</span><span class="t"></span>`);
@@ -92,6 +92,16 @@ export default function order(body, act, api) {
       finish(true);
     }
   });
+}
+
+/** Shuffle so that no card sits in a place it could legally take (the tray must not hint the order). */
+function mixed(items) {
+  let best = items, bestHits = Infinity;
+  for (let t = 0; t < 200 && bestHits; t++) {
+    const s = shuffle(items), hits = s.filter((it, i) => i >= it.from && i <= it.to).length;
+    if (hits < bestHits) { best = s; bestHits = hits; }
+  }
+  return best;
 }
 
 function videoBox(act) {

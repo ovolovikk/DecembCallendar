@@ -1,7 +1,7 @@
 {
   "day": 1,
   "level": "a2b1",
-  "title": "Les mots de la météo d'hiver",
+  "title": "Les mots de la météo en hiver",
   "vocab": ["il neige", "il pleut", "il fait froid", "il fait moins dix degrés", "il gèle", "il y a du vent", "il y a du brouillard", "il y a du soleil", "il y a des nuages", "il y a une tempête de neige"],
   "activities": [
     {

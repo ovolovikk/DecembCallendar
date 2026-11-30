@@ -4,7 +4,7 @@
   "year": 2026,
   "available": [1, 2, 3, 4, 17],
   "days": {
-    "1": { "title": "Les mots de la météo d'hiver", "emoji": "❄️" },
+    "1": { "title": "Les mots de la météo en hiver", "emoji": "❄️" },
     "2": { "title": "Les vêtements d'hiver", "emoji": "🧣" },
     "3": { "title": "Le marché de Noël", "emoji": "🎪" },
     "4": { "title": "Faire ses achats au marché", "emoji": "🛍️" },

@@ -304,6 +304,18 @@ test("reset clears progress after confirmation", async ({ page }) => {
   await expect(page.locator('.door[data-day="1"]')).toHaveClass(/available/);
 });
 
+test("the level from the first link is remembered", async ({ page }) => {
+  await page.goto("/advanced/");
+  await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
+  await expect(page.locator(".door")).toHaveCount(24);
+  await page.goto("/");
+  await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
+  await page.goto("/intermediate");
+  await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
+  await page.goto("/");
+  await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
+});
+
 test("b2c1 level loads with its own label and no content yet", async ({ page }) => {
   await page.goto(`/?level=b2c1&date=${date(3)}`);
   await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");

@@ -8,7 +8,29 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
+LEVEL_FOLDERS = ("/intermediate/", "/advanced/")
+
+
 class NoCache(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # Same page the Pages build puts in these folders: index.html with <base href="../">.
+        path = self.path.split("?", 1)[0]
+        if path + "/" in LEVEL_FOLDERS:
+            self.send_response(301)
+            self.send_header("Location", path + "/" + self.path[len(path):])
+            self.end_headers()
+            return
+        if path in LEVEL_FOLDERS:
+            with open("index.html", "rb") as f:
+                body = f.read().replace(b"<head>", b'<head>\n<base href="../">', 1)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

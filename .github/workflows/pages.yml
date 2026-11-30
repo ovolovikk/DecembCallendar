@@ -59,6 +59,11 @@ jobs:
           mkdir site
           cp -r index.html css js content site/
           touch site/.nojekyll
+          # Pretty level links: /intermediate/ = A2–B1, /advanced/ = B2–C1 (same page, assets from ../).
+          for p in intermediate advanced; do
+            mkdir site/$p
+            sed 's#<head>#<head><base href="../">#' index.html > site/$p/index.html
+          done
 
       - uses: actions/upload-pages-artifact@v3
         with:

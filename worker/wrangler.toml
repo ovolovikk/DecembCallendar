@@ -6,11 +6,16 @@ workers_dev = true
 # Secrets (not in git, set with `npx wrangler secret put NAME`):
 #   BOT_TOKEN, WEBHOOK_SECRET
 #   TEACHER_IDS        comma-separated Telegram ids of teachers
+#   CONTACT            @username students write to with questions (in the daily reminder)
 #   TEACHER_USERNAMES  HACK (костыль): teachers by @username, see src/hack-teacher-by-username.js
 [vars]
 ALLOWED_ORIGINS = "https://ovolovikk.github.io"
 BOT_USERNAME = "avent_francais_bot"
 TIMEZONE = "Europe/Kyiv"
+
+# Daily reminder: 12:00 Kyiv (10:00 UTC in winter), 1–24 December; later runs pick up the rest.
+[triggers]
+crons = ["0,10,20,30,40,50 10 1-24 12 *"]
 
 [[d1_databases]]
 binding = "DB"

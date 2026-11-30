@@ -2,6 +2,7 @@
 import * as db from "./db.js";
 import { LEVELS, CODE_RE } from "./validate.js";
 import { pinnedTeacherIds, pinTeacher } from "./hack-teacher-by-username.js"; // HACK, see file
+import { adventDay, sendTestReminder } from "./remind.js";
 
 const PAGE = 10;
 const MAX_TEXT = 3900; // Telegram limit is 4096
@@ -14,7 +15,7 @@ export const nameOf = u => {
 const list = v => String(v || "").split(",").map(s => s.trim()).filter(Boolean);
 
 /** Teacher ids from config (+ the username hack, see hack-teacher-by-username.js). */
-async function teachers(env) {
+export async function teachers(env) {
   return [...new Set([...list(env.TEACHER_IDS), ...(await pinnedTeacherIds(env))])];
 }
 const isTeacher = async (env, id) => (await teachers(env)).includes(String(id));
@@ -137,6 +138,11 @@ async function onMessage(env, m) {
     await send(env, chat, { text: `C'est bon, ${esc(from.first_name || "")} ! ✅\nTon calendrier de l'Avent est connecté. Tu peux retourner sur le site 🎄` });
     await notifyLetters(env, arg);
     if (teacher) await send(env, chat, await studentsView(env));
+    return;
+  }
+  // Hidden: preview of today's daily reminder (day 1 before December), for checking the wording.
+  if (cmd === "/rappel") {
+    await sendTestReminder(env, chat, adventDay(new Date(), env.TIMEZONE) || 1, await db.levelOf(env.DB, from.id));
     return;
   }
   if (teacher && ["/start", "/eleves", "/menu"].includes(cmd.split("@")[0])) {

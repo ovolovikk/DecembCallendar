@@ -1,7 +1,8 @@
 // Cloudflare Worker: receives results from the calendar site and runs the Telegram bot webhook.
 import { validateResult, CODE_RE, LEVELS } from "./validate.js";
 import { saveResult, userByCode, setLevel, levelOf, progressOf } from "./db.js";
-import { handleUpdate, notifyLetters, nameOf, tg } from "./bot.js";
+import { handleUpdate, notifyLetters, nameOf, tg, teachers } from "./bot.js";
+import { adventDay, sendReminders, sendTestReminder } from "./remind.js";
 
 const MAX_BODY = 32 * 1024;
 
@@ -81,11 +82,27 @@ export default {
         return json({ webhook: hook.ok, commands: cmds.ok, bot: me.result?.username }, 200);
       }
 
+      // Test a reminder: POST /remind?key=<WEBHOOK_SECRET>&to=<chat id>&day=1&level=a2b1 (nothing recorded).
+      if (url.pathname === "/remind" && req.method === "POST") {
+        if (!safeEqual(url.searchParams.get("key") || "", env.WEBHOOK_SECRET || "")) return new Response("forbidden", { status: 403 });
+        const to = Number(url.searchParams.get("to")), day = Number(url.searchParams.get("day") || 1);
+        if (!Number.isInteger(to) || !(day >= 1 && day <= 24)) return json({ error: "params" }, 400);
+        const r = await sendTestReminder(env, to, day, url.searchParams.get("level"));
+        return json({ ok: r.ok }, 200);
+      }
+
       if (url.pathname === "/" ) return new Response("Calendrier de l'Avent · bot ✓");
       return new Response("not found", { status: 404, headers: cors });
     } catch (e) {
       console.log("error", e?.stack || e);
       return json({ error: "server" }, 500, cors);
     }
+  },
+
+  // Cron (wrangler.toml): daily reminders to students, 1–24 December at noon Kyiv time.
+  async scheduled(event, env, ctx) {
+    const day = adventDay(new Date(event.scheduledTime), env.TIMEZONE);
+    if (!day) return;
+    ctx.waitUntil(teachers(env).then(t => sendReminders(env, day, t)).then(r => console.log("reminders", JSON.stringify(r))));
   },
 };

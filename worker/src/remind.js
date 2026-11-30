@@ -1,0 +1,69 @@
+// Daily reminder at noon (Kyiv): "Jour N : <title>", the student's own level link, who to ask.
+// Cron runs every 10 minutes from 12:00 to 12:50; each run sends to at most BATCH students who
+// haven't had today's reminder yet, so the free plan's subrequest limit is never hit.
+import { LEVELS } from "./validate.js";
+import { tg, esc } from "./bot.js";
+
+export const SITE = "https://ovolovikk.github.io/DecembCallendar/";
+const LEVEL_PATH = { a2b1: "intermediate/", b2c1: "advanced/" };
+const BATCH = 40;
+
+/** Advent day (1–24) for this instant in the teacher's time zone, or null outside 1–24 December. */
+export function adventDay(now, tz = "Europe/Kyiv") {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, month: "numeric", day: "numeric" })
+    .formatToParts(now).map(x => [x.type, x.value]));
+  return Number(p.month) === 12 && Number(p.day) <= 24 ? Number(p.day) : null;
+}
+
+async function dayInfo(level, day) {
+  try {
+    const r = await fetch(`${SITE}content/${level}/meta.json`, { cf: { cacheTtl: 300 } });
+    const d = (await r.json()).days?.[day];
+    if (d?.title) return d;
+  } catch { /* site unreachable: plain "Jour N" */ }
+  return null;
+}
+
+export function reminderText(env, day, level, info) {
+  const link = SITE + (LEVEL_PATH[level] || "");
+  const head = info ? `Jour ${day} : ${info.title} ${info.emoji || ""}`.trim() : `Jour ${day} 🎄`;
+  const contact = String(env.CONTACT || "").replace(/^@/, "");
+  return `<b>${esc(head)}</b>\nВідкривай календар 👉 ${link}` +
+    (contact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "");
+}
+
+/** Students (not teachers) still to remind today, with their level. */
+async function pending(env, day, teacherIds) {
+  const { results } = await env.DB.prepare(
+    `SELECT u.tg_id,
+       COALESCE((SELECT level FROM prefs p WHERE p.tg_id = u.tg_id),
+                (SELECT r.level FROM results r JOIN students s ON s.code = r.code WHERE s.tg_id = u.tg_id ORDER BY r.last_at DESC LIMIT 1)) AS level
+     FROM users u
+     WHERE EXISTS (SELECT 1 FROM students s WHERE s.tg_id = u.tg_id)
+       AND NOT EXISTS (SELECT 1 FROM reminders m WHERE m.tg_id = u.tg_id AND m.day = ?1)
+     ORDER BY u.tg_id`
+  ).bind(day).all();
+  return results.filter(r => !teacherIds.includes(String(r.tg_id))).slice(0, BATCH);
+}
+
+export async function sendReminders(env, day, teacherIds) {
+  const todo = await pending(env, day, teacherIds);
+  const infos = {};
+  let ok = 0;
+  for (const s of todo) {
+    const lv = Object.hasOwn(LEVELS, s.level) ? s.level : null;
+    if (lv && !(lv in infos)) infos[lv] = await dayInfo(lv, day);
+    // Recorded first: a blocked bot or a Telegram error must not make us retry every 10 minutes.
+    await env.DB.prepare(`INSERT OR IGNORE INTO reminders (tg_id, day, sent_at) VALUES (?1, ?2, ?3)`)
+      .bind(s.tg_id, day, new Date().toISOString()).run();
+    const r = await tg(env, "sendMessage", { chat_id: s.tg_id, parse_mode: "HTML", disable_web_page_preview: true, text: reminderText(env, day, lv, lv ? infos[lv] : null) });
+    if (r.ok) ok++;
+  }
+  return { day, tried: todo.length, sent: ok };
+}
+
+/** Test send to one chat, nothing recorded. */
+export async function sendTestReminder(env, chatId, day, level) {
+  const lv = Object.hasOwn(LEVELS, level) ? level : "a2b1";
+  return tg(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true, text: reminderText(env, day, lv, await dayInfo(lv, day)) });
+}

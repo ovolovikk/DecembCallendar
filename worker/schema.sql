@@ -33,3 +33,10 @@ CREATE TABLE IF NOT EXISTS prefs (
   level TEXT,
   updated_at TEXT
 );
+-- Daily reminder already sent (one per student and day).
+CREATE TABLE IF NOT EXISTS reminders (
+  tg_id INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  sent_at TEXT,
+  PRIMARY KEY (tg_id, day)
+);

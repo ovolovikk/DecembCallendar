@@ -139,3 +139,46 @@ test("setup is protected by the secret", async () => {
   assert.deepEqual(r, { webhook: true, commands: true, bot: "TestBot" });
   assert.equal(sent.find(s => s.method === "setWebhook").body.url, "https://bot.example/tg");
 });
+
+test("daily reminder: each student once, own level link and title, teachers skipped", async () => {
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url, init) => String(url).includes("/meta.json")
+    ? new Response(JSON.stringify({ days: { 2: { title: String(url).includes("b2c1") ? "Paré pour le grand froid" : "Les vêtements d'hiver", emoji: "🧣" } } }))
+    : base(url, init);
+  env.CONTACT = "@prof";
+  env.TIMEZONE = "Europe/Kyiv";
+  const OTHER = 333, CODE2 = "zyxwvutsrqponmlk9876";
+  await update(msg(STUDENT, `/start ${CODE}`));
+  await update(msg(TEACHER, `/start ${CODE2.replace("z", "a")}`));
+  await update({ message: { text: `/start ${CODE2}`, from: { id: OTHER, first_name: "Lena" }, chat: { id: OTHER, type: "private" } } });
+  await call(`/api/status?code=${CODE2}&level=b2c1`);
+  sent = [];
+  const run = () => new Promise(r => worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 2, 10, 0) }, env, { waitUntil: p => p.then(r) }));
+  await run();
+  const to = Object.fromEntries(sent.map(s => [s.body.chat_id, s.body.text]));
+  assert.deepEqual(Object.keys(to).map(Number).sort(), [STUDENT, OTHER]);
+  assert.match(to[STUDENT], /Jour 2 🎄/); // level unknown: no title
+  assert.match(to[STUDENT], /DecembCallendar\/\n|DecembCallendar\/$|DecembCallendar\/\s/); // no level known yet: plain link
+  assert.match(to[OTHER], /Jour 2 : Paré pour le grand froid/);
+  assert.match(to[OTHER], /DecembCallendar\/advanced\//);
+  assert.match(to[OTHER], /пиши @prof/);
+  sent = [];
+  await run();
+  assert.equal(sent.length, 0, "second run sends nothing");
+  // Outside 1–24 December nothing happens.
+  await new Promise(r => { worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 25, 10, 0) }, env, { waitUntil: p => p.then(r) }); setTimeout(r, 50); });
+  assert.equal(sent.length, 0);
+  globalThis.fetch = base;
+});
+
+test("/rappel previews the reminder to the sender", async () => {
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url, init) => String(url).includes("/meta.json")
+    ? new Response(JSON.stringify({ days: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [i + 1, { title: "Titre", emoji: "❄️" }])) }))
+    : base(url, init);
+  await update(msg(STUDENT, "/rappel"));
+  globalThis.fetch = base;
+  assert.equal(sent.at(-1).body.chat_id, STUDENT);
+  assert.match(sent.at(-1).body.text, /^<b>Jour \d+ : /);
+  assert.match(sent.at(-1).body.text, /intermediate\//);
+});

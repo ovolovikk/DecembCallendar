@@ -64,7 +64,7 @@ export function runDay(data, env) {
         <div class="big-stars" role="img" aria-label="${stars} étoiles sur 3">${starStr(stars)}</div>
         ${ctx.total ? `<div class="score">${ctx.right} / ${ctx.total} du premier coup</div>` : ""}
         <p class="small">${errTxt}${late ? " Case terminée après la date : 2 ★ maximum." : ""}${best > stars ? ` Ton meilleur score reste ${best} ★.` : ""}</p>
-        <img class="meme" src="${MEMES[Math.random() * MEMES.length | 0]}" alt="" loading="lazy">
+        <img class="meme" src="${esc(data.meme ? "content/memes/" + data.meme : MEMES[Math.random() * MEMES.length | 0])}" alt="" loading="lazy">
         ${data.vocab?.length ? `<p class="small">📒 ${data.vocab.length} mots ajoutés au carnet.</p>` : ""}
         ${env.teacher ? `<p class="small"><strong>Mode prof</strong> : rien n'est enregistré.</p>` : ""}
         ${!env.teacher && env.connectUrl?.() ? `<a class="btn ghost tg-nudge" href="${esc(env.connectUrl())}" target="_blank" rel="noopener">✈️ Envoyer mes résultats à ma prof</a>` : ""}

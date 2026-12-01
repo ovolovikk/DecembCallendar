@@ -226,3 +226,15 @@ test("A2_STUDENTS roster: listed usernames are A2–B1, everyone else B2–C1", 
   delete env.A2_STUDENTS;
   globalThis.fetch = base;
 });
+
+test("teacher's list: most stars first, then by name", async () => {
+  const A = "sortAAAAAAAAAAAAAAAA", Z = "sortZZZZZZZZZZZZZZZZ";
+  await update({ message: { text: `/start ${A}`, from: { id: 501, first_name: "Anna" }, chat: { id: 501, type: "private" } } });
+  await update({ message: { text: `/start ${Z}`, from: { id: 502, first_name: "Zoé" }, chat: { id: 502, type: "private" } } });
+  const origin = { Origin: "https://ovolovikk.github.io" };
+  await call("/api/result", { method: "POST", body: { code: Z, level: "a2b1", day: 1, stars: 2, errors: 2, late: false }, headers: origin });
+  sent = [];
+  await update(msg(TEACHER, "/eleves"));
+  const names = buttons(sent.at(-1)).filter(b => /Anna|Zoé/.test(b));
+  assert.deepEqual(names.map(b => b.split(" ")[0]), ["Zoé", "Anna"]);
+});

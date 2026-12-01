@@ -50,7 +50,7 @@ export async function listStudents(db) {
                  WHERE s.tg_id = u.tg_id AND r.answers IS NOT NULL) AS letters
      FROM users u
      WHERE EXISTS (SELECT 1 FROM students s WHERE s.tg_id = u.tg_id)
-     ORDER BY lower(COALESCE(u.first_name, u.username, '')), u.tg_id`
+     ORDER BY stars DESC, days DESC, lower(COALESCE(u.first_name, u.username, '')), u.tg_id`
   ).all();
   return results;
 }

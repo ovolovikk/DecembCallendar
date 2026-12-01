@@ -26,7 +26,8 @@ export default function order(body, act, api) {
     const slotEls = [];
     let box = null; // current tie group, if any
     items.forEach((it, i) => {
-      if (marks[i + 1]) list.appendChild(el("li", "ord-mark", `<span>${esc(marks[i + 1])}</span>`));
+      const inBox = it.to > it.from && i > it.from;
+      if (marks[i + 1]) (inBox ? box.lastChild : list).appendChild(el("li", "ord-mark", `<span>${esc(marks[i + 1])}</span>`));
       // Cards of one group are equally strong: shown together, in any order.
       if (it.to > it.from && i === it.from) {
         box = el("li", "ord-tie", `<span class="tie-cap">= même force · dans n’importe quel ordre</span>`);
@@ -41,8 +42,12 @@ export default function order(body, act, api) {
     });
     let board = list;
     if (act.scale) {
-      board = el("div", "ord-scale");
-      board.append(el("div", "thermo", `<span>${esc(act.scale.top)}</span><i></i><span>${esc(act.scale.bottom)}</span>`), list);
+      board = el("div", "ord-scale" + (act.scale.layout === "row" ? " row" : ""));
+      // scale.ticks: evenly spaced labels along the thermometer (+5, 0, −5 … −25) instead of just both ends.
+      const t = act.scale.ticks;
+      board.append(t?.length
+        ? el("div", "thermo ticked", `<i></i><div class="ticks">${t.map(x => `<span>${esc(x)}</span>`).join("")}</div>`)
+        : el("div", "thermo", `<span>${esc(act.scale.top)}</span><i></i><span>${esc(act.scale.bottom)}</span>`), list);
     }
     const area = el("div", "ord-area"); area.append(tray, board); body.appendChild(area);
 

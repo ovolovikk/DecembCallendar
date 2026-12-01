@@ -10,15 +10,14 @@
       "title": "Étape 1 · Du frais au glacial",
       "intro": "Range les expressions de la plus « chaude » à la plus froide : touche-les dans l'ordre, de +5 °C à −25 °C. Touche une place pour la vider.",
       "hint": "Suis les températures à gauche. Les expressions familières comme « ça caille à mort » sont tout en bas.",
-      "scale": { "top": "+5 °C", "bottom": "−25 °C", "marks": { "2": "0 °C", "4": "−10 °C" } },
+      "scale": { "top": "+5 °C", "bottom": "−25 °C", "ticks": ["+5", "0", "−5", "−10", "−15", "−20", "−25"] },
       "doneText": "✓ Bravo ! Tu sais parler du froid comme un Français.",
       "items": [
         "il fait frais",
         "être en dessous de zéro",
         "il fait froid",
         "il gèle",
-        ["il fait un froid de canard", "un froid mordant", "le froid vif", "il fait un temps de chien"],
-        ["il gèle à pierre fendre", "ça caille à mort"]
+        ["il fait un froid de canard", "un froid mordant", "le froid vif", "il fait un temps de chien", "il gèle à pierre fendre", "ça caille à mort"]
       ]
     },
     {

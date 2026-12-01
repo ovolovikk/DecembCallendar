@@ -365,3 +365,11 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .zone.def{min-height:0; flex-direction:row; text-align:left; align-items:center}
 .zone.def .d{flex:1; font-size:14px; line-height:1.35}
 .zone.def .slot{width:42%; flex:none}
+
+/* order: temperature lines and groups of equally strong cards */
+.ord-mark{display:flex; align-items:center; gap:8px; margin:2px 0 -2px; font-size:12px; font-weight:800; color:var(--muted)}
+.ord-mark::before,.ord-mark::after{content:""; height:2px; background:var(--paper-2); border-radius:1px}
+.ord-mark::before{width:14px}
+.ord-mark::after{flex:1}
+.ord-tie{border:2px solid #a9cdf2; border-radius:14px; padding:6px; background:#f1f7fd}
+.ord-tie .tie-cap{display:block; margin:0 4px 6px; font-size:12px; font-weight:800; color:#3f6fbf}

@@ -21,11 +21,23 @@ export default function order(body, act, api) {
     const tray = el("div", "tray"); tray.setAttribute("aria-label", "Cartes à placer");
     for (const it of mixed(items)) tray.appendChild(chip(it));
     const list = el("ol", "ord");
-    const slotEls = items.map((_, i) => {
+    // scale.marks: { "<place>": "0 °C" } draws a temperature line above that place.
+    const marks = act.scale?.marks || {};
+    const slotEls = [];
+    let box = null; // current tie group, if any
+    items.forEach((it, i) => {
+      if (marks[i + 1]) list.appendChild(el("li", "ord-mark", `<span>${esc(marks[i + 1])}</span>`));
+      // Cards of one group are equally strong: shown together, in any order.
+      if (it.to > it.from && i === it.from) {
+        box = el("li", "ord-tie", `<span class="tie-cap">= même force · dans n’importe quel ordre</span>`);
+        box.appendChild(el("ol", "ord")); list.appendChild(box);
+      }
       const li = el("li"); const b = el("button", "ord-slot", `<span class="no">${i + 1}</span><span class="t"></span>`);
       b.type = "button"; b.dataset.i = i; b.setAttribute("aria-label", `Place ${i + 1}, vide`);
       b.onclick = () => takeBack(i);
-      li.appendChild(b); list.appendChild(li); return b;
+      li.appendChild(b);
+      (it.to > it.from ? box.lastChild : list).appendChild(li);
+      slotEls.push(b);
     });
     let board = list;
     if (act.scale) {

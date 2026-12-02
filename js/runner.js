@@ -50,7 +50,7 @@ export function runDay(data, env) {
   }
 
   function bravo(ctx) {
-    const raw = starsFor(ctx.errors);
+    const raw = starsFor(ctx.right, ctx.total);
     const late = !isOnTime(env.now(), env.year, data.day);
     const stars = late ? Math.min(2, raw) : raw;
     if (!env.teacher) {

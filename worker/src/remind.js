@@ -1,4 +1,4 @@
-// Daily reminder at 10:00 (Kyiv): "Jour N : <title>", the student's own level link, who to ask.
+// Daily reminder at 10:00 (Kyiv; see SPECIAL for one-off P.S. lines): "Jour N : <title>", the student's own level link, who to ask.
 // Cron runs every 10 minutes from 10:00 to 10:50; each run sends to at most BATCH students who
 // haven't had today's reminder yet, so the free plan's subrequest limit is never hit.
 import { LEVELS } from "./validate.js";
@@ -7,6 +7,11 @@ import { rosterLevel } from "./roster.js";
 
 import { SITE, personalCode, ensureCode, calendarLink } from "./personal.js";
 const BATCH = 40;
+
+// One-off P.S. line for single days (only in that day's reminder).
+export const SPECIAL = {
+  3: { ps: "P.S. Ти можеш перепроходити минулі дні, щоб отримати більше зірочок ⭐" },
+};
 
 /** Advent day (1–24) for this instant in the teacher's time zone, or null outside 1–24 December. */
 export function adventDay(now, tz = "Europe/Kyiv") {
@@ -30,7 +35,8 @@ export function reminderText(env, day, level, info, code) {
   const contact = String(env.CONTACT || "").replace(/^@/, "");
   return `<b>${esc(head)}</b>\nВідкривай календар 👉 <a href="${link}">тиць</a>` +
     (contact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "") +
-    "\n\nBonne chance 🎄";
+    "\n\nBonne chance 🎄" +
+    (SPECIAL[day]?.ps ? `\n\n${esc(SPECIAL[day].ps)}` : "");
 }
 
 /** Students (not teachers) still to remind today, with their level. */

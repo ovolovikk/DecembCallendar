@@ -76,6 +76,8 @@ export function giftSvg(day, state = "closed") {
     `<rect x="${cx - 7}" y="33" width="14" height="${H - 42}" fill="${acc}"/>` +
     (w === 2 || h === 2 ? `<rect x="7" y="${cy - 3}" width="${fw}" height="12" fill="${acc}"/>` : "") +
     `<g class="lid${lifted ? " up" : ""}">` +
+      // Right side of the lid (without it the background showed through next to the lid).
+      `<path d="M${W - 15} 24l12-9v14l-12 9Z" fill="${body}"/><path d="M${W - 15} 24l12-9v14l-12 9Z" fill="#000" opacity=".32"/>` +
       `<rect x="4" y="24" width="${W - 18}" height="14" rx="2" fill="${body}"/>` +
       `<path d="M4 24l12-9h${W - 18}l-12 9Z" fill="${body}"/><path d="M4 24l12-9h${W - 18}l-12 9Z" fill="#fff" opacity=".38"/>` +
       `<rect x="${cx - 7}" y="24" width="14" height="14" fill="${acc}"/>` +

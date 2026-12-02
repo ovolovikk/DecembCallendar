@@ -287,12 +287,18 @@ function initSync() {
 // Big screens: the wide home scene is drawn for 1440×800. Zoom it to the window width, stretch it to the
 // window height, and give the extra height to the gifts (up to ×1.3) so nothing floats in empty snow.
 // Never shrinks: smaller windows keep the normal layout.
+let fitted = "";
 function fitScene() {
+  // Phones and small windows: nothing to do (and no style writes while mobile Safari scrolls).
+  if (innerWidth < 820 && !fitted) return;
   const wide = innerWidth >= 820;
   const k = wide ? Math.max(1, innerWidth / 1440) : 1;
   const w = innerWidth / k, h = Math.max(800, innerHeight / k);
   // 436 = space above the gifts band, 364 = its height, 900 = its width (see scene.css).
   const g = Math.max(1, Math.min(1.3, (h - 436) / 364, (w - 32) / 900));
+  const key = `${k.toFixed(3)} ${h.toFixed(0)} ${g.toFixed(3)}`;
+  if (key === fitted) return; // unchanged: don't touch styles (resize also fires on scroll in some browsers)
+  fitted = key;
   const r = document.documentElement.style;
   r.setProperty("--k", k.toFixed(3));
   r.setProperty("--sh", h.toFixed(0) + "px");

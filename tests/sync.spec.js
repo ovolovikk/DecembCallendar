@@ -80,3 +80,33 @@ test("new device: after linking, the level and stars from the bot come back", as
   await expect(page.locator("#star-n")).toHaveText("5");
   await expect(page.locator("#reset-zone")).toBeHidden();
 });
+
+test("not linked: a day first asks to connect Telegram; linking or skipping starts the day", async ({ page }) => {
+  const bot = await withBot(page);
+  await page.goto("/?date=2026-12-02");
+  await expect(page.locator("#tg-btn")).toContainText("Se connecter");
+  await page.locator('.door[data-day="1"]').click();
+  await expect(page.locator(".link-gate")).toBeVisible();
+  const code = await page.evaluate(() => localStorage.getItem("avent-code"));
+  await expect(page.locator(".lg-go")).toHaveAttribute("href", `https://t.me/TestBot?start=${code}`);
+  // Student presses Start in the bot: the window notices and the day begins.
+  const [tab] = await Promise.all([page.context().waitForEvent("page"), page.locator(".lg-go").click()]);
+  await tab.close();
+  bot.link();
+  await expect(page.locator(".link-gate")).toHaveCount(0, { timeout: 8000 });
+  await expect(page.locator("#body .intro")).toBeVisible();
+  // Once linked, the window never comes back.
+  await page.locator("#close").click();
+  await page.locator('.door[data-day="2"]').click();
+  await expect(page.locator("#body .intro")).toBeVisible();
+  await expect(page.locator(".link-gate")).toHaveCount(0);
+});
+
+test("not linked: 'Jouer sans envoyer' plays the day anyway", async ({ page }) => {
+  await withBot(page);
+  await page.goto("/?date=2026-12-02");
+  await expect(page.locator("#tg-btn")).toContainText("Se connecter");
+  await page.locator('.door[data-day="1"]').click();
+  await page.getByRole("button", { name: "Jouer sans envoyer à ma prof" }).click();
+  await expect(page.locator("#body .intro")).toBeVisible();
+});

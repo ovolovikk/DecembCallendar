@@ -1,11 +1,11 @@
 // T15 Cartes à retourner: picture → phrase (or, with "photo", French word → photo),
 // "Je connais / Je ne connais pas", unknown cards come back at the end.
 import { say } from "../lib/speech.js";
-import { reduced, esc } from "../lib/util.js";
+import { reduced, esc, shuffle } from "../lib/util.js";
 
 export default function flip(body, act, api) {
   return new Promise(done => {
-    const cards = act.cards;
+    const cards = act.shuffle === false ? act.cards : shuffle(act.cards);
     const queue = cards.map(c => ({ c, again: false }));
     cards.forEach(c => { if (c.photo) new Image().src = api.asset(c.photo); });
     let pos = 0, seen = 0, ready = true;

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const COLORS = ["rouge", "bleu", "vert", "noir", "jaune", "orange", "blanc", "violet", "rose", "marron"];
 
@@ -122,6 +122,13 @@ const checkers = {
     if (!flat.every(str)) err(f, `${w}: "items" = textes (ou groupes de textes)`);
     if (!uniq(flat)) err(f, `${w}: cartes en double`);
     if (a.youtube && !/^[\w-]{11}$/.test(a.youtube)) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères`);
+  },
+  catch(f, a, w) {
+    if (!arr(a.words, 2)) return err(f, `${w}: au moins 2 "words" (mots de la vidéo)`);
+    if (!arr(a.distractors, 1)) return err(f, `${w}: au moins 1 mot dans "distractors"`);
+    const all = [...a.words, ...a.distractors];
+    if (!all.every(str)) err(f, `${w}: "words" et "distractors" = textes`);
+    if (!uniq(all)) err(f, `${w}: mots en double`);
   },
   video(f, a, w) {
     if (!/^[\w-]{11}$/.test(a.youtube || "")) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères`);

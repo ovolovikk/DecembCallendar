@@ -130,6 +130,8 @@ async function openDay(d) {
   if ($("#modal").hidden) return;
   if (!data) { soon(d, info); return; }
   $("#t-title").textContent = data.title || info.title;
+  if (needsLink()) await askLink();
+  if ($("#modal").hidden) return;
   session = runDay(data, {
     body: $("#body"), steps: $("#steps"), sheet: $("#sheet"),
     teacher, now, year: meta.year, store, close: closeModal,
@@ -200,6 +202,42 @@ async function init() {
 }
 
 /* ---------------- Telegram link ---------------- */
+// Answer of the last status check: false = the bot does not know this browser. Unknown (offline) = no nagging.
+let botKnows = null;
+const needsLink = () => syncEnabled() && !teacher && !linkedName() && botKnows === false;
+
+/** Before a day: this browser is not linked, so its stars would not reach the teacher. Resolves when the
+ *  student is linked (we poll the bot) or chooses to play without sending. */
+function askLink() {
+  return new Promise(resolve => {
+    const body = $("#body");
+    body.innerHTML = `<div class="link-gate">
+        <div class="lg-icon" aria-hidden="true">${TG_ICON}</div>
+        <h3>Ta prof ne voit pas encore tes étoiles</h3>
+        <p>Ce navigateur n'est pas connecté au bot Telegram. Connecte-le une fois : tes étoiles iront chez ta prof, même celles d'avant.</p>
+        <a class="btn gold lg-go" href="${esc(linkUrl())}" target="_blank" rel="noopener">${TG_ICON}<span>Connecter Telegram</span></a>
+        <p class="small lg-wait" hidden>Dans le bot, appuie sur <strong>Start</strong>, puis reviens ici. On vérifie…</p>
+        <button class="lg-skip" type="button">Jouer sans envoyer à ma prof</button>
+      </div>`;
+    let t = null;
+    const finish = () => { clearInterval(t); document.removeEventListener("visibilitychange", onVis); resolve(); };
+    const check = async () => {
+      if ($("#modal").hidden) { finish(); return; }
+      await refreshTg();
+      if (linkedName()) { toast("✓ Connecté ! Ta prof verra tes étoiles."); finish(); }
+    };
+    const onVis = () => { if (!document.hidden) check(); };
+    document.addEventListener("visibilitychange", onVis);
+    body.querySelector(".lg-go").addEventListener("click", () => {
+      body.querySelector(".lg-wait").hidden = false;
+      clearInterval(t); let n = 0;
+      t = setInterval(() => { if (++n > 60) clearInterval(t); check(); }, 3000);
+    });
+    body.querySelector(".lg-skip").onclick = finish;
+    body.querySelector(".lg-go").focus();
+  });
+}
+
 function drawTg() {
   const a = $("#tg-btn");
   if (!syncEnabled() || teacher) { a.hidden = true; return; }
@@ -220,6 +258,7 @@ function drawTg() {
 async function refreshTg() {
   if (!syncEnabled() || teacher) return;
   const s = await checkStatus(levelFromLink ? level : null);
+  if (s) botKnows = !!s.linked;
   drawTg();
   if (s?.linked) {
     // Another device of this student opened a teacher link: follow that level.

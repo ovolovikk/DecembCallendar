@@ -2,6 +2,8 @@
 import { el, esc, shuffle } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 
+const secs = t => { const [m, s] = String(t).trim().split(":").map(Number); return (m || 0) * 60 + (s || 0); };
+
 export default function quiz(body, act, api) {
   return new Promise(done => {
     const qs = act.questions;
@@ -42,7 +44,8 @@ export default function quiz(body, act, api) {
         btns.forEach(b => { b.disabled = true; if (b.dataset.o === q.answer) { b.classList.add("good"); b.lastChild.textContent = "✓"; } });
         ck.good((asSolution ? `Solution : ${q.answer}. ` : "✓ Oui ! ") + (q.explanation || ""));
         ck.lock();
-        api.item(!asSolution && ck.wrong === 0);
+        api.item(!asSolution && ck.wrong === 0, q.cat);
+        if (q.time && act.youtube) replay(q.time);
         nx.hidden = false; nx.focus();
         say(q.answer);
       };
@@ -51,6 +54,23 @@ export default function quiz(body, act, api) {
         if (o === q.answer) { finish(false); return; }
         b.classList.add("bad"); b.disabled = true; b.lastChild.textContent = "✗";
         ck.bad();
+      };
+      // Timecode next to the explanation + a button that plays just that part of the video.
+      const replay = time => {
+        const [a, b] = String(time).split(/[–-]/).map(secs);
+        const box = el("div", "replay");
+        box.innerHTML = `<span class="tc">⏱ ${esc(time)}</span>`;
+        const rb = el("button", "btn ghost", "▶ Réécouter ce passage"); rb.type = "button";
+        rb.onclick = () => {
+          box.querySelector(".video")?.remove();
+          const v = el("div", "video");
+          const end = b ? `&end=${b + 1}` : "";
+          v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(act.youtube)}?start=${Math.max(0, a - 1)}${end}&autoplay=1&rel=0&hl=fr"
+            title="Extrait de la vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+          box.appendChild(v);
+        };
+        box.insertBefore(rb, box.firstChild.nextSibling);
+        ck.fb.after(box);
       };
       nx.onclick = () => { qi++; ask(); };
     };

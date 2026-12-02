@@ -1,0 +1,41 @@
+{
+  "day": 4,
+  "level": "b2c1",
+  "title": "D'où vient le marché de Noël ?",
+  "meme": "3.jpg",
+  "vocab": ["rebaptiser", "fleurir (au sens figuré)", "regorger de", "un salon du tourisme", "le protestantisme", "un chalet illuminé", "un jouet en bois", "le classement mondial"],
+  "activities": [
+    {
+      "type": "video",
+      "title": "Étape 1 · La vidéo",
+      "intro": "Regarde la vidéo jusqu'au bout. Écoute bien les mots : ensuite, il faudra les attraper !",
+      "youtube": "QWRH-nAmtLk",
+      "videoTitle": "Les marchés de Noël"
+    },
+    {
+      "type": "catch",
+      "title": "Étape 2 · Attrape les mots",
+      "intro": "Les mots tombent des nuages comme des flocons. Touche seulement ceux que tu as entendus dans la vidéo. Laisse tomber les autres !",
+      "words": ["allemande", "l'Alsace", "Saint-Nicolas", "rebaptisé", "l'Enfant Jésus", "le protestantisme", "les chalets illuminés", "le vin chaud", "les jouets en bois", "fleurissent", "regorgent", "le classement"],
+      "distractors": ["la choucroute", "un incendie", "une épidémie", "la Provence", "gratuits", "la patinoire"]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3 · As-tu bien compris ?",
+      "intro": "Choisis la bonne réponse. Après l'explication, tu peux réécouter le passage.",
+      "youtube": "QWRH-nAmtLk",
+      "questions": [
+        { "cat": "Compréhension", "text": "D'où vient la tradition des marchés de Noël, selon la vidéo ?", "options": ["D'Allemagne", "De Suisse", "De Belgique", "De Provence"], "answer": "D'Allemagne", "hint": "Pense au pays voisin de l'Alsace.", "explanation": "C'est une tradition d'origine allemande, arrivée ensuite en Alsace.", "time": "0:08" },
+        { "cat": "Compréhension", "text": "À quelle époque le premier marché de Noël est-il arrivé en Alsace ?", "options": ["Au XIVe siècle", "Au XVIe siècle", "Au XVIIIe siècle", "Dans les années 1990"], "answer": "Au XVIe siècle", "hint": "C'est avant 1570.", "explanation": "Le premier marché arrive en Alsace au XVIe siècle.", "time": "0:16" },
+        { "cat": "Compréhension", "text": "Comment s'appelait ce premier marché à l'origine ?", "options": ["Le marché de l'Enfant Jésus", "Le marché de l'Avent", "Le marché de Saint-Nicolas", "Le marché des enfants"], "answer": "Le marché de Saint-Nicolas", "hint": "C'est le nom d'un saint.", "explanation": "Saint Nicolas est le saint protecteur des enfants ; on y achetait des cadeaux pour eux.", "time": "0:16–0:24" },
+        { "cat": "Compréhension", "text": "Pourquoi le marché a-t-il changé de nom en 1570 ?", "options": ["À cause d'une épidémie", "À cause d'une guerre", "À cause d'un incendie", "À cause de l'arrivée du protestantisme"], "answer": "À cause de l'arrivée du protestantisme", "hint": "La raison est religieuse.", "explanation": "Avec le protestantisme, il est rebaptisé « marché de l'Enfant Jésus ».", "time": "0:24–0:31" },
+        { "cat": "Lexique", "text": "Que signifie « ce marché est rebaptisé » ?", "options": ["Il reçoit un nouveau nom.", "Il est détruit.", "Il est déplacé dans une autre ville.", "Il est agrandi."], "answer": "Il reçoit un nouveau nom.", "hint": "Pense au mot « baptême » : c'est le moment où l'on donne un nom.", "explanation": "« Rebaptiser » = donner un nouveau nom.", "time": "0:24–0:31" },
+        { "cat": "Compréhension", "text": "Que fait la ville de Strasbourg en 1995 ?", "options": ["Elle ferme son marché de Noël.", "Elle présente son marché dans plusieurs salons internationaux du tourisme.", "Elle ouvre un deuxième marché à Paris.", "Elle interdit les marchés ailleurs."], "answer": "Elle présente son marché dans plusieurs salons internationaux du tourisme.", "hint": "Le marché a de plus en plus de succès.", "explanation": "Face à son succès grandissant, Strasbourg présente son marché dans des salons internationaux du tourisme.", "time": "0:55–1:03" },
+        { "cat": "Lexique", "text": "Que signifie « des marchés de Noël fleurissent partout dans le monde » ?", "options": ["Ils disparaissent peu à peu.", "Ils sont décorés de fleurs.", "Ils se multiplient rapidement.", "Ils deviennent gratuits."], "answer": "Ils se multiplient rapidement.", "hint": "Ici, « fleurir » n'a rien à voir avec les fleurs.", "explanation": "« Fleurir » au sens figuré : apparaître un peu partout, se multiplier.", "time": "1:03–1:09" },
+        { "cat": "Compréhension", "text": "Quel élément n'est PAS cité parmi ce qui attire les touristes à Strasbourg ?", "options": ["Les chalets illuminés", "Le vin chaud", "Les jouets en bois", "La choucroute"], "answer": "La choucroute", "hint": "Pense à ce qu'on voit, boit et achète au marché.", "explanation": "La vidéo cite les chalets illuminés, le vin chaud et les jouets en bois.", "time": "0:40–0:55" },
+        { "cat": "Lexique", "text": "Que signifie « les villes regorgent d'imagination » ?", "options": ["Elles ont beaucoup d'idées.", "Elles manquent d'idées.", "Elles copient exactement Strasbourg.", "Elles dépensent beaucoup d'argent."], "answer": "Elles ont beaucoup d'idées.", "hint": "« Regorger », c'est déborder.", "explanation": "« Regorger de » = être très riche en quelque chose.", "time": "1:18–1:27" },
+        { "cat": "Compréhension", "text": "Quelle place la France occupe-t-elle aujourd'hui au classement mondial des marchés de Noël ?", "options": ["Première", "Deuxième, après l'Allemagne", "Troisième, après l'Allemagne et la Suisse", "Elle n'apparaît pas dans le classement."], "answer": "Deuxième, après l'Allemagne", "hint": "Le pays d'origine de la tradition est devant.", "explanation": "La France est deuxième, juste après l'Allemagne.", "time": "1:27" }
+      ]
+    }
+  ]
+}

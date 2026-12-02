@@ -5,7 +5,7 @@ import { say } from "./lib/speech.js";
 import { isOnTime, starsFor } from "./lib/dates.js";
 import { confetti } from "./lib/confetti.js";
 
-export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order"];
+export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch"];
 // Shown on the Bravo screen, one at random.
 const MEMES = ["content/memes/1.jpg", "content/memes/2.jpg", "content/memes/3.jpg"];
 
@@ -28,7 +28,7 @@ export function runDay(data, env) {
     ctrl = new AbortController();
     const signal = ctrl.signal;
     const acts = data.activities || [];
-    const ctx = { errors: 0, right: 0, total: 0, answers: [] };
+    const ctx = { errors: 0, right: 0, total: 0, answers: [], cats: {} };
     for (let i = 0; i < acts.length; i++) {
       if (signal.aborted) return;
       drawSteps(i, acts.length + 1);
@@ -63,6 +63,7 @@ export function runDay(data, env) {
         <h3>Bravo !</h3>
         <div class="big-stars" role="img" aria-label="${stars} étoiles sur 3">${starStr(stars)}</div>
         ${ctx.total ? `<div class="score">${ctx.right} / ${ctx.total} du premier coup</div>` : ""}
+        ${Object.keys(ctx.cats).length ? `<ul class="cats">${Object.entries(ctx.cats).map(([k, c]) => `<li><strong>${esc(k)}</strong> : ${c.right} / ${c.total}</li>`).join("")}</ul>` : ""}
         <p class="small">${errTxt}${late ? " Case terminée après la date : 2 ★ maximum." : ""}${best > stars ? ` Ton meilleur score reste ${best} ★.` : ""}</p>
         <img class="meme" src="${esc(data.meme ? "content/memes/" + data.meme : MEMES[Math.random() * MEMES.length | 0])}" alt="" loading="lazy">
         ${data.vocab?.length ? `<p class="small">📒 ${data.vocab.length} mots ajoutés au carnet.</p>` : ""}
@@ -99,7 +100,10 @@ function makeApi({ env, ctx, signal, i, n, act, base }) {
     /** Written answer for the teacher (sent with the day's result). */
     answer(label, text) { if (String(text || "").trim()) ctx.answers.push({ label: String(label || ""), text: String(text).trim() }); },
     /** One graded item finished. */
-    item(firstTry) { ctx.total++; if (firstTry) ctx.right++; },
+    item(firstTry, cat) {
+      ctx.total++; if (firstTry) ctx.right++;
+      if (cat) { const c = ctx.cats[cat] ||= { right: 0, total: 0 }; c.total++; if (firstTry) c.right++; }
+    },
     /** Feedback line + Indice / Voir la solution controls. */
     checker(parent, { hint, onHint, onSolution } = {}) {
       const fb = el("p", "fb"); fb.setAttribute("aria-live", "polite");

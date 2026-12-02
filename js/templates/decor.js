@@ -1,5 +1,5 @@
 // T23 Décore (snowman): pick a colour, tap or drag stickers onto the scene, follow instructions round by round.
-import { el, esc, flash, toast } from "../lib/util.js";
+import { el, esc, flash, toast, shuffle } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 import { dnd } from "../lib/dnd.js";
 import { snowman, pieceIcon, COLORS, COLORABLE, slotOf, downloadSvgPng } from "../lib/scenes.js";
@@ -8,7 +8,9 @@ import { confetti } from "../lib/confetti.js";
 export default function decor(body, act, api) {
   return new Promise(done => {
     const placed = { ...(act.base || {}) };
-    const colors = act.colors || ["rouge", "bleu", "vert", "noir", "orange", "jaune"];
+    // Random order of colours and clothes for every student (fixed for this play, so nothing jumps).
+    const colors = shuffle(act.colors || ["rouge", "bleu", "vert", "noir", "orange", "jaune"]);
+    const tray = shuffle(act.stickers);
     let color = colors[0], ri = 0, solved = false;
 
     body.innerHTML = api.intro(act.intro);
@@ -31,9 +33,9 @@ export default function decor(body, act, api) {
     const drawScene = () => { scene.innerHTML = snowman(placed); };
     const drawStickers = () => {
       stickers.innerHTML = "";
-      for (const s of act.stickers) {
+      for (const s of tray) {
         const on = placed[s.piece] != null;
-        const b = el("button", "sticker dnd-item" + (on ? " on" : ""), pieceIcon(s.piece, COLORABLE.has(s.piece) ? color : "") + `<span>${esc(s.word)}</span>`);
+        const b = el("button", "sticker dnd-item" + (on ? " on" : ""), pieceIcon(s.piece, !COLORABLE.has(s.piece) ? "" : on ? placed[s.piece] : color) + `<span>${esc(s.word)}</span>`);
         b.type = "button"; b.dataset.piece = s.piece;
         b.setAttribute("aria-label", `${s.word}${on ? ", placé" : ""}`);
         stickers.appendChild(b);

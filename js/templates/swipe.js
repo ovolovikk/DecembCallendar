@@ -1,11 +1,11 @@
 // T20 Swipe: one card at a time, swipe right/left, arrow keys, or the two buttons. No timer.
-import { el, esc, flash, wait, reduced, richText } from "../lib/util.js";
+import { el, esc, flash, wait, reduced, richText, shuffle } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 
 export default function swipe(body, act, api) {
   return new Promise(done => {
     const L = act.labels?.left || "Faux", R = act.labels?.right || "Vrai";
-    const cards = act.cards;
+    const cards = act.shuffle === false ? act.cards : shuffle(act.cards);
     let i = 0, wrongHere = 0, busy = false;
     body.innerHTML = api.intro(act.intro) +
       (act.text ? `<details class="reread"><summary>${esc(act.textTitle || "Relire le texte")}</summary><div class="read-text">${richText(act.text)}</div></details>` : "") +

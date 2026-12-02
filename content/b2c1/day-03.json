@@ -1,0 +1,51 @@
+{
+  "day": 3,
+  "level": "b2c1",
+  "title": "Le marché de Noël",
+  "vocab": ["le vin chaud", "le pain d'épices", "une boule de Noël", "un chalet", "le sapin", "la patinoire", "le chocolat chaud", "une décoration", "le manège", "les crêpes", "les lumières"],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Les mots du marché",
+      "intro": "Lis le mot, puis retourne la carte pour voir la photo.",
+      "cards": [
+        { "text": "le vin chaud", "photo": "img/vin-chaud.jpg" },
+        { "text": "le pain d'épices", "photo": "img/pain-d-epices.jpg" },
+        { "text": "une boule de Noël", "photo": "img/boule-de-noel.jpg" },
+        { "text": "un chalet", "photo": "img/chalet.jpg" },
+        { "text": "le sapin", "photo": "img/sapin.jpg" },
+        { "text": "la patinoire", "photo": "img/patinoire.jpg" },
+        { "text": "le chocolat chaud", "photo": "img/chocolat-chaud.jpg" },
+        { "text": "une décoration", "photo": "img/decoration.jpg" },
+        { "text": "le manège", "photo": "img/manege.jpg" },
+        { "text": "les crêpes", "photo": "img/crepes.jpg" },
+        { "text": "les lumières", "photo": "img/lumieres.jpg" }
+      ]
+    },
+    {
+      "type": "read",
+      "title": "Étape 2 · Le texte",
+      "intro": "Lis le texte. Les mots en gras viennent des cartes.",
+      "heading": "Le marché de Noël à Strasbourg",
+      "text": "En décembre, Strasbourg devient une ville magique grâce à son célèbre marché de Noël. Les rues sont décorées avec de belles **lumières** et, sur la place principale, on peut admirer un grand **sapin** avec des **boules de Noël** colorées.\n\nDans les petits **chalets** en bois, les commerçants vendent des cadeaux et des **décorations**. Les visiteurs peuvent aussi goûter des spécialités : le **pain d'épices**, les **crêpes** et boire du **vin chaud** ou du **chocolat chaud** pour se réchauffer.\n\nLes enfants adorent faire un tour de **manège** et patiner à la **patinoire**. Tout le monde se promène dans les rues et profite de cette ambiance festive. C'est un moment magique pour les familles et les amis !"
+    },
+    {
+      "type": "swipe",
+      "title": "Étape 3 · Vrai ou faux ? 🎄",
+      "intro": "Lis le texte et indique si les affirmations sont vraies ou fausses. Glisse la carte à droite (vrai) ou à gauche (faux), ou utilise les boutons.",
+      "labels": { "left": "Faux", "right": "Vrai" },
+      "textTitle": "Relire le texte",
+      "text": "En décembre, Strasbourg devient une ville magique grâce à son célèbre marché de Noël. Les rues sont décorées avec de belles **lumières** et, sur la place principale, on peut admirer un grand **sapin** avec des **boules de Noël** colorées.\n\nDans les petits **chalets** en bois, les commerçants vendent des cadeaux et des **décorations**. Les visiteurs peuvent aussi goûter des spécialités : le **pain d'épices**, les **crêpes** et boire du **vin chaud** ou du **chocolat chaud** pour se réchauffer.\n\nLes enfants adorent faire un tour de **manège** et patiner à la **patinoire**. Tout le monde se promène dans les rues et profite de cette ambiance festive. C'est un moment magique pour les familles et les amis !",
+      "cards": [
+        { "text": "Le marché de Noël de Strasbourg est célèbre.", "answer": true },
+        { "text": "Les rues sont décorées avec de belles lumières.", "answer": true },
+        { "text": "Le sapin de Noël est décoré avec des étoiles uniquement.", "answer": false, "explanation": "Il est décoré avec des boules de Noël colorées." },
+        { "text": "Dans les chalets, on peut acheter des cadeaux et des décorations.", "answer": true },
+        { "text": "Les visiteurs peuvent boire du vin chaud et du chocolat chaud.", "answer": true },
+        { "text": "Le pain d'épices et les crêpes sont des boissons traditionnelles.", "answer": false, "explanation": "Ce sont des spécialités à manger, pas des boissons." },
+        { "text": "Les enfants peuvent faire du manège et patiner à la patinoire.", "answer": true },
+        { "text": "Le marché de Noël est un endroit idéal pour passer du temps en famille et entre amis.", "answer": true }
+      ]
+    }
+  ]
+}

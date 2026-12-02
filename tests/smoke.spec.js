@@ -152,6 +152,16 @@ const play = {
       await press(btn(page, r === a.rounds.length - 1 ? "Continuer" : "Mission suivante"));
     }
   },
+  // Moving flakes never settle, so tap them with a dispatched click; teacher mode then reveals the rest.
+  async catch(page, a) {
+    await press(btn(page, "C'est parti !"));
+    const heard = page.locator(".flake").filter({ hasText: new RegExp(a.words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")) }).first();
+    await heard.dispatchEvent("click", {}, { timeout: 15000 });
+    await expect(page.locator(".sky-bag .chip")).toHaveCount(1);
+    await press(btn(page, "Voir les mots"));
+    await expect(page.locator(".sky-bag .chip")).toHaveCount(a.words.length);
+    await press(btn(page, "Continuer"));
+  },
   async video(page) {
     await expect(page.locator(".video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
     await press(btn(page, "J'ai regardé la vidéo"));
@@ -159,7 +169,9 @@ const play = {
   async swipe(page, a) {
     for (let i = 0; i < a.cards.length; i++) {
       await expect(page.locator("#sc")).toHaveText(`${i + 1} / ${a.cards.length}`);
-      const right = a.cards[i].answer;
+      // Cards come in random order: find this one by its text.
+      const shown = (await page.locator(".scard").first().textContent()) || "";
+      const right = a.cards.find(c => shown.includes(c.text)).answer;
       const card = page.locator(".scard");
       const m = mode();
       if (m === "tap") await press(page.locator(right ? "#br" : "#bl"));
@@ -329,7 +341,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2]) {
+for (const d of [1, 2, 3]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     await page.goto(`/advanced/?date=${date(d)}`);
     await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
@@ -338,9 +350,16 @@ for (const d of [1, 2]) {
   });
 }
 
+test("b2c1 day 4: catch the words, then the quiz with replay and two scores", async ({ page }) => {
+  await page.goto(`/advanced/?teacher=1&date=${date(4)}`);
+  await playDay(page, 4, "b2c1");
+  await expect(page.locator(".cats")).toContainText("Compréhension : 7 / 7");
+  await expect(page.locator(".cats")).toContainText("Lexique : 3 / 3");
+});
+
 test("b2c1 day without content says Bientôt", async ({ page }) => {
-  await page.goto(`/?level=b2c1&date=${date(3)}`);
-  await openDay(page, 3);
+  await page.goto(`/?level=b2c1&date=${date(5)}`);
+  await openDay(page, 5);
   await expect(page.locator("#body")).toContainText("Bientôt");
 });
 
@@ -358,4 +377,19 @@ test("all 24 done shows the final screen", async ({ page }) => {
   await page.reload();
   await expect(page.locator("#final")).toBeVisible();
   await expect(page.locator("#star-n")).toHaveText("72");
+});
+
+test("snowman: clothes already on keep their colour in the tray when another colour is picked", async ({ page }) => {
+  await page.goto(`/?teacher=1&date=${date(2)}`);
+  await openDay(page, 2);
+  // Day 2 starts with the points step: play it to reach the snowman.
+  await play.points(page, load("a2b1", 2).activities[0]);
+  await press(page.locator('.sw[data-c="noir"]'));
+  await press(page.locator('.sticker[data-piece="echarpe"]'));
+  await press(page.locator('.sw[data-c="jaune"]'));
+  const fill = p => page.locator(`.sticker[data-piece="${p}"] svg [fill]`).evaluateAll(n => n.map(x => x.getAttribute("fill")));
+  expect(await fill("echarpe")).toContain("#22252b");
+  expect(await fill("echarpe")).not.toContain("#f0c02f");
+  expect(await fill("bonnet")).toContain("#f0c02f");
+  await expect(page.locator(".decor .scene-wrap [data-piece='echarpe']")).toHaveAttribute("data-color", "noir");
 });

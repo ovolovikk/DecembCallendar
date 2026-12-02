@@ -230,6 +230,34 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .watch{margin:0; padding-left:20px}
 .watch li{margin:4px 0; font-weight:600}
 
+.replay{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px}
+.replay .tc{font-weight:800; color:var(--muted)}
+.replay .video{flex-basis:100%}
+.cats{list-style:none; margin:4px 0 0; padding:0; display:flex; justify-content:center; gap:6px 18px; flex-wrap:wrap; font-size:15px}
+
+/* ---------- catch: words fall like snowflakes ---------- */
+.sky{position:relative; height:380px; border-radius:16px; overflow:hidden;
+  background:linear-gradient(#1b2b4d, #34507f 75%, #4d6c9e); touch-action:manipulation}
+.market{position:absolute; left:0; right:0; bottom:0; height:140px; z-index:0; pointer-events:none;
+  background-repeat:repeat-x; background-size:auto 140px; background-position:left bottom}
+@media (max-width:520px){ .market{background-size:100% auto; background-repeat:no-repeat} }
+.snow{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.snow i{position:absolute; top:-10px; border-radius:50%; background:#fff; animation-name:snowfall, snowsway;
+  animation-timing-function:linear, ease-in-out; animation-iteration-count:infinite; animation-direction:normal, alternate}
+@keyframes snowfall{to{top:calc(100% + 10px)}}
+@keyframes snowsway{from{translate:-6px 0} to{translate:6px 0}}
+.clouds{position:absolute; inset:0 0 auto; display:flex; justify-content:space-around; font-size:46px; line-height:1; top:-8px; z-index:2; pointer-events:none}
+.sky-start{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3}
+.flake{position:absolute; top:14px; z-index:1; border:0; border-radius:999px; padding:8px 14px; min-height:44px;
+  background:rgba(255,255,255,.95); color:var(--ink); font-weight:800; font-size:16px; white-space:nowrap;
+  box-shadow:0 4px 14px rgba(10,20,50,.35); cursor:pointer}
+.flake span{color:#6b8fc7}
+.flake.got{background:#e6f3ea; color:var(--ok); transition:opacity .35s, scale .35s; opacity:0; scale:1.25}
+.flake.nope{background:#fbe9ea; color:var(--bad); transition:opacity .45s; opacity:0}
+.sky-count{margin:0; font-weight:700}
+.sky-bag{display:flex; flex-wrap:wrap; gap:6px}
+.sky-bag .chip{background:#e6f3ea; color:var(--ok); border-radius:999px; padding:4px 10px; font-weight:700; font-size:14px}
+
 /* ---------- T20 swipe ---------- */
 .swipe-stage{display:flex; flex-direction:column; align-items:center; gap:14px}
 .deck{position:relative; width:min(340px, 100%); height:220px}
@@ -394,3 +422,12 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .ord-scale.row .thermo.ticked .ticks{flex-direction:row}
 .thermo.ticked i{flex:none; width:14px}
 .ord-scale.row .thermo.ticked i{flex:0 0 14px; width:100%; height:14px}
+
+/* Before a day: connect this browser to the bot */
+.link-gate{display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; padding:18px 4px 6px; max-width:440px; margin:0 auto}
+.link-gate h3{font-family:var(--f-display); font-size:26px; line-height:1.15; margin:0}
+.link-gate p{margin:0}
+.lg-icon svg{width:64px; height:64px; fill:#2aabee; display:block}
+.lg-go{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:18px; padding:14px 24px}
+.lg-go svg{width:22px; height:22px; fill:currentColor}
+.lg-skip{background:none; border:0; color:var(--muted); text-decoration:underline; font-weight:700; padding:10px; min-height:44px; cursor:pointer}

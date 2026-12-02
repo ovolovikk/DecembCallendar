@@ -56,7 +56,10 @@ export function snowman(pieces = {}, { bg = true, cls = "" } = {}) {
   let out = "";
   for (const p of ORDER) {
     if (p === "HEAD") { out += HEAD; continue; }
-    if (pieces[p]) out += PIECES[p](c(typeof pieces[p] === "string" ? pieces[p] : "", p));
+    if (pieces[p]) {
+      const name = typeof pieces[p] === "string" ? pieces[p] : "";
+      out += `<g data-piece="${p}" data-color="${name}">${PIECES[p](c(name, p))}</g>`;
+    }
   }
   const back = bg ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#8fb3e6"/>
     <rect x="${x}" y="230" width="${w}" height="${h - 236}" fill="#eef4fc"/>

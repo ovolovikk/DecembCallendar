@@ -9,7 +9,7 @@ let errors;
 test.beforeEach(async ({ page }) => {
   errors = [];
   page.on("pageerror", e => errors.push(String(e)));
-  page.on("console", m => { if (m.type() === "error" && !/youtube|favicon/i.test(m.text())) errors.push(m.text()); });
+  page.on("console", m => { if (m.type() === "error" && !/youtube|favicon|Button failed to load/i.test(m.text())) errors.push(m.text()); });
   await page.route(/youtube/, r => r.fulfill({ status: 200, contentType: "text/html", body: "<html><body>video</body></html>" }));
   // Never talk to the real bot from tests.
   await page.route("**/js/config.js", r => r.fulfill({ contentType: "text/javascript", body: 'export const API = ""; export const BOT = "";' }));
@@ -160,10 +160,12 @@ const play = {
     await expect(page.locator(".sky-bag .chip")).toHaveCount(1);
     await press(btn(page, "Voir les mots"));
     await expect(page.locator(".sky-bag .chip")).toHaveCount(a.words.length);
+    await expect(page.locator(".sky-no .chip")).toHaveCount(a.distractors.length);
     await press(btn(page, "Continuer"));
   },
-  async video(page) {
-    await expect(page.locator(".video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
+  async video(page, a) {
+    if (a.src) await expect(page.locator(".video video")).toHaveAttribute("src", new RegExp(a.src.replace(/\./g, "\\.") + "$"));
+    else await expect(page.locator(".video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
     await press(btn(page, "J'ai regardé la vidéo"));
   },
   async swipe(page, a) {

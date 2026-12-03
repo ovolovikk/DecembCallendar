@@ -29,7 +29,34 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        rng = self.headers.get("Range", "")
+        if rng.startswith("bytes=") and path.endswith(".mp4"):
+            return self.send_range(path, rng)
         super().do_GET()
+
+    def send_range(self, path, rng):
+        # Videos need byte ranges to seek (GitHub Pages answers them too).
+        file = self.translate_path(path)
+        if not os.path.isfile(file):
+            return self.send_error(404)
+        size = os.path.getsize(file)
+        a, _, b = rng[6:].split(",")[0].partition("-")
+        start = int(a) if a else max(0, size - int(b))
+        end = min(int(b), size - 1) if a and b else size - 1
+        if start >= size:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.end_headers()
+            return
+        self.send_response(206)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.end_headers()
+        with open(file, "rb") as f:
+            f.seek(start)
+            self.wfile.write(f.read(end - start + 1))
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")

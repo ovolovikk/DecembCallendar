@@ -45,7 +45,7 @@ export default function quiz(body, act, api) {
         ck.good((asSolution ? `Solution : ${q.answer}. ` : "✓ Oui ! ") + (q.explanation || ""));
         ck.lock();
         api.item(!asSolution && ck.wrong === 0, q.cat);
-        if (q.time && act.youtube) replay(q.time);
+        if (q.time && (act.youtube || act.src)) replay(q.time);
         nx.hidden = false; nx.focus();
         say(q.answer);
       };
@@ -64,6 +64,16 @@ export default function quiz(body, act, api) {
         rb.onclick = () => {
           box.querySelector(".video")?.remove();
           const v = el("div", "video");
+          if (act.src) {
+            // Our own file: jump to the passage and stop a second after it.
+            const vid = el("video");
+            Object.assign(vid, { src: api.asset(act.src), controls: true, playsInline: true, preload: "auto", title: "Extrait de la vidéo" });
+            const from = Math.max(0, a - 1), to = b ? b + 1 : Infinity;
+            vid.addEventListener("loadedmetadata", () => { vid.currentTime = from; vid.play().catch(() => {}); }, { once: true });
+            vid.addEventListener("timeupdate", () => { if (vid.currentTime >= to) { vid.pause(); vid.currentTime = from; } });
+            v.appendChild(vid); box.appendChild(v);
+            return;
+          }
           const end = b ? `&end=${b + 1}` : "";
           v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(act.youtube)}?start=${Math.max(0, a - 1)}${end}&autoplay=1&rel=0&hl=fr"
             title="Extrait de la vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;

@@ -9,7 +9,8 @@
       "type": "video",
       "title": "Étape 1 · La vidéo",
       "intro": "Regarde la vidéo jusqu'au bout. Écoute bien les mots : ensuite, il faudra les attraper !",
-      "youtube": "QWRH-nAmtLk",
+      "src": "video/marche-de-noel.mp4",
+      "poster": "video/marche-de-noel.jpg",
       "videoTitle": "Les marchés de Noël"
     },
     {
@@ -23,7 +24,7 @@
       "type": "quiz",
       "title": "Étape 3 · As-tu bien compris ?",
       "intro": "Choisis la bonne réponse. Après l'explication, tu peux réécouter le passage.",
-      "youtube": "QWRH-nAmtLk",
+      "src": "video/marche-de-noel.mp4",
       "questions": [
         { "cat": "Compréhension", "text": "D'où vient la tradition des marchés de Noël, selon la vidéo ?", "options": ["D'Allemagne", "De Suisse", "De Belgique", "De Provence"], "answer": "D'Allemagne", "hint": "Pense au pays voisin de l'Alsace.", "explanation": "C'est une tradition d'origine allemande, arrivée ensuite en Alsace.", "time": "0:08" },
         { "cat": "Compréhension", "text": "À quelle époque le premier marché de Noël est-il arrivé en Alsace ?", "options": ["Au XIVe siècle", "Au XVIe siècle", "Au XVIIIe siècle", "Dans les années 1990"], "answer": "Au XVIe siècle", "hint": "C'est avant 1570.", "explanation": "Le premier marché arrive en Alsace au XVIe siècle.", "time": "0:16" },

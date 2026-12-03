@@ -131,7 +131,11 @@ const checkers = {
     if (!uniq(all)) err(f, `${w}: mots en double`);
   },
   video(f, a, w) {
-    if (!/^[\w-]{11}$/.test(a.youtube || "")) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères`);
+    if (a.src) {
+      if (!/^video\/[\w.-]+\.mp4$/.test(a.src)) err(f, `${w}: "src" doit être video/nom.mp4`);
+      else if (!existsSync(join(curDir, a.src))) err(f, `${w}: vidéo introuvable « ${a.src} »`);
+    }
+    else if (!/^[\w-]{11}$/.test(a.youtube || "")) err(f, `${w}: "youtube" doit être l'identifiant de 11 caractères (ou "src" : un .mp4)`);
   },
   swipe(f, a, w) {
     if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);

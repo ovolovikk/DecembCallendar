@@ -159,6 +159,10 @@ export default function catchWords(body, act, api) {
       stop();
       ck.good(act.doneText || "✓ Bravo, tu as attrapé tous les mots de la vidéo !");
       ck.lock();
+      // The words that were not in the video, in red, so the student sees them apart.
+      const no = el("div", "sky-no", `<p class="small">Pas dans la vidéo :</p>` +
+        shuffle(others).map(w => `<span class="chip">✗ ${esc(w.t)}</span>`).join(""));
+      body.insertBefore(no, ck.fb);
       nx.hidden = false; nx.focus();
     }
     start.onclick = () => {

@@ -191,6 +191,22 @@ test("daily reminder: each student once, own level link and title, teachers skip
   sent = [];
   await run();
   assert.equal(sent.length, 0, "second run sends nothing");
+  // Evening days: the 10:00 run skips, the 18:00 run sends.
+  env.EVENING_DAYS = "4";
+  const at = h => new Promise(r => { worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 4, h, 0) }, env, { waitUntil: p => p.then(r) }); setTimeout(r, 50); });
+  sent = [];
+  await at(8);
+  assert.equal(sent.length, 0, "day 4 is an evening day: nothing at 10:00 Kyiv");
+  await at(16);
+  assert.deepEqual(sent.map(s => s.body.chat_id).sort(), [STUDENT, OTHER].sort(), "sent at 18:00 Kyiv");
+  sent = [];
+  await at(16);
+  assert.equal(sent.length, 0, "only once");
+  delete env.EVENING_DAYS;
+  // A normal day: nothing at 18:00 (already sent at 10:00).
+  sent = [];
+  await new Promise(r => { worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 5, 16, 0) }, env, { waitUntil: p => p.then(r) }); setTimeout(r, 50); });
+  assert.equal(sent.length, 0, "10:00 days do not send in the evening");
   // Outside 1–24 December nothing happens.
   await new Promise(r => { worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 25, 10, 0) }, env, { waitUntil: p => p.then(r) }); setTimeout(r, 50); });
   assert.equal(sent.length, 0);

@@ -13,10 +13,13 @@ workers_dev = true
 ALLOWED_ORIGINS = "https://ovolovikk.github.io"
 BOT_USERNAME = "avent_francais_bot"
 TIMEZONE = "Europe/Kyiv"
+# Advent days whose reminder goes at 18:00 Kyiv instead of 10:00 (trial with the evening slot).
+EVENING_DAYS = "4"
 
 # Daily reminder: 10:00 Kyiv (08:00 UTC in winter), 1–24 December; later runs pick up the rest.
 [triggers]
-crons = ["0,10,20,30,40,50 8 1-24 12 *"]
+# UTC: 8:xx = 10:00 Kyiv, 16:xx = 18:00 Kyiv (December is UTC+2). Each day sends at one of them, see EVENING_DAYS.
+crons = ["0,10,20,30,40,50 8,16 1-24 12 *"]
 
 [[d1_databases]]
 binding = "DB"

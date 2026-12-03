@@ -101,10 +101,15 @@ export default {
     }
   },
 
-  // Cron (wrangler.toml): daily reminders to students, 1–24 December at 10:00 Kyiv time.
+  // Cron (wrangler.toml): daily reminders to students, 1–24 December at 10:00 Kyiv time,
+  // or at 18:00 on the days listed in EVENING_DAYS (the cron runs at both hours, each day uses one).
   async scheduled(event, env, ctx) {
-    const day = adventDay(new Date(event.scheduledTime), env.TIMEZONE);
+    const now = new Date(event.scheduledTime);
+    const day = adventDay(now, env.TIMEZONE);
     if (!day) return;
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: env.TIMEZONE || "Europe/Kyiv", hour: "numeric", hourCycle: "h23" }).format(now));
+    const evening = String(env.EVENING_DAYS || "").split(",").map(s => s.trim()).includes(String(day));
+    if ((hour >= 15) !== evening) return;
     ctx.waitUntil(teachers(env).then(t => sendReminders(env, day, t)).then(r => console.log("reminders", JSON.stringify(r))));
   },
 };

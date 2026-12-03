@@ -42,14 +42,16 @@ const edit = (env, msg, view) => tg(env, "editMessageText", { chat_id: msg.chat.
 
 /* ---------------- views (text + inline keyboard) ---------------- */
 export async function studentsView(env, page = 0) {
-  const list = await db.listStudents(env.DB);
+  const today = adventDay(new Date(), env.TIMEZONE || "Europe/Kyiv");
+  const list = await db.listStudents(env.DB, today);
   if (!list.length) {
     return { text: "📋 <b>Élèves</b>\n\nAucun élève connecté pour l'instant.\nDans le calendrier, ils appuient sur « Se connecter à Telegram », puis sur « Démarrer » ici.", reply_markup: { inline_keyboard: [[{ text: "🔄 Actualiser", callback_data: "L:0" }]] } };
   }
   const pages = Math.ceil(list.length / PAGE);
   page = Math.max(0, Math.min(page, pages - 1));
   const rows = list.slice(page * PAGE, page * PAGE + PAGE).map(s => [{
-    text: `${nameOf(s)} · ⭐${s.stars} · ${s.days}/24${s.letters ? " ✉️" : ""}`,
+    // ✅ = today's day is done (any level).
+    text: `${today && s.today_done ? "✅ " : ""}${nameOf(s)} · ⭐${s.stars} · ${s.days}/24${s.letters ? " ✉️" : ""}`,
     callback_data: `S:${s.tg_id}:`,
   }]);
   const nav = [];
@@ -58,7 +60,9 @@ export async function studentsView(env, page = 0) {
   if (page < pages - 1) nav.push({ text: "▶️", callback_data: `L:${page + 1}` });
   rows.push(nav);
   return {
-    text: `📋 <b>Élèves</b> (${list.length})${pages > 1 ? ` · page ${page + 1}/${pages}` : ""}\nTouchez un nom pour voir son calendrier.`,
+    text: `📋 <b>Élèves</b> (${list.length})${pages > 1 ? ` · page ${page + 1}/${pages}` : ""}` +
+      (today ? `\nJour ${today} : ✅ ${list.filter(s => s.today_done).length}` : "") +
+      `\nTouchez un nom pour voir son calendrier.`,
     reply_markup: { inline_keyboard: rows },
   };
 }

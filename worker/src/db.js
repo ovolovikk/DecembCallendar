@@ -39,7 +39,8 @@ export function userById(db, tgId) {
   return db.prepare(`SELECT * FROM users WHERE tg_id = ?1`).bind(tgId).first();
 }
 
-export async function listStudents(db) {
+/** `today`: the advent day of today (or null): `today_done` = 1 when the student finished it, any level. */
+export async function listStudents(db, today = null) {
   const { results } = await db.prepare(
     `SELECT u.tg_id, u.first_name, u.last_name, u.username,
        COALESCE((SELECT SUM(best) FROM (SELECT MAX(r.stars) AS best FROM results r JOIN students s ON s.code = r.code
@@ -47,11 +48,13 @@ export async function listStudents(db) {
        (SELECT COUNT(*) FROM (SELECT 1 FROM results r JOIN students s ON s.code = r.code
                  WHERE s.tg_id = u.tg_id GROUP BY r.level, r.day)) AS days,
        (SELECT COUNT(*) FROM results r JOIN students s ON s.code = r.code
-                 WHERE s.tg_id = u.tg_id AND r.answers IS NOT NULL) AS letters
+                 WHERE s.tg_id = u.tg_id AND r.answers IS NOT NULL) AS letters,
+       EXISTS (SELECT 1 FROM results r JOIN students s ON s.code = r.code
+                 WHERE s.tg_id = u.tg_id AND r.day = ?1) AS today_done
      FROM users u
      WHERE EXISTS (SELECT 1 FROM students s WHERE s.tg_id = u.tg_id)
      ORDER BY days DESC, stars DESC, lower(COALESCE(u.first_name, u.username, '')), u.tg_id`
-  ).all();
+  ).bind(today ?? 0).all();
   return results;
 }
 

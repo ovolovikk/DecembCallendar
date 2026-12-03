@@ -99,6 +99,8 @@ test("letter sent before linking reaches the teachers once, after /start", async
   assert.equal(sent.filter(s => /Nouvelle version/.test(s.body.text || "")).length, 2);
 });
 
+const unmark = b => b.replace(/^✅ /, "");
+
 test("teacher: list → calendar → day detail; others are refused", async () => {
   await update(msg(STUDENT, `/start ${CODE}`));
   await result({ day: 1, stars: 3 });
@@ -106,7 +108,7 @@ test("teacher: list → calendar → day detail; others are refused", async () =
   await flush();
   sent = [];
   await update(msg(TEACHER, "/eleves"));
-  assert.ok(buttons(sent[0]).includes("Dima · ⭐5 · 2/24 ✉️"), buttons(sent[0]).join(" | "));
+  assert.ok(buttons(sent[0]).map(unmark).includes("Dima · ⭐5 · 2/24 ✉️"), buttons(sent[0]).join(" | "));
 
   sent = [];
   await update(cb(TEACHER, `S:${STUDENT}:`));
@@ -236,5 +238,21 @@ test("teacher's list: most stars first, then by name", async () => {
   sent = [];
   await update(msg(TEACHER, "/eleves"));
   const names = buttons(sent.at(-1)).filter(b => /Anna|Zoé/.test(b));
-  assert.deepEqual(names.map(b => b.split(" ")[0]), ["Zoé", "Anna"]);
+  assert.deepEqual(names.map(b => unmark(b).split(" ")[0]), ["Zoé", "Anna"]);
+});
+
+test("teacher's list: ✅ for students who finished today's day", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-05T12:00:00Z") });
+  const A = "todayAAAAAAAAAAAAAAA", B = "todayBBBBBBBBBBBBBBB";
+  await update({ message: { text: `/start ${A}`, from: { id: 601, first_name: "Alix" }, chat: { id: 601, type: "private" } } });
+  await update({ message: { text: `/start ${B}`, from: { id: 602, first_name: "Basile" }, chat: { id: 602, type: "private" } } });
+  const origin = { Origin: "https://ovolovikk.github.io" };
+  await call("/api/result", { method: "POST", body: { code: A, level: "b2c1", day: 5, stars: 3, errors: 0, late: false }, headers: origin });
+  await call("/api/result", { method: "POST", body: { code: B, level: "a2b1", day: 4, stars: 3, errors: 0, late: false }, headers: origin });
+  sent = [];
+  await update(msg(TEACHER, "/eleves"));
+  const b = buttons(sent.at(-1));
+  assert.ok(b.some(x => x.startsWith("✅ Alix")), b.join(" | "));
+  assert.ok(b.some(x => x.startsWith("Basile")), b.join(" | "));
+  assert.match(sent.at(-1).body.text, /Jour 5 : ✅ 1$/m);
 });

@@ -24,8 +24,8 @@ export const isOnTime = (now, year, day) => now < onTimeUntil(year, day);
 /** Day number if `now` is in December of `year`, else 0. */
 export const todayDay = (now, year) => (now.getFullYear() === year && now.getMonth() === 11 ? now.getDate() : 0);
 
-/** Stars from the share of items right on the first try: 90 %+ → 3, 70 %+ → 2, else 1. */
+/** Stars from the share of items right on the first try: 80 %+ → 3, 60 %+ → 2, else 1. */
 export const starsFor = (right, total) => {
   const p = total ? right / total : 1;
-  return p >= 0.9 ? 3 : p >= 0.7 ? 2 : 1;
+  return p >= 0.8 ? 3 : p >= 0.6 ? 2 : 1;
 };

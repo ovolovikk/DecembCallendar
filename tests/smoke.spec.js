@@ -350,10 +350,10 @@ test("mistakes cost stars and unlock 'Voir la solution' after 2", async ({ page 
   await play.gaps(page, { ...data.activities[0], skip: 1 });
   await play.sort(page, data.activities[1]);
   await play.drag(page, data.activities[2]);
-  // Stars follow the share right on the first try: 90 %+ → 3, 70 %+ → 2, else 1.
+  // Stars follow the share right on the first try: 80 %+ → 3, 60 %+ → 2, else 1.
   const [right, total] = (await page.locator(".bravo .score").textContent()).match(/\d+/g).map(Number);
   expect(right).toBeLessThan(total);
-  const stars = right / total >= 0.9 ? 3 : right / total >= 0.7 ? 2 : 1;
+  const stars = right / total >= 0.8 ? 3 : right / total >= 0.6 ? 2 : 1;
   await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", `${stars} étoiles sur 3`);
 });
 

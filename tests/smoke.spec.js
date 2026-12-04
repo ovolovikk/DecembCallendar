@@ -96,6 +96,16 @@ const play = {
   },
   async memory(page, a) {
     await expect(page.locator(".tile")).toHaveCount(2 * Math.min(a.count || 6, a.pairs.length));
+    if (a.pairs.some(p => p.icon)) {
+      // Drawn pictures have no text: pair the tiles by their pair number.
+      const ids = await page.locator(".tile").evaluateAll(ts => ts.map(t => t.dataset.pair));
+      for (const id of new Set(ids)) {
+        await press(page.locator(`.tile[data-pair="${id}"]`).first());
+        await press(page.locator(`.tile[data-pair="${id}"]`).last());
+        await expect(page.locator(`.tile[data-pair="${id}"]`).first()).toHaveClass(/ok/);
+      }
+      return;
+    }
     const map = Object.fromEntries(a.pairs.map(p => [p.word, p.image]));
     const texts = await page.locator(".tile .face.back").allTextContents();
     for (let i = 0; i < texts.length; i++) {
@@ -129,6 +139,18 @@ const play = {
   },
   async points(page, a) {
     const pts = page.locator(".pt");
+    if (a.learn === false) {
+      // Riddles: read the clue, touch the decoration it describes.
+      for (let k = 0; k < a.questions.length; k++) {
+        const clue = await page.locator(".ask .riddle").textContent();
+        const idx = a.points.findIndex(p => p.word === a.questions.find(q => q.text === clue).word);
+        await press(pts.nth(idx));
+        await expect(pts.nth(idx)).toHaveClass(/found/);
+        if (k < a.questions.length - 1) await expect(page.locator(".ask .riddle")).not.toHaveText(clue);
+      }
+      await press(btn(page, "Continuer"));
+      return;
+    }
     for (let i = 0; i < a.points.length; i++) await press(pts.nth(i));
     await press(btn(page, "Je suis prêt(e) !"));
     for (let k = 0; k < a.points.length; k++) {
@@ -139,6 +161,32 @@ const play = {
       if (k < a.points.length - 1) await expect(page.locator(".ask strong")).not.toHaveText(w);
     }
     await press(btn(page, "Continuer"));
+  },
+  // Tree: free mode first (one drag), then every instruction done right.
+  async sapin(page, a) {
+    const st = k => page.locator(`.sap-tray .sticker[data-key="${k}"]`);
+    await dragTo(page, st("noeud"), page.locator('.sap-hook[data-hook="h2"]'));
+    await expect(page.locator('.sap-hook[data-hook="h2"]')).toHaveClass(/full/);
+    await press(btn(page, a.freeDone || "Passer aux consignes"));
+    await expect(page.locator(".sap-hook.full")).toHaveCount(0);
+    const FIT = { gauche: ["m1", "b1", "b2", "h1"], droite: ["h3", "m3", "b4", "b5"], centre: ["h2", "m2", "b3"], haut: ["h1", "h2", "h3"], milieu: ["m1", "m2", "m3"], bas: ["b1", "b2", "b3", "b4", "b5"] };
+    const free = ["b1", "b2", "b3", "b4", "b5", "m2", "h1", "h2", "h3", "m1", "m3"];
+    for (const [i, r] of a.rounds.entries()) {
+      const key = r.item + (r.color ? ":" + r.color : "");
+      if (["top", "foot", "around"].includes(r.at)) await press(st(key));
+      else {
+        const spots = (FIT[r.at] || free).filter(h => free.includes(h)).slice(0, r.count || 1);
+        for (const h of spots) {
+          free.splice(free.indexOf(h), 1);
+          await press(st(key));
+          await press(page.locator(`.sap-hook[data-hook="${h}"]`));
+          await expect(page.locator(`.sap-hook[data-hook="${h}"]`)).toHaveClass(/full/);
+        }
+      }
+      await press(btn(page, "Vérifier"));
+      await expect(page.locator(".fb").first()).toContainText("Bravo");
+      await press(btn(page, i === a.rounds.length - 1 ? "Continuer" : "Consigne suivante"));
+    }
   },
   async decor(page, a) {
     for (let r = 0; r < a.rounds.length; r++) {
@@ -262,7 +310,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4]) {
+for (const d of [1, 2, 3, 4, 5]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}`);
@@ -343,7 +391,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3]) {
+for (const d of [1, 2, 3, 5]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     await page.goto(`/advanced/?date=${date(d)}`);
     await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
@@ -359,9 +407,32 @@ test("b2c1 day 4: catch the words, then the quiz with replay and two scores", as
   await expect(page.locator(".cats")).toContainText("Lexique : 3 / 3");
 });
 
-test("b2c1 day without content says Bientôt", async ({ page }) => {
-  await page.goto(`/?level=b2c1&date=${date(5)}`);
+test("day 5 tree: wrong number of balls, then the solution after two tries", async ({ page }) => {
+  await page.goto(`/?date=${date(5)}`);
   await openDay(page, 5);
+  // Play the steps before the tree, as a student would.
+  const acts = load("a2b1", 5).activities, at = acts.findIndex(x => x.type === "sapin");
+  for (const [i, x] of acts.slice(0, at).entries()) {
+    await expect(page.locator(".steps i.done")).toHaveCount(i);
+    await play[x.type](page, x);
+  }
+  await expect(page.locator(".steps i.done")).toHaveCount(at);
+  await press(btn(page, "Passer aux consignes"));
+  await press(page.locator('.sap-tray .sticker[data-key="etoile"]'));
+  await press(btn(page, "Vérifier"));
+  await press(btn(page, "Consigne suivante"));
+  await press(page.locator('.sap-tray .sticker[data-key="boule:rouge"]'));
+  await press(page.locator('.sap-hook[data-hook="b1"]'));
+  await press(btn(page, "Vérifier"));
+  await expect(page.locator(".fb").first()).toContainText("il en faut 3");
+  await press(btn(page, "Vérifier"));
+  await press(btn(page, "Voir la solution"));
+  await expect(page.locator('.sapin [data-kind="boule"][data-color="rouge"]')).toHaveCount(3);
+});
+
+test("b2c1 day without content says Bientôt", async ({ page }) => {
+  await page.goto(`/?level=b2c1&date=${date(6)}`);
+  await openDay(page, 6);
   await expect(page.locator("#body")).toContainText("Bientôt");
 });
 

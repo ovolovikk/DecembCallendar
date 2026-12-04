@@ -7,8 +7,23 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
+const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
+const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
+const HOOK_IDS = ["h1", "h2", "h3", "m1", "m2", "m3", "b1", "b2", "b3", "b4", "b5"];
+const SPOTS = ["top", "foot", "around", "gauche", "centre", "droite", "haut", "milieu", "bas"];
+const kindOk = v => { const [k, c] = String(v).split(":"); return KINDS.includes(k) && (!c || BALLS.includes(c)); };
+// Tree scene: { top, foot, around: [], hooks: { h1: "boule:rouge" } }
+function checkTree(f, where, t) {
+  if (t.top && t.top !== "etoile") err(f, `${where}.top: seulement "etoile"`);
+  if (t.foot && t.foot !== "tapis") err(f, `${where}.foot: seulement "tapis"`);
+  (t.around || []).forEach(k => { if (!["guirlande", "lumieres"].includes(k)) err(f, `${where}.around: « ${k} » ?`); });
+  for (const [h, v] of Object.entries(t.hooks || {})) {
+    if (!HOOK_IDS.includes(h)) err(f, `${where}.hooks: crochet inconnu « ${h} »`);
+    if (!kindOk(v) || ["etoile", "tapis", "guirlande", "lumieres"].includes(v)) err(f, `${where}.hooks.${h}: décoration inconnue « ${v} »`);
+  }
+}
 const COLORS = ["rouge", "bleu", "vert", "noir", "jaune", "orange", "blanc", "violet", "rose", "marron"];
 
 let errors = 0, warnings = 0;
@@ -61,8 +76,11 @@ const checkers = {
   },
   memory(f, a, w) {
     if (!arr(a.pairs, 2)) return err(f, `${w}: au moins 2 "pairs"`);
-    a.pairs.forEach((p, i) => { if (!str(p.word) || !str(p.image)) err(f, `${w}.pairs[${i}]: "word" et "image" requis`); });
-    if (!uniq(a.pairs.map(p => p.image)) || !uniq(a.pairs.map(p => p.word))) err(f, `${w}: mots ou images en double`);
+    a.pairs.forEach((p, i) => {
+      if (!str(p.word) || !(str(p.image) || str(p.icon))) err(f, `${w}.pairs[${i}]: "word" et "image" (ou "icon") requis`);
+      if (p.icon && !kindOk(p.icon)) err(f, `${w}.pairs[${i}]: icône inconnue « ${p.icon} »`);
+    });
+    if (!uniq(a.pairs.map(p => p.image || p.icon)) || !uniq(a.pairs.map(p => p.word))) err(f, `${w}: mots ou images en double`);
     if (a.count && a.count > a.pairs.length) err(f, `${w}: "count" > nombre de paires`);
   },
   quiz(f, a, w) {
@@ -92,13 +110,38 @@ const checkers = {
   },
   points(f, a, w) {
     if (!a.scene?.name) err(f, `${w}: "scene.name" requis`);
-    checkPieces(f, w + ".scene", a.scene?.pieces);
+    if (a.scene?.name === "sapin") checkTree(f, w + ".scene.pieces", a.scene.pieces || {});
+    else checkPieces(f, w + ".scene", a.scene?.pieces);
     if (!arr(a.points, 2)) return err(f, `${w}: au moins 2 "points"`);
     a.points.forEach((p, i) => {
       if (!str(p.word)) err(f, `${w}.points[${i}]: "word" requis`);
       if (!(p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100)) err(f, `${w}.points[${i}]: x et y en % (0–100)`);
     });
     if (!uniq(a.points.map(p => p.word))) err(f, `${w}: mots en double`);
+    (a.questions || []).forEach((q, i) => {
+      if (!str(q.text)) err(f, `${w}.questions[${i}]: "text" requis`);
+      if (!a.points.some(p => p.word === q.word)) err(f, `${w}.questions[${i}]: « ${q.word} » n'est pas un des points`);
+    });
+    if (a.learn === false && !arr(a.questions)) err(f, `${w}: "learn": false demande des "questions"`);
+  },
+  sapin(f, a, w) {
+    if (!arr(a.stickers)) return err(f, `${w}: "stickers" vide`);
+    a.stickers.forEach((s, i) => {
+      if (!KINDS.includes(s.kind) || !str(s.word)) err(f, `${w}.stickers[${i}]: "kind" connu et "word" requis`);
+      if (s.color && !BALLS.includes(s.color)) err(f, `${w}.stickers[${i}]: couleur « ${s.color} » ?`);
+    });
+    const keys = a.stickers.map(s => s.kind + (s.color ? ":" + s.color : ""));
+    if (!uniq(keys)) err(f, `${w}: décorations en double`);
+    if (!arr(a.rounds)) return err(f, `${w}: "rounds" vide`);
+    a.rounds.forEach((r, i) => {
+      const rw = `${w}.rounds[${i}]`;
+      if (!str(r.instruction)) err(f, `${rw}: "instruction" requis`);
+      if (!keys.includes(r.item + (r.color ? ":" + r.color : ""))) err(f, `${rw}: « ${r.item}${r.color ? " " + r.color : ""} » n'est pas dans les décorations`);
+      if (r.at && !SPOTS.includes(r.at)) err(f, `${rw}: "at" = ${SPOTS.join(" / ")}`);
+      const fixed = { etoile: "top", tapis: "foot", guirlande: "around", lumieres: "around" }[r.item];
+      if (fixed && r.at !== fixed) err(f, `${rw}: ${r.item} va seulement à « ${fixed} »`);
+      if (r.count && !(Number.isInteger(r.count) && r.count > 0 && r.count <= HOOK_IDS.length)) err(f, `${rw}: "count" 1–${HOOK_IDS.length}`);
+    });
   },
   decor(f, a, w) {
     if (!arr(a.stickers)) err(f, `${w}: "stickers" vide`);

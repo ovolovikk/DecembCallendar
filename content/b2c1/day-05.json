@@ -1,0 +1,417 @@
+{
+  "day": 5,
+  "level": "b2c1",
+  "title": "Le sapin de Noël",
+  "vocab": [
+    "l'étoile",
+    "la boule de Noël",
+    "la guirlande",
+    "les lumières",
+    "le nœud",
+    "la pomme de pin",
+    "la clochette",
+    "le sucre d'orge",
+    "le biscuit en pain d'épices",
+    "l'ange",
+    "le flocon de neige",
+    "les décorations faites main",
+    "le tapis (au pied du sapin)"
+  ],
+  "activities": [
+    {
+      "type": "points",
+      "title": "Étape 1 · Découvre",
+      "intro": "Voici notre sapin. Touche chaque point pour découvrir le nom de la décoration.",
+      "scene": {
+        "name": "sapin",
+        "pieces": {
+          "top": "etoile",
+          "foot": "tapis",
+          "around": [
+            "guirlande",
+            "lumieres"
+          ],
+          "hooks": {
+            "h1": "clochette",
+            "h2": "flocon",
+            "h3": "boule:rouge",
+            "m1": "ange",
+            "m2": "noeud",
+            "m3": "sucre",
+            "b1": "pomme",
+            "b2": "boule:bleu",
+            "b3": "biscuit",
+            "b4": "faitmain",
+            "b5": "boule:or"
+          }
+        }
+      },
+      "points": [
+        {
+          "x": 59.3,
+          "y": 5.3,
+          "word": "l'étoile"
+        },
+        {
+          "x": 46.3,
+          "y": 31.6,
+          "word": "la clochette"
+        },
+        {
+          "x": 55.0,
+          "y": 25.8,
+          "word": "le flocon de neige"
+        },
+        {
+          "x": 63.7,
+          "y": 31.6,
+          "word": "la boule de Noël"
+        },
+        {
+          "x": 36.3,
+          "y": 52.1,
+          "word": "l'ange"
+        },
+        {
+          "x": 55.0,
+          "y": 51.1,
+          "word": "le nœud"
+        },
+        {
+          "x": 73.7,
+          "y": 52.1,
+          "word": "le sucre d'orge"
+        },
+        {
+          "x": 27.0,
+          "y": 74.2,
+          "word": "la pomme de pin"
+        },
+        {
+          "x": 55.0,
+          "y": 75.8,
+          "word": "le biscuit en pain d'épices"
+        },
+        {
+          "x": 69.0,
+          "y": 75.3,
+          "word": "les décorations faites main"
+        },
+        {
+          "x": 65.3,
+          "y": 42.6,
+          "word": "la guirlande"
+        },
+        {
+          "x": 36.0,
+          "y": 67.9,
+          "word": "les lumières"
+        },
+        {
+          "x": 78.7,
+          "y": 93.2,
+          "word": "le tapis"
+        }
+      ]
+    },
+    {
+      "type": "memory",
+      "title": "Étape 2 · Memory · manche 1",
+      "intro": "Retourne deux cartes : trouve le mot et sa décoration.",
+      "count": 8,
+      "pairs": [
+        {
+          "word": "l'étoile",
+          "icon": "etoile"
+        },
+        {
+          "word": "la boule de Noël",
+          "icon": "boule:rouge"
+        },
+        {
+          "word": "la guirlande",
+          "icon": "guirlande"
+        },
+        {
+          "word": "les lumières",
+          "icon": "lumieres"
+        },
+        {
+          "word": "le nœud",
+          "icon": "noeud"
+        },
+        {
+          "word": "la pomme de pin",
+          "icon": "pomme"
+        },
+        {
+          "word": "la clochette",
+          "icon": "clochette"
+        },
+        {
+          "word": "le sucre d'orge",
+          "icon": "sucre"
+        }
+      ]
+    },
+    {
+      "type": "memory",
+      "title": "Étape 2 · Memory · manche 2",
+      "intro": "Retourne deux cartes : trouve le mot et sa décoration.",
+      "count": 8,
+      "pairs": [
+        {
+          "word": "le biscuit en pain d'épices",
+          "icon": "biscuit"
+        },
+        {
+          "word": "l'ange",
+          "icon": "ange"
+        },
+        {
+          "word": "le flocon de neige",
+          "icon": "flocon"
+        },
+        {
+          "word": "les décorations faites main",
+          "icon": "faitmain"
+        },
+        {
+          "word": "le tapis",
+          "icon": "tapis"
+        },
+        {
+          "word": "l'étoile",
+          "icon": "etoile"
+        },
+        {
+          "word": "le nœud",
+          "icon": "noeud"
+        },
+        {
+          "word": "la clochette",
+          "icon": "clochette"
+        }
+      ]
+    },
+    {
+      "type": "sapin",
+      "title": "Étape 3 · Décore ton sapin",
+      "intro": "Touche une décoration en bas, puis un rond sur une branche. Touche encore pour l'enlever.",
+      "freeText": "Décore le sapin comme tu veux et écoute le nom de chaque décoration. Ensuite, passe aux consignes !",
+      "stickers": [
+        {
+          "kind": "etoile",
+          "word": "l'étoile"
+        },
+        {
+          "kind": "boule",
+          "color": "rouge",
+          "word": "une boule rouge"
+        },
+        {
+          "kind": "boule",
+          "color": "bleu",
+          "word": "une boule bleue"
+        },
+        {
+          "kind": "boule",
+          "color": "or",
+          "word": "une boule dorée"
+        },
+        {
+          "kind": "guirlande",
+          "word": "la guirlande"
+        },
+        {
+          "kind": "lumieres",
+          "word": "les lumières"
+        },
+        {
+          "kind": "noeud",
+          "word": "le nœud"
+        },
+        {
+          "kind": "pomme",
+          "word": "la pomme de pin"
+        },
+        {
+          "kind": "clochette",
+          "word": "la clochette"
+        },
+        {
+          "kind": "sucre",
+          "word": "le sucre d'orge"
+        },
+        {
+          "kind": "biscuit",
+          "word": "le biscuit en pain d'épices"
+        },
+        {
+          "kind": "ange",
+          "word": "l'ange"
+        },
+        {
+          "kind": "flocon",
+          "word": "le flocon de neige"
+        },
+        {
+          "kind": "faitmain",
+          "word": "les décorations faites main"
+        },
+        {
+          "kind": "tapis",
+          "word": "le tapis"
+        }
+      ],
+      "rounds": [
+        {
+          "instruction": "Mets l'étoile en haut.",
+          "item": "etoile",
+          "at": "top",
+          "hint": "L'étoile brille tout en haut du sapin."
+        },
+        {
+          "instruction": "Accroche trois boules rouges.",
+          "item": "boule",
+          "color": "rouge",
+          "count": 3,
+          "hint": "Trois boules : ni plus, ni moins. Et elles sont rouges !"
+        },
+        {
+          "instruction": "Mets l'ange à gauche.",
+          "item": "ange",
+          "at": "gauche",
+          "hint": "À gauche, c'est du côté de ta main gauche."
+        },
+        {
+          "instruction": "Enroule la guirlande autour du sapin.",
+          "item": "guirlande",
+          "at": "around",
+          "hint": "La guirlande est dorée et elle brille."
+        },
+        {
+          "instruction": "Pose le tapis au pied du sapin.",
+          "item": "tapis",
+          "at": "foot",
+          "hint": "Au pied du sapin, c'est tout en bas, par terre."
+        }
+      ]
+    },
+    {
+      "type": "points",
+      "title": "Étape 4 · Qu'est-ce que c'est ?",
+      "intro": "Lis la devinette, puis touche la bonne décoration sur le sapin.",
+      "scene": {
+        "name": "sapin",
+        "pieces": {
+          "top": "etoile",
+          "foot": "tapis",
+          "around": [
+            "guirlande",
+            "lumieres"
+          ],
+          "hooks": {
+            "h1": "clochette",
+            "h2": "flocon",
+            "h3": "boule:rouge",
+            "m1": "ange",
+            "m2": "noeud",
+            "m3": "sucre",
+            "b1": "pomme",
+            "b2": "boule:bleu",
+            "b3": "biscuit",
+            "b4": "faitmain",
+            "b5": "boule:or"
+          }
+        }
+      },
+      "points": [
+        {
+          "x": 59.3,
+          "y": 5.3,
+          "word": "l'étoile"
+        },
+        {
+          "x": 46.3,
+          "y": 31.6,
+          "word": "la clochette"
+        },
+        {
+          "x": 55.0,
+          "y": 25.8,
+          "word": "le flocon de neige"
+        },
+        {
+          "x": 63.7,
+          "y": 31.6,
+          "word": "la boule de Noël"
+        },
+        {
+          "x": 36.3,
+          "y": 52.1,
+          "word": "l'ange"
+        },
+        {
+          "x": 55.0,
+          "y": 51.1,
+          "word": "le nœud"
+        },
+        {
+          "x": 73.7,
+          "y": 52.1,
+          "word": "le sucre d'orge"
+        },
+        {
+          "x": 27.0,
+          "y": 74.2,
+          "word": "la pomme de pin"
+        },
+        {
+          "x": 55.0,
+          "y": 75.8,
+          "word": "le biscuit en pain d'épices"
+        },
+        {
+          "x": 69.0,
+          "y": 75.3,
+          "word": "les décorations faites main"
+        },
+        {
+          "x": 65.3,
+          "y": 42.6,
+          "word": "la guirlande"
+        },
+        {
+          "x": 36.0,
+          "y": 67.9,
+          "word": "les lumières"
+        },
+        {
+          "x": 78.7,
+          "y": 93.2,
+          "word": "le tapis"
+        }
+      ],
+      "learn": false,
+      "questions": [
+        {
+          "text": "C'est brillant et il est tout en haut.",
+          "word": "l'étoile"
+        },
+        {
+          "text": "Ça fait de la musique quand on bouge.",
+          "word": "la clochette"
+        },
+        {
+          "text": "On peut le manger, et il a la forme d'un petit homme.",
+          "word": "le biscuit en pain d'épices"
+        },
+        {
+          "text": "Ça tombe du ciel en hiver.",
+          "word": "le flocon de neige"
+        }
+      ]
+    }
+  ]
+}

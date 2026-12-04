@@ -1,3 +1,5 @@
+import { sapin } from "./sapin.js";
+
 // Built-in SVG scenes. Snowman pieces are drawn with colour names so instructions can check them.
 export const COLORS = {
   rouge: "#c8333f", bleu: "#2e6bd1", vert: "#2a8a52", noir: "#22252b", jaune: "#f0c02f",
@@ -80,6 +82,7 @@ export function pieceIcon(piece, color) {
 
 export function renderScene(name, pieces) {
   if (name === "snowman") return snowman(pieces);
+  if (name === "sapin") return sapin(pieces);
   return "";
 }
 

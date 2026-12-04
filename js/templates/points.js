@@ -1,4 +1,5 @@
 // T16 Points à découvrir: learn the words on a picture, then "Où est … ?".
+// With "questions" ({ text, word }) the check asks those riddles instead ("learn": false skips the first part).
 import { el, esc, shuffle, flash, wait } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 import { renderScene } from "../lib/scenes.js";
@@ -8,7 +9,7 @@ export default function points(body, act, api) {
     const pts = act.points;
     const seen = new Set();
     body.innerHTML = api.intro(act.intro);
-    const wrap = el("div", "scene-wrap", renderScene(act.scene.name, act.scene.pieces || {}));
+    const wrap = el("div", "scene-wrap scene-" + act.scene.name, renderScene(act.scene.name, act.scene.pieces || {}));
     body.appendChild(wrap);
     const label = el("div", "pt-label"); label.hidden = true; wrap.appendChild(label);
     const btns = pts.map((p, i) => {
@@ -48,7 +49,7 @@ export default function points(body, act, api) {
     function startQuiz() {
       mode = "quiz"; label.hidden = true; row.remove(); status.remove();
       btns.forEach((b, i) => { b.classList.remove("seen"); b.textContent = "?"; b.setAttribute("aria-label", `Point ${i + 1}`); });
-      order = shuffle(pts.map((_, i) => i));
+      order = act.questions ? shuffle(act.questions.map(q => pts.findIndex(p => p.word === q.word))) : shuffle(pts.map((_, i) => i));
       ask = el("p", "ask"); wrap.before(ask);
       ck = api.checker(body, { hint: act.hint, onSolution: () => solve() });
       nextQ();
@@ -61,9 +62,13 @@ export default function points(body, act, api) {
       }
       wrongHere = 0;
       const w = pts[order[qi]].word;
-      const v = /^les /i.test(w) ? "sont" : "est";
-      ask.innerHTML = `Où ${v} <strong>${esc(w)}</strong> ?`;
-      say(`Où ${v} ${w} ?`);
+      const riddle = act.questions?.find(q => q.word === w);
+      if (riddle) { ask.innerHTML = `<span class="riddle">${esc(riddle.text)}</span>`; say(riddle.text); }
+      else {
+        const v = /^les /i.test(w) ? "sont" : "est";
+        ask.innerHTML = `Où ${v} <strong>${esc(w)}</strong> ?`;
+        say(`Où ${v} ${w} ?`);
+      }
       ck.reset(act.hint);
     }
     async function onGuess(i, b) {
@@ -72,7 +77,7 @@ export default function points(body, act, api) {
       if (i === target) {
         b.classList.add("found"); b.textContent = "✓"; b.setAttribute("aria-label", pts[i].word);
         showLabel(i); say(pts[i].word);
-        api.item(wrongHere === 0); ck.good("✓ Oui !");
+        api.item(wrongHere === 0); ck.good(act.questions ? `✓ Oui, c'est ${pts[i].word} !` : "✓ Oui !");
         qi++; await wait(700); nextQ();
       } else {
         wrongHere++; flash(b, "no"); ck.bad();
@@ -84,5 +89,7 @@ export default function points(body, act, api) {
       api.item(false); ck.good(`C'est ici : ${pts[i].word}.`);
       qi++; await wait(1200); nextQ();
     }
+    // Riddles only: no learning part.
+    if (act.learn === false) startQuiz();
   });
 }

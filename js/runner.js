@@ -5,7 +5,7 @@ import { say } from "./lib/speech.js";
 import { isOnTime, starsFor } from "./lib/dates.js";
 import { confetti } from "./lib/confetti.js";
 
-export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch"];
+export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin"];
 // Shown on the Bravo screen, one at random.
 const MEMES = ["content/memes/1.jpg", "content/memes/2.jpg", "content/memes/3.jpg"];
 

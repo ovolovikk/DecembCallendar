@@ -19,9 +19,8 @@ export default function points(body, act, api) {
       wrap.appendChild(b); return b;
     });
     const showLabel = (i) => {
-      const p = pts[i];
-      label.textContent = p.word; label.hidden = false;
-      label.style.left = Math.min(Math.max(p.x, 18), 82) + "%"; label.style.top = p.y + "%";
+      label.textContent = pts[i].word; label.hidden = false;
+      placeLabel(label, btns[i], btns, wrap);
     };
     const status = el("p", "counter"); status.style.textAlign = "center";
     const row = el("div", "row center");
@@ -92,4 +91,28 @@ export default function points(body, act, api) {
     // Riddles only: no learning part.
     if (act.learn === false) startQuiz();
   });
+}
+
+/** Put the label next to its point on the side that hides no other point (above, below, right, left), inside the picture. */
+export function placeLabel(label, btn, all, wrap) {
+  const W = wrap.getBoundingClientRect();
+  const rel = r => ({ l: r.left - W.left, t: r.top - W.top, r: r.right - W.left, b: r.bottom - W.top });
+  const me = rel(btn.getBoundingClientRect());
+  const cx = (me.l + me.r) / 2, cy = (me.t + me.b) / 2, rad = (me.r - me.l) / 2, gap = 6;
+  const lw = label.offsetWidth, lh = label.offsetHeight;
+  const others = all.filter(b => b !== btn).map(b => rel(b.getBoundingClientRect()));
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  const up = cy - rad - gap - lh, down = cy + rad + gap, right = cx + rad + gap, left = cx - rad - gap - lw;
+  // Straight sides first, then shifted and diagonal ones for crowded spots.
+  const spots = [
+    [cx - lw / 2, up], [cx - lw / 2, down], [right, cy - lh / 2], [left, cy - lh / 2],
+    [cx - rad, up], [cx + rad - lw, up], [cx - rad, down], [cx + rad - lw, down],
+    [right, up + lh / 2], [left, up + lh / 2], [right, down - lh / 2], [left, down - lh / 2],
+    [right, up], [left, up], [right, down], [left, down],
+  ].map(([x, y]) => [clamp(x, 2, W.width - lw - 2), clamp(y, 2, W.height - lh - 2)]);
+  const hit = (x, y, o, pad = 3) => Math.max(0, Math.min(x + lw, o.r + pad) - Math.max(x, o.l - pad)) * Math.max(0, Math.min(y + lh, o.b + pad) - Math.max(y, o.t - pad));
+  // Covering another point is far worse than covering its own point (after clamping at an edge).
+  const score = ([x, y]) => others.reduce((s, o) => s + hit(x, y, o), 0) * 10 + hit(x, y, me, 0);
+  const [x, y] = spots.reduce((best, s) => (score(s) < score(best) ? s : best));
+  label.style.left = x + "px"; label.style.top = y + "px";
 }

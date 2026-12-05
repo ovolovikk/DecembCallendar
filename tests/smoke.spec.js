@@ -393,6 +393,7 @@ test("the level from the first link is remembered", async ({ page }) => {
 
 for (const d of [1, 2, 3, 5]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
+    test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/advanced/?date=${date(d)}`);
     await expect(page.locator("#level-label")).toContainText("Niveau B2–C1");
     await playDay(page, d, "b2c1");

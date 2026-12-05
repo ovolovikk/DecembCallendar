@@ -186,5 +186,7 @@ export function ornIcon(kind, color) {
     : kind === "guirlande" ? ["8 4 84 34", garland(["M12 12Q50 44 88 10"])]
     : kind === "lumieres" ? ["8 4 84 34", lights([[[12, 10, 50, 40, 88, 8], 6]])]
     : ["-17 -4 34 34", ORN[kind] ? ORN[kind](color) : ""];
-  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${DEFS}${art}</svg>`;
+  // Only the gradients this icon uses (a tray and a memory board hold many icons).
+  const defs = [...art.matchAll(/url\(#(sp-[a-z]+)\)/g)].map(m => DEFS.match(new RegExp(`<(radial|linear)Gradient id="${m[1]}"[\\s\\S]*?</\\1Gradient>`))?.[0] || "").join("");
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs ? `<defs>${defs}</defs>` : ""}${art}</svg>`;
 }

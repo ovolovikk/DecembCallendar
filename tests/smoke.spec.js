@@ -237,6 +237,53 @@ const play = {
     }
     await press(btn(page, "Continuer"));
   },
+  // Map: each flag in order, every clickable word opened, then back to the map.
+  async voyage(page, a) {
+    for (const [i, st] of a.stops.entries()) {
+      if (i + 1 < a.stops.length && !page.url().includes("teacher=1")) await expect(page.locator(`.vpin[data-stop="${a.stops[i + 1].id}"]`)).toBeDisabled();
+      await press(page.locator(`.vpin[data-stop="${st.id}"]`));
+      const words = page.locator(".voyage-text .wd");
+      await expect(words.first()).toBeVisible({ timeout: 5000 });
+      const n = await words.count();
+      for (let k = 0; k < n; k++) {
+        await press(words.nth(k));
+        await expect(page.locator(".wcard")).toBeVisible();
+        await press(page.locator(".wcard .wcard-tr"));
+        await expect(page.locator(".wcard .wcard-ua")).toBeVisible();
+        await press(page.locator(".wcard-x"));
+        await expect(page.locator(".wcard")).toHaveCount(0);
+        await expect(words.nth(k)).toHaveClass(/seen/);
+      }
+      await press(btn(page, st.next || "J'ai lu le texte"));
+    }
+    await press(btn(page, a.button || "Continuer"));
+  },
+  // Three-way swipe: right / left / down, or the three buttons; cards found by their text.
+  async compare(page, a) {
+    const dirOf = id => Object.keys(a.choices).find(d => a.choices[d].id === id);
+    for (let i = 0; i < a.cards.length; i++) {
+      await expect(page.locator("#sc")).toHaveText(`${i + 1} / ${a.cards.length}`);
+      const shown = (await page.locator(".cmp-card").first().textContent()) || "";
+      const dir = dirOf(a.cards.find(c => shown.includes(c.text)).answer);
+      const m = mode();
+      if (m === "tap") await press(page.locator(`.cmp-b[data-dir="${dir}"]`));
+      else {
+        const card = page.locator(".cmp-card");
+        await card.scrollIntoViewIfNeeded();
+        const c = center(await card.boundingBox());
+        const to = { x: c.x + (dir === "right" ? 160 : dir === "left" ? -160 : 0), y: c.y + (dir === "down" ? 140 : 0) };
+        if (m === "mouse") {
+          await page.mouse.move(c.x, c.y); await page.mouse.down();
+          for (let s = 1; s <= 10; s++) await page.mouse.move(c.x + (to.x - c.x) * s / 10, c.y + (to.y - c.y) * s / 10);
+          await page.mouse.up();
+        } else await touchPath(page, c, to);
+      }
+      await expect(page.locator("#cfb")).toContainText("✓");
+      await press(page.locator("#cnext"));
+    }
+    await expect(page.locator(".cmp-score")).toHaveText(`${a.cards.length} / ${a.cards.length}`);
+    await press(btn(page, "Continuer"));
+  },
   async highlight(page) {
     const t = page.locator(".w[data-t]");
     const n = await t.count();
@@ -310,7 +357,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5]) {
+for (const d of [1, 2, 3, 4, 5, 6]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}`);
@@ -391,7 +438,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5]) {
+for (const d of [1, 2, 3, 5, 6]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.
@@ -433,9 +480,32 @@ test("day 5 tree: wrong number of balls, then the solution after two tries", asy
   await expect(page.locator('.sapin [data-kind="boule"][data-color="rouge"]')).toHaveCount(3);
 });
 
-test("b2c1 day without content says Bientôt", async ({ page }) => {
-  await page.goto(`/?level=b2c1&date=${date(6)}`);
+test("day 6 compare: one try per card, mistakes listed, keys → ← ↓ work", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop", "keyboard");
+  const a = load("a2b1", 6).activities[1];
+  await page.goto(`/?teacher=1&date=${date(6)}`);
   await openDay(page, 6);
+  await press(btn(page, "Compare les deux pays"));
+  const key = { right: "ArrowRight", left: "ArrowLeft", down: "ArrowDown" };
+  for (let i = 0; i < a.cards.length; i++) {
+    const shown = (await page.locator(".cmp-card").first().textContent()) || "";
+    const ans = a.cards.find(c => shown.includes(c.text)).answer;
+    const right = Object.keys(a.choices).find(d => a.choices[d].id === ans);
+    const wrong = Object.keys(a.choices).find(d => a.choices[d].id !== ans);
+    await page.keyboard.press(key[i === 0 ? wrong : right]);
+    await expect(page.locator(".cmp-card")).toHaveClass(i === 0 ? /ko/ : /ok/);
+    await page.keyboard.press(key.left); // ignored once answered
+    await press(page.locator("#cnext"));
+  }
+  await expect(page.locator(".cmp-score")).toHaveText(`${a.cards.length - 1} / ${a.cards.length}`);
+  await expect(page.locator(".cmp-miss li")).toHaveCount(1);
+  await press(btn(page, "Continuer"));
+  await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "3 étoiles sur 3"); // 7/8 ≥ 80 %
+});
+
+test("b2c1 day without content says Bientôt", async ({ page }) => {
+  await page.goto(`/?level=b2c1&date=${date(7)}`);
+  await openDay(page, 7);
   await expect(page.locator("#body")).toContainText("Bientôt");
 });
 

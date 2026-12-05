@@ -1,0 +1,226 @@
+{
+  "day": 6,
+  "level": "b2c1",
+  "title": "Saint-Nicolas",
+  "vocab": [
+    "ouvrir le cycle",
+    "protecteur",
+    "méritant",
+    "au préalable",
+    "le rebord de la fenêtre",
+    "le geste",
+    "l'héritage",
+    "bienveillant",
+    "bien ancré",
+    "inconnu",
+    "rendre visite",
+    "flanqué de",
+    "punir",
+    "récalcitrant",
+    "perpétuer"
+  ],
+  "activities": [
+    {
+      "type": "voyage",
+      "title": "Étape 1 · Le voyage de Saint Nicolas",
+      "intro": "Saint Nicolas part en voyage ! Il commence par Kyiv, puis il va à Strasbourg. Touche le drapeau.",
+      "translate": "Traduire",
+      "button": "Compare les deux pays",
+      "allRead": "Tu as lu les deux textes. Maintenant, compare les deux pays !",
+      "stops": [
+        {
+          "id": "kyiv",
+          "label": "Kyiv",
+          "flag": "ua",
+          "lon": 30.52,
+          "lat": 50.45,
+          "heading": "La Saint-Nicolas en Ukraine",
+          "kicker": "Kyiv",
+          "intro": "Lis le texte. Touche les mots en couleur : définition, exemple et traduction.",
+          "next": "J'ai lu, en route pour Strasbourg !",
+          "text": "En Ukraine, la Saint-Nicolas est l'une des fêtes préférées des enfants : elle **ouvre le cycle** des fêtes d'hiver. Saint Nicolas, saint **protecteur** des enfants, vient dans la nuit du 5 au 6 décembre. Les enfants **méritants**, c'est-à-dire ceux qui ont été sages, trouvent leurs cadeaux sous l'oreiller. Beaucoup lui écrivent **au préalable** une lettre qu'ils glissent dans une boîte aux lettres ou posent sur le **rebord de la fenêtre**. Les cadeaux sont souvent modestes (sucreries, livres, jouets) : c'est surtout le **geste** qui compte. Cette tradition mêle l'**héritage** du saint évêque et la figure **bienveillante** d'un grand-père généreux."
+        },
+        {
+          "id": "strasbourg",
+          "label": "Strasbourg",
+          "flag": "fr",
+          "lon": 7.75,
+          "lat": 48.58,
+          "heading": "La Saint-Nicolas en France",
+          "kicker": "Strasbourg",
+          "intro": "Lis le texte. Touche les mots en couleur pour les découvrir.",
+          "next": "J'ai lu le texte",
+          "text": "Dans l'est de la France, la Saint-Nicolas reste une fête **bien ancrée**, notamment en Alsace et en Lorraine, alors qu'elle est presque **inconnue** ailleurs, où ce sont les cadeaux de Noël qui comptent. Saint Nicolas, saint patron des enfants, **rend visite** aux familles dans la nuit du 5 au 6 décembre. Il est souvent **flanqué de** son âne et du Père Fouettard (Hans Trapp en Alsace), un compagnon sombre chargé de **punir** les enfants désobéissants. Les enfants sages reçoivent du pain d'épices, du chocolat ou des fruits secs, tandis que les **récalcitrants** risquent de ne trouver que du charbon, des pommes de terre ou des oignons. Écoles et villes organisent des défilés, une façon de **perpétuer** la tradition."
+        }
+      ],
+      "words": [
+        {
+          "word": "ouvrir le cycle",
+          "key": "ouvre le cycle",
+          "example": "Le marché de Noël ouvre le cycle des fêtes dans notre ville.",
+          "ua": "відкривати низку (свят)",
+          "def": "commencer la série des fêtes d'hiver"
+        },
+        {
+          "word": "protecteur",
+          "example": "Saint Nicolas est aussi le protecteur des marins.",
+          "ua": "покровитель, захисник",
+          "def": "qui défend et veille sur quelqu'un"
+        },
+        {
+          "word": "méritant",
+          "key": "méritants",
+          "example": "Les élèves méritants reçoivent un prix à la fin de l'année.",
+          "ua": "гідний, той, хто заслуговує",
+          "def": "qui mérite une récompense par son comportement"
+        },
+        {
+          "word": "au préalable",
+          "example": "Pour participer, il faut s'inscrire au préalable.",
+          "ua": "заздалегідь, попередньо",
+          "def": "avant, d'abord"
+        },
+        {
+          "word": "le rebord de la fenêtre",
+          "key": "rebord de la fenêtre",
+          "example": "Le chat dort au soleil sur le rebord de la fenêtre.",
+          "ua": "підвіконня",
+          "def": "la partie plate en bas d'une fenêtre"
+        },
+        {
+          "word": "le geste",
+          "key": "geste",
+          "example": "Un petit mot gentil, c'est un beau geste.",
+          "ua": "жест, вчинок",
+          "def": "l'action symbolique (« c'est le geste qui compte »)"
+        },
+        {
+          "word": "l'héritage",
+          "key": "héritage",
+          "example": "Ces chants font partie de notre héritage culturel.",
+          "ua": "спадщина",
+          "def": "ce qu'on reçoit du passé"
+        },
+        {
+          "word": "bienveillant",
+          "key": "bienveillante",
+          "example": "Notre professeure est toujours bienveillante avec nous.",
+          "ua": "доброзичливий",
+          "def": "plein de bonté"
+        },
+        {
+          "word": "bien ancré",
+          "key": "bien ancrée",
+          "example": "Le repas du dimanche est une tradition bien ancrée dans ma famille.",
+          "ua": "міцно вкорінений",
+          "def": "solidement installé dans les habitudes"
+        },
+        {
+          "word": "inconnu",
+          "key": "inconnue",
+          "example": "Cette fête est inconnue dans le sud du pays.",
+          "ua": "невідомий",
+          "def": "que presque personne ne connaît"
+        },
+        {
+          "word": "rendre visite",
+          "key": "rend visite",
+          "example": "Le dimanche, nous rendons visite à nos grands-parents.",
+          "ua": "відвідувати (когось)",
+          "def": "aller voir quelqu'un chez lui"
+        },
+        {
+          "word": "flanqué de",
+          "example": "Le directeur est arrivé, flanqué de deux assistants.",
+          "ua": "у супроводі (когось)",
+          "def": "accompagné de"
+        },
+        {
+          "word": "punir",
+          "example": "Ses parents l'ont puni : pas de téléphone ce soir !",
+          "ua": "карати",
+          "def": "donner une sanction à quelqu'un"
+        },
+        {
+          "word": "récalcitrant",
+          "key": "récalcitrants",
+          "example": "Le chat récalcitrant refuse d'entrer dans sa cage.",
+          "ua": "непокірний, упертий",
+          "def": "qui refuse d'obéir"
+        },
+        {
+          "word": "perpétuer",
+          "example": "Ma grand-mère perpétue la tradition du pain d'épices.",
+          "ua": "продовжувати, зберігати (традицію)",
+          "def": "faire durer, continuer"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Étape 2 · Ukraine, France ou les deux ?",
+      "intro": "Réponds d'après les textes. Ukraine, France ou les deux ? Glisse la carte : → Ukraine, ← France, ↓ Les deux, ou utilise les flèches et les boutons.",
+      "choices": {
+        "right": {
+          "id": "ua",
+          "label": "Ukraine"
+        },
+        "left": {
+          "id": "fr",
+          "label": "France"
+        },
+        "down": {
+          "id": "both",
+          "label": "Les deux"
+        }
+      },
+      "cards": [
+        {
+          "text": "La fête est surtout vivante dans l'est du pays et presque inconnue ailleurs.",
+          "answer": "fr",
+          "explanation": "Texte sur la France : « bien ancrée, notamment en Alsace et en Lorraine, alors qu'elle est presque inconnue ailleurs »."
+        },
+        {
+          "text": "Les enfants peuvent déposer une lettre sur le rebord de la fenêtre.",
+          "answer": "ua",
+          "explanation": "Texte sur l'Ukraine : « une lettre qu'ils glissent dans une boîte aux lettres ou posent sur le rebord de la fenêtre »."
+        },
+        {
+          "text": "Un compagnon sombre punit les enfants désobéissants.",
+          "answer": "fr",
+          "explanation": "Texte sur la France : « un compagnon sombre chargé de punir les enfants désobéissants »."
+        },
+        {
+          "text": "Les enfants sages reçoivent des cadeaux dans la nuit du 5 au 6 décembre.",
+          "answer": "both",
+          "explanation": "Les deux textes le disent : Saint Nicolas « vient dans la nuit du 5 au 6 décembre » en Ukraine et « rend visite aux familles dans la nuit du 5 au 6 décembre » en France."
+        },
+        {
+          "text": "Les cadeaux se cachent sous l'oreiller.",
+          "answer": "ua",
+          "explanation": "Texte sur l'Ukraine : « trouvent leurs cadeaux sous l'oreiller »."
+        },
+        {
+          "text": "Des défilés avec Saint Nicolas et son âne traversent les villes.",
+          "answer": "fr",
+          "explanation": "Texte sur la France : « Écoles et villes organisent des défilés, une façon de perpétuer la tradition »."
+        },
+        {
+          "text": "Saint Nicolas est considéré comme un saint protecteur des enfants.",
+          "answer": "both",
+          "explanation": "Les deux textes le disent : « saint protecteur des enfants » (Ukraine) et « saint patron des enfants » (France)."
+        },
+        {
+          "text": "Un personnage sombre peut remplacer les cadeaux par du charbon, des pommes de terre ou des oignons.",
+          "answer": "fr",
+          "explanation": "Texte sur la France : « les récalcitrants risquent de ne trouver que du charbon, des pommes de terre ou des oignons »."
+        },
+        {
+          "text": "Le geste compte plus que la valeur du cadeau.",
+          "answer": "ua",
+          "explanation": "Texte sur l'Ukraine : « Les cadeaux sont souvent modestes : c'est surtout le geste qui compte »."
+        }
+      ]
+    }
+  ]
+}

@@ -8,9 +8,16 @@ import { rosterLevel } from "./roster.js";
 import { SITE, personalCode, ensureCode, calendarLink } from "./personal.js";
 const BATCH = 40;
 
-// One-off P.S. line for single days (only in that day's reminder).
+// One-off lines for single days (only in that day's reminder):
+// ps = P.S. at the end; head = own title line; body = own text instead of "Відкривай календар", {calendar} = the link.
 export const SPECIAL = {
   3: { ps: "P.S. Ти можеш перепроходити минулі дні, щоб отримати більше зірочок ⭐" },
+  6: {
+    head: "Jour 6 : Saint-Nicolas 🎉",
+    body: "Я вітаю вас зі святом! Сподіваюся, ви були чемними цього року і вже отримали свої подарунки 🥹 " +
+      "Святий Миколай також приходить до французів у східних регіонах!\n\n" +
+      "Відкривайте шостий 🎁 у {calendar}, щоб дізнатися більше про цю французьку традицію та порівняти її з українською 🤭",
+  },
 };
 
 /** Advent day (1–24) for this instant in the teacher's time zone, or null outside 1–24 December. */
@@ -31,12 +38,16 @@ async function dayInfo(level, day) {
 
 export function reminderText(env, day, level, info, code) {
   const link = calendarLink(level, code);
-  const head = info ? `Jour ${day} : ${info.title} ${info.emoji || ""}`.trim() : `Jour ${day} 🎄`;
+  const sp = SPECIAL[day] || {};
+  const head = sp.head || (info ? `Jour ${day} : ${info.title} ${info.emoji || ""}`.trim() : `Jour ${day} 🎄`);
   const contact = String(env.CONTACT || "").replace(/^@/, "");
-  return `<b>${esc(head)}</b>\nВідкривай календар 👉 <a href="${link}">тиць</a>` +
+  const body = sp.body
+    ? `\n\n${esc(sp.body).replace("{calendar}", `<a href="${link}">календарі</a>`)}`
+    : `\nВідкривай календар 👉 <a href="${link}">тиць</a>`;
+  return `<b>${esc(head)}</b>${body}` +
     (contact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "") +
     "\n\nBonne chance 🎄" +
-    (SPECIAL[day]?.ps ? `\n\n${esc(SPECIAL[day].ps)}` : "");
+    (sp.ps ? `\n\n${esc(sp.ps)}` : "");
 }
 
 /** Students (not teachers) still to remind today, with their level. */

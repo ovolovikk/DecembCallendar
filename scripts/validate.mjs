@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -186,6 +186,47 @@ const checkers = {
       if (!str(c.text)) err(f, `${w}.cards[${i}]: "text" requis`);
       if (typeof c.answer !== "boolean") err(f, `${w}.cards[${i}]: "answer" doit être true (droite) ou false (gauche)`);
     });
+  },
+  voyage(f, a, w) {
+    if (!arr(a.stops, 2)) return err(f, `${w}: au moins 2 "stops"`);
+    if (!arr(a.words)) return err(f, `${w}: "words" vide`);
+    const norm = s => String(s || "").replace(/[’ʼ]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+    const used = new Set();
+    a.words.forEach((x, i) => {
+      if (!str(x.word) || !str(x.def)) err(f, `${w}.words[${i}]: "word" et "def" requis`);
+      if (!str(x.ua)) warn(f, `${w}.words[${i}]: pas de traduction "ua"`);
+      if (x.image) {
+        if (!/^img\/[\w.-]+\.(svg|jpe?g|png|webp)$/.test(x.image)) err(f, `${w}.words[${i}]: image « ${x.image} » doit être img/nom.svg`);
+        else if (!existsSync(join(curDir, x.image))) err(f, `${w}.words[${i}]: image introuvable « ${x.image} »`);
+      }
+    });
+    if (!uniq(a.words.map(x => x.word))) err(f, `${w}: mots en double`);
+    if (!uniq(a.stops.map(s => s.id))) err(f, `${w}: ids d'étapes en double`);
+    a.stops.forEach((s, i) => {
+      const sw = `${w}.stops[${i}]`;
+      if (!str(s.id) || !str(s.label) || !str(s.text)) err(f, `${sw}: "id", "label" et "text" requis`);
+      if (!["ua", "fr"].includes(s.flag)) err(f, `${sw}: "flag" = ua ou fr`);
+      if (!(s.lon >= -7 && s.lon <= 41 && s.lat >= 39 && s.lat <= 58)) err(f, `${sw}: "lon"/"lat" hors de la carte`);
+      if ((String(s.text).match(/\*\*/g) || []).length % 2) err(f, `${sw}: ** non fermés`);
+      for (const m of String(s.text).matchAll(/\*\*(.+?)\*\*/g)) {
+        const x = a.words.find(x => norm(x.key || x.word) === norm(m[1]) || norm(x.word) === norm(m[1]));
+        if (!x) err(f, `${sw}: mot en gras « ${m[1]} » sans fiche dans "words" (ajoute "key")`);
+        else used.add(x.word);
+      }
+    });
+    a.words.forEach(x => { if (!used.has(x.word)) err(f, `${w}: « ${x.word} » n'est en gras dans aucun texte`); });
+  },
+  compare(f, a, w) {
+    const ch = a.choices || {};
+    const ids = ["left", "down", "right"].map(d => ch[d]?.id);
+    ["left", "down", "right"].forEach(d => { if (!str(ch[d]?.id) || !str(ch[d]?.label)) err(f, `${w}.choices.${d}: "id" et "label" requis`); });
+    if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
+    a.cards.forEach((c, i) => {
+      if (!str(c.text)) err(f, `${w}.cards[${i}]: "text" requis`);
+      if (!ids.includes(c.answer)) err(f, `${w}.cards[${i}]: "answer" = ${ids.join(" / ")}`);
+      if (!str(c.explanation)) warn(f, `${w}.cards[${i}]: pas d'"explanation"`);
+    });
+    if (!uniq(a.cards.map(c => c.text))) err(f, `${w}: cartes en double`);
   },
   highlight(f, a, w) {
     if (!str(a.text)) return err(f, `${w}: "text" requis`);

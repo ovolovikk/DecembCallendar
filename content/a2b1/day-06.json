@@ -1,0 +1,201 @@
+{
+  "day": 6,
+  "level": "a2b1",
+  "title": "Saint-Nicolas",
+  "vocab": [
+    "la lettre",
+    "la boîte aux lettres",
+    "l'oreiller",
+    "les bonbons",
+    "le jouet",
+    "le livre",
+    "l'âne",
+    "le Père Fouettard",
+    "le pain d'épices",
+    "le chocolat",
+    "les fruits secs",
+    "le charbon"
+  ],
+  "activities": [
+    {
+      "type": "voyage",
+      "title": "Étape 1 · Le voyage de Saint Nicolas",
+      "intro": "Saint Nicolas part en voyage ! Il commence par Kyiv, puis il va à Strasbourg. Touche le drapeau.",
+      "translate": "🇺🇦 Переклад",
+      "button": "Compare les deux pays",
+      "allRead": "Tu as lu les deux textes. Maintenant, compare les deux pays !",
+      "stops": [
+        {
+          "id": "kyiv",
+          "label": "Kyiv",
+          "flag": "ua",
+          "lon": 30.52,
+          "lat": 50.45,
+          "heading": "La Saint-Nicolas en Ukraine",
+          "kicker": "Kyiv",
+          "intro": "Lis le texte. Touche les mots en couleur : tu vois une image, tu entends le mot.",
+          "next": "J'ai lu, en route pour Strasbourg !",
+          "text": "Le 6 décembre, les enfants ukrainiens attendent Saint Nicolas. Avant la fête, beaucoup d'enfants écrivent une **lettre** et la mettent dans une **boîte aux lettres** ou sur la fenêtre. Le matin, les enfants sages cherchent un cadeau sous **l'oreiller**. Souvent, ce sont des **bonbons**, un petit **jouet** ou un **livre**."
+        },
+        {
+          "id": "strasbourg",
+          "label": "Strasbourg",
+          "flag": "fr",
+          "lon": 7.75,
+          "lat": 48.58,
+          "heading": "La Saint-Nicolas en France",
+          "kicker": "Strasbourg",
+          "intro": "Lis le texte. Touche les mots en couleur pour les découvrir.",
+          "next": "J'ai lu le texte",
+          "text": "À Strasbourg, en Alsace, on fête aussi Saint Nicolas le 6 décembre. Dans la nuit du 5 au 6, il visite les enfants avec un **âne**. Un autre personnage vient avec lui : le **Père Fouettard**. Les enfants sages reçoivent du **pain d'épices**, du **chocolat** et des **fruits secs**. Les enfants pas sages reçoivent du **charbon** du Père Fouettard."
+        }
+      ],
+      "words": [
+        {
+          "word": "la lettre",
+          "key": "lettre",
+          "image": "img/sn-lettre.svg",
+          "ua": "лист",
+          "def": "Un texte qu'on écrit à quelqu'un. On le met dans une enveloppe."
+        },
+        {
+          "word": "la boîte aux lettres",
+          "key": "boîte aux lettres",
+          "image": "img/sn-boite.svg",
+          "ua": "поштова скринька",
+          "def": "On y met les lettres. Le facteur les prend et les apporte."
+        },
+        {
+          "word": "l'oreiller",
+          "image": "img/sn-oreiller.svg",
+          "ua": "подушка",
+          "def": "On dort la tête sur l'oreiller."
+        },
+        {
+          "word": "les bonbons",
+          "key": "bonbons",
+          "image": "img/sn-bonbons.svg",
+          "ua": "цукерки",
+          "def": "Des petites sucreries. Les enfants les adorent !"
+        },
+        {
+          "word": "le jouet",
+          "key": "jouet",
+          "image": "img/sn-jouet.svg",
+          "ua": "іграшка",
+          "def": "Un objet pour jouer : une poupée, un ours en peluche, une petite voiture…"
+        },
+        {
+          "word": "le livre",
+          "key": "livre",
+          "image": "img/sn-livre.svg",
+          "ua": "книжка",
+          "def": "On le lit. Il a des pages et une histoire."
+        },
+        {
+          "word": "l'âne",
+          "key": "âne",
+          "image": "img/sn-ane.svg",
+          "ua": "віслюк",
+          "def": "Un animal gris avec de grandes oreilles. Il porte les sacs de Saint Nicolas."
+        },
+        {
+          "word": "le Père Fouettard",
+          "key": "Père Fouettard",
+          "image": "img/sn-fouettard.svg",
+          "ua": "Пер Фуеттар — «батько з різками», похмурий супутник святого Миколая",
+          "def": "Un homme tout en noir qui accompagne Saint Nicolas. Il punit les enfants pas sages."
+        },
+        {
+          "word": "le pain d'épices",
+          "key": "pain d'épices",
+          "image": "img/sn-pain-epices.svg",
+          "ua": "пряник",
+          "def": "Un gâteau au miel et aux épices. On le mange beaucoup en Alsace."
+        },
+        {
+          "word": "le chocolat",
+          "key": "chocolat",
+          "image": "img/sn-chocolat.svg",
+          "ua": "шоколад",
+          "def": "Une douceur marron faite avec du cacao."
+        },
+        {
+          "word": "les fruits secs",
+          "key": "fruits secs",
+          "image": "img/sn-fruits-secs.svg",
+          "ua": "сухофрукти",
+          "def": "Des fruits séchés (raisins, abricots, figues) et des noix."
+        },
+        {
+          "word": "le charbon",
+          "key": "charbon",
+          "image": "img/sn-charbon.svg",
+          "ua": "вугілля",
+          "def": "Des pierres noires qu'on brûle pour chauffer. Le « cadeau » des enfants pas sages !"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Étape 2 · Ukraine, France ou les deux ?",
+      "intro": "Réponds d'après les textes. Ukraine, France ou les deux ? Glisse la carte : → Ukraine, ← France, ↓ Les deux. Tu peux aussi utiliser les boutons.",
+      "choices": {
+        "right": {
+          "id": "ua",
+          "label": "Ukraine"
+        },
+        "left": {
+          "id": "fr",
+          "label": "France"
+        },
+        "down": {
+          "id": "both",
+          "label": "Les deux"
+        }
+      },
+      "cards": [
+        {
+          "text": "Les enfants cherchent le cadeau sous l'oreiller.",
+          "answer": "ua",
+          "explanation": "Dans le texte sur l'Ukraine : « les enfants sages cherchent un cadeau sous l'oreiller »."
+        },
+        {
+          "text": "Saint Nicolas voyage avec un âne.",
+          "answer": "fr",
+          "explanation": "Dans le texte sur la France : « il visite les enfants avec un âne »."
+        },
+        {
+          "text": "Le Père Fouettard accompagne Saint Nicolas.",
+          "answer": "fr",
+          "explanation": "Dans le texte sur la France : « Un autre personnage vient avec lui : le Père Fouettard »."
+        },
+        {
+          "text": "On fête Saint Nicolas le 6 décembre.",
+          "answer": "both",
+          "explanation": "Les deux textes le disent : « Le 6 décembre, les enfants ukrainiens attendent Saint Nicolas » et « on fête aussi Saint Nicolas le 6 décembre »."
+        },
+        {
+          "text": "Un enfant pas sage reçoit du charbon.",
+          "answer": "fr",
+          "explanation": "Dans le texte sur la France : « Les enfants pas sages reçoivent du charbon du Père Fouettard »."
+        },
+        {
+          "text": "On mange du pain d'épices.",
+          "answer": "fr",
+          "explanation": "Dans le texte sur la France : « Les enfants sages reçoivent du pain d'épices, du chocolat et des fruits secs »."
+        },
+        {
+          "text": "On met une lettre dans une boîte aux lettres ou sur la fenêtre.",
+          "answer": "ua",
+          "explanation": "Dans le texte sur l'Ukraine : « écrivent une lettre et la mettent dans une boîte aux lettres ou sur la fenêtre »."
+        },
+        {
+          "text": "Les enfants sages reçoivent des cadeaux.",
+          "answer": "both",
+          "explanation": "Les deux textes le disent : en Ukraine, ils trouvent un cadeau sous l'oreiller ; en France, ils reçoivent du pain d'épices, du chocolat et des fruits secs."
+        }
+      ]
+    }
+  ]
+}

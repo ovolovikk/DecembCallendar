@@ -272,3 +272,12 @@ test("teacher's list: ✅ for students who finished today's day", async t => {
   assert.ok(b.some(x => x.startsWith("Basile")), b.join(" | "));
   assert.match(sent.at(-1).body.text, /Jour 5 : ✅ 1$/m);
 });
+
+test("day 6 reminder: the teacher's own text, the calendar link inside it", async () => {
+  const { reminderText } = await import("../src/remind.js");
+  const t = reminderText({ CONTACT: "@prof" }, 6, "a2b1", { title: "Saint-Nicolas", emoji: "🍊" }, "abc");
+  assert.match(t, /^<b>Jour 6 : Saint-Nicolas 🎉<\/b>\n\nЯ вітаю вас зі святом!/);
+  assert.match(t, /шостий 🎁 у <a href="[^"]*intermediate\/\?c=abc">календарі<\/a>, щоб/);
+  assert.doesNotMatch(t, /тиць/);
+  assert.match(t, /пиши @prof/);
+});

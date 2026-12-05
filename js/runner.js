@@ -5,7 +5,7 @@ import { say } from "./lib/speech.js";
 import { isOnTime, starsFor } from "./lib/dates.js";
 import { confetti } from "./lib/confetti.js";
 
-export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin"];
+export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare"];
 // Shown on the Bravo screen, one at random.
 const MEMES = ["content/memes/1.jpg", "content/memes/2.jpg", "content/memes/3.jpg"];
 
@@ -40,7 +40,7 @@ export function runDay(data, env) {
       try { mod = await import(`./templates/${act.type}.js`); }
       catch (e) { fail("Impossible de charger cette activité. Vérifie ta connexion.", e); return; }
       if (signal.aborted) return;
-      const api = makeApi({ env, ctx, signal, i, n: acts.length, act, base: `content/${data.level}/` });
+      const api = makeApi({ env, ctx, signal, i, n: acts.length, act, data, base: `content/${data.level}/` });
       try { await mod.default(env.body, act, api); }
       catch (e) { if (!signal.aborted) fail("Cette activité a un problème.", e); return; }
     }
@@ -82,13 +82,16 @@ export function runDay(data, env) {
   return { abort: () => ctrl?.abort() };
 }
 
-function makeApi({ env, ctx, signal, i, n, act, base }) {
+function makeApi({ env, ctx, signal, i, n, act, data, base }) {
   const api = {
     teacher: env.teacher,
     signal,
     say, toast, flash, el, esc,
     wait: ms => wait(ms),
     step: `Étape ${i + 1} / ${n}`,
+    /** The whole day (read-only), e.g. to re-read an earlier step's texts. */
+    day: data,
+    scrollTop() { env.sheet.scrollTop = 0; },
     /** URL of a file next to the day JSON (photos: "img/…"). */
     asset: p => base + p,
     /** Intro paragraph with a small kicker above. */

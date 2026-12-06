@@ -14,7 +14,7 @@ export default function sort(body, act, api) {
     const tray = el("div", "tray"); tray.setAttribute("aria-label", "Cartes à trier");
     const baskets = el("div", "baskets");
     for (const it of shuffle(items)) {
-      const b = el("button", "chip dnd-item", esc(it.text)); b.type = "button"; b.dataset.k = it.k; tray.appendChild(b);
+      const b = el("button", "chip dnd-item", (it.emoji ? `<span aria-hidden="true">${esc(it.emoji)}</span> ` : "") + esc(it.text)); b.type = "button"; b.dataset.k = it.k; tray.appendChild(b);
     }
     for (const bk of act.baskets) {
       const z = el("button", "basket dnd-zone", `<span class="bh"><span class="e" aria-hidden="true">${esc(bk.emoji || "")}</span>${esc(bk.label)}</span><span class="in"></span>`);
@@ -55,7 +55,7 @@ export default function sort(body, act, api) {
         if (id === it.basket) { s.classList.remove("pending"); api.item(!tries[k]); placed.delete(k); }
         else {
           wrong++; tries[k] = 1; s.remove(); placed.delete(k);
-          const b = el("button", "chip dnd-item", esc(it.text)); b.type = "button"; b.dataset.k = k; tray.appendChild(b);
+          const b = el("button", "chip dnd-item", (it.emoji ? `<span aria-hidden="true">${esc(it.emoji)}</span> ` : "") + esc(it.text)); b.type = "button"; b.dataset.k = k; tray.appendChild(b);
         }
       }
       check.hidden = true;

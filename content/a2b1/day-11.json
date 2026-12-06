@@ -1,0 +1,283 @@
+{
+  "day": 11,
+  "level": "a2b1",
+  "title": "Cadeaux : à chacun ses goûts",
+  "vocab": [
+    "un livre",
+    "un jeu de société",
+    "un maillot de foot",
+    "une écharpe en laine",
+    "des chocolats",
+    "une bougie parfumée",
+    "un tablier",
+    "un bon d'achat",
+    "un parfum",
+    "un aspirateur",
+    "un drone",
+    "une brosse à dents"
+  ],
+  "activities": [
+    {
+      "type": "opinions",
+      "title": "Étape 1 · Découvre et donne ton avis",
+      "intro": "Touche un cadeau pour entendre le mot. Puis dis ce que tu en penses : il n'y a pas de bonne ou de mauvaise réponse !",
+      "items": [
+        {
+          "id": "livre",
+          "emoji": "📚",
+          "text": "un livre"
+        },
+        {
+          "id": "jeu",
+          "emoji": "🎲",
+          "text": "un jeu de société"
+        },
+        {
+          "id": "maillot",
+          "emoji": "👕",
+          "text": "un maillot de foot"
+        },
+        {
+          "id": "echarpe",
+          "emoji": "🧣",
+          "text": "une écharpe en laine"
+        },
+        {
+          "id": "chocolats",
+          "emoji": "🍫",
+          "text": "des chocolats"
+        },
+        {
+          "id": "bougie",
+          "emoji": "🕯️",
+          "text": "une bougie parfumée"
+        },
+        {
+          "id": "tablier",
+          "emoji": "👨‍🍳",
+          "text": "un tablier"
+        },
+        {
+          "id": "bon",
+          "emoji": "💳",
+          "text": "un bon d'achat"
+        },
+        {
+          "id": "parfum",
+          "emoji": "🧴",
+          "text": "un parfum"
+        },
+        {
+          "id": "aspirateur",
+          "emoji": "🧹",
+          "text": "un aspirateur"
+        },
+        {
+          "id": "drone",
+          "emoji": "🚁",
+          "text": "un drone"
+        },
+        {
+          "id": "brosse",
+          "emoji": "🪥",
+          "text": "une brosse à dents"
+        }
+      ],
+      "choices": [
+        {
+          "id": "adore",
+          "label": "J'adore",
+          "phrase": "J'adore recevoir {g}."
+        },
+        {
+          "id": "pq",
+          "label": "Pourquoi pas",
+          "phrase": "Pourquoi pas {g} ?"
+        },
+        {
+          "id": "bof",
+          "label": "Bof",
+          "phrase": "Je n'aime pas recevoir {g}."
+        }
+      ],
+      "top": "adore",
+      "flop": "bof",
+      "button": "Continuer"
+    },
+    {
+      "type": "pourqui",
+      "title": "Étape 2 · Pour qui ?",
+      "intro": "Choisis un cadeau pour cette personne. Puis construis la phrase.",
+      "gifts": [
+        {
+          "id": "livre",
+          "emoji": "📚",
+          "text": "un livre",
+          "adj": "utile"
+        },
+        {
+          "id": "jeu",
+          "emoji": "🎲",
+          "text": "un jeu de société",
+          "adj": "amusant"
+        },
+        {
+          "id": "maillot",
+          "emoji": "👕",
+          "text": "un maillot de foot",
+          "adj": "sympa"
+        },
+        {
+          "id": "echarpe",
+          "emoji": "🧣",
+          "text": "une écharpe en laine",
+          "adj": "pratique"
+        },
+        {
+          "id": "chocolats",
+          "emoji": "🍫",
+          "text": "des chocolats",
+          "adj": "délicieux"
+        },
+        {
+          "id": "bougie",
+          "emoji": "🕯️",
+          "text": "une bougie parfumée",
+          "adj": "joli"
+        },
+        {
+          "id": "tablier",
+          "emoji": "👨‍🍳",
+          "text": "un tablier",
+          "adj": "pratique"
+        },
+        {
+          "id": "bon",
+          "emoji": "💳",
+          "text": "un bon d'achat",
+          "adj": "pratique"
+        },
+        {
+          "id": "parfum",
+          "emoji": "🧴",
+          "text": "un parfum",
+          "adj": "élégant"
+        },
+        {
+          "id": "aspirateur",
+          "emoji": "🧹",
+          "text": "un aspirateur",
+          "adj": "utile"
+        },
+        {
+          "id": "drone",
+          "emoji": "🚁",
+          "text": "un drone",
+          "adj": "amusant"
+        },
+        {
+          "id": "brosse",
+          "emoji": "🪥",
+          "text": "une brosse à dents",
+          "adj": "utile"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "gp",
+          "label": "mon grand-père (80 ans)",
+          "who": "Pour mon grand-père,",
+          "good": [
+            "livre",
+            "echarpe",
+            "chocolats"
+          ],
+          "risky": [
+            "drone",
+            "maillot",
+            "brosse"
+          ]
+        },
+        {
+          "id": "soeur",
+          "label": "ma sœur (6 ans)",
+          "who": "Pour ma sœur,",
+          "good": [
+            "jeu",
+            "livre",
+            "chocolats"
+          ],
+          "risky": [
+            "aspirateur",
+            "parfum",
+            "bougie",
+            "brosse",
+            "tablier"
+          ]
+        },
+        {
+          "id": "frere",
+          "label": "mon frère qui adore le foot",
+          "who": "Pour mon frère,",
+          "good": [
+            "maillot",
+            "jeu"
+          ],
+          "risky": [
+            "tablier",
+            "aspirateur",
+            "bougie",
+            "brosse"
+          ]
+        },
+        {
+          "id": "mere",
+          "label": "ma mère",
+          "who": "Pour ma mère,",
+          "good": [
+            "bougie",
+            "parfum",
+            "echarpe",
+            "livre"
+          ],
+          "risky": [
+            "aspirateur",
+            "brosse",
+            "drone"
+          ]
+        },
+        {
+          "id": "ami",
+          "label": "mon ami qui adore cuisiner",
+          "who": "Pour mon ami,",
+          "good": [
+            "tablier",
+            "bon",
+            "chocolats"
+          ],
+          "risky": [
+            "brosse",
+            "aspirateur",
+            "maillot"
+          ]
+        },
+        {
+          "id": "voisine",
+          "label": "ma voisine",
+          "who": "Pour ma voisine,",
+          "good": [
+            "chocolats",
+            "bougie"
+          ],
+          "risky": [
+            "parfum",
+            "brosse",
+            "aspirateur",
+            "tablier",
+            "maillot"
+          ]
+        }
+      ]
+    }
+  ]
+}

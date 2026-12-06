@@ -1,0 +1,138 @@
+{
+  "day": 8,
+  "level": "a2b1",
+  "title": "La maison en fête",
+  "vocab": [
+    "la nappe",
+    "la couronne de Noël",
+    "la guirlande lumineuse",
+    "les chaussettes de Noël",
+    "la bougie",
+    "le plaid",
+    "le coussin",
+    "la crèche",
+    "les rideaux",
+    "la couronne au crochet",
+    "la boule de Noël",
+    "le cadeau",
+    "la photo encadrée",
+    "les flocons en papier"
+  ],
+  "activities": [
+    {
+      "type": "salon",
+      "title": "Décore le salon",
+      "intro": "Voici le salon. Touche une décoration en bas, puis une place dans la pièce (ou fais-la glisser). Touche une décoration dans la pièce pour l'enlever.",
+      "freeText": "D'abord, décore le salon comme tu veux ! Touche chaque décoration pour entendre son nom.",
+      "stickers": [
+        {
+          "kind": "nappe",
+          "word": "la nappe"
+        },
+        {
+          "kind": "couronne",
+          "word": "la couronne de Noël"
+        },
+        {
+          "kind": "guirlande",
+          "word": "la guirlande lumineuse"
+        },
+        {
+          "kind": "chaussettes",
+          "word": "les chaussettes de Noël"
+        },
+        {
+          "kind": "bougie",
+          "word": "la bougie"
+        },
+        {
+          "kind": "plaid",
+          "word": "le plaid"
+        },
+        {
+          "kind": "coussin",
+          "word": "le coussin"
+        },
+        {
+          "kind": "creche",
+          "word": "la crèche"
+        },
+        {
+          "kind": "rideaux",
+          "word": "les rideaux"
+        },
+        {
+          "kind": "crochet",
+          "word": "la couronne au crochet"
+        },
+        {
+          "kind": "boule",
+          "word": "la boule de Noël"
+        },
+        {
+          "kind": "cadeau",
+          "word": "le cadeau"
+        },
+        {
+          "kind": "photo",
+          "word": "la photo encadrée"
+        },
+        {
+          "kind": "flocons",
+          "word": "les flocons en papier"
+        }
+      ],
+      "rounds": [
+        {
+          "instruction": "Accroche les chaussettes de Noël à la cheminée.",
+          "item": "chaussettes",
+          "zones": [
+            "cheminee"
+          ],
+          "min": 2
+        },
+        {
+          "instruction": "Mets la couronne sur la porte.",
+          "item": "couronne",
+          "zones": [
+            "porte"
+          ],
+          "min": 1
+        },
+        {
+          "instruction": "Pose le plaid sur le canapé.",
+          "item": "plaid",
+          "zones": [
+            "canape"
+          ],
+          "min": 1
+        },
+        {
+          "instruction": "Mets les bougies sur la table basse.",
+          "item": "bougie",
+          "zones": [
+            "table"
+          ],
+          "min": 2
+        },
+        {
+          "instruction": "Colle les flocons en papier sur la fenêtre.",
+          "item": "flocons",
+          "zones": [
+            "fenetre"
+          ],
+          "min": 2
+        },
+        {
+          "instruction": "Mets les cadeaux sous le sapin ou à côté de la cheminée.",
+          "item": "cadeau",
+          "zones": [
+            "sapin",
+            "cote-cheminee"
+          ],
+          "min": 2
+        }
+      ]
+    }
+  ]
+}

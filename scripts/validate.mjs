@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -27,6 +27,7 @@ function checkTree(f, where, t) {
 const COLORS = ["rouge", "bleu", "vert", "noir", "jaune", "orange", "blanc", "violet", "rose", "marron"];
 
 let errors = 0, warnings = 0;
+const pending = [];
 const err = (f, m) => { errors++; console.error(`✗ ${f}: ${m}`); };
 const warn = (f, m) => { warnings++; console.warn(`! ${f}: ${m}`); };
 const str = v => typeof v === "string" && v.trim().length > 0;
@@ -105,6 +106,7 @@ const checkers = {
     a.pairs.forEach((p, i) => {
       if (!str(p.text) || !(str(p.target) || str(p.photo) || str(p.def))) err(f, `${w}.pairs[${i}]: "text" et "target" (ou "photo", "def") requis`);
       if (p.photo) checkPhoto(f, `${w}.pairs[${i}]`, p.photo);
+      if (p.poster) checkPhoto(f, `${w}.pairs[${i}].poster`, p.poster);
     });
     if (!uniq(a.pairs.map(p => p.target || p.photo || p.def))) err(f, `${w}: deux cibles identiques`);
   },
@@ -228,6 +230,57 @@ const checkers = {
     });
     if (!uniq(a.cards.map(c => c.text))) err(f, `${w}: cartes en double`);
   },
+  async song(f, a, w) {
+    if (!/^audio\/[\w.-]+\.(m4a|mp3|mp4|ogg)$/.test(a.audio || "")) err(f, `${w}: "audio" doit être audio/nom.m4a`);
+    else if (!existsSync(join(curDir, a.audio))) err(f, `${w}: audio introuvable « ${a.audio} »`);
+    if (!["select", "type"].includes(a.mode)) err(f, `${w}: "mode" = select ou type`);
+    if (!arr(a.gaps)) return err(f, `${w}: "gaps" vide`);
+    a.gaps.forEach((g, i) => {
+      if (!str(g.word) || !arr(g.options)) err(f, `${w}.gaps[${i}]: "word" et "options" requis`);
+      else if (!uniq([g.word, ...g.options].map(x => x.toLowerCase()))) err(f, `${w}.gaps[${i}]: options en double`);
+    });
+    let text = a.lyrics;
+    if (!str(text)) {
+      if (!str(a.lyricsFile)) return err(f, `${w}: "lyrics" ou "lyricsFile" requis`);
+      if (!existsSync(join(curDir, a.lyricsFile))) return err(f, `${w}: paroles introuvables « ${a.lyricsFile} » (à fournir)`);
+      text = readFileSync(join(curDir, a.lyricsFile), "utf8");
+    }
+    const { markGaps } = await import("../js/lib/lyrics.js");
+    markGaps(text, a.gaps).found.forEach((m, i) => { if (!m) err(f, `${w}.gaps[${i}]: « ${a.gaps[i].word} » absent des paroles`); });
+  },
+  async salon(f, a, w) {
+    const { KINDS, ZONES } = await import("../js/lib/salon.js");
+    if (!arr(a.stickers)) return err(f, `${w}: "stickers" vide`);
+    a.stickers.forEach((s, i) => { if (!KINDS.includes(s.kind) || !str(s.word)) err(f, `${w}.stickers[${i}]: "kind" (${KINDS.join(", ")}) et "word" requis`); });
+    if (!uniq(a.stickers.map(s => s.kind))) err(f, `${w}: décorations en double`);
+    if (!arr(a.rounds)) return err(f, `${w}: "rounds" vide`);
+    a.rounds.forEach((r, i) => {
+      const rw = `${w}.rounds[${i}]`;
+      if (!str(r.instruction)) err(f, `${rw}: "instruction" requis`);
+      if (!a.stickers.some(s => s.kind === r.item)) err(f, `${rw}: « ${r.item} » n'est pas dans les décorations`);
+      if (!arr(r.zones) || r.zones.some(z => !ZONES[z])) err(f, `${rw}: "zones" parmi ${Object.keys(ZONES).join(", ")}`);
+      else if (r.min && r.min > r.zones.reduce((n, z) => n + ZONES[z].slots.length, 0)) err(f, `${rw}: pas assez de places pour "min" = ${r.min}`);
+    });
+  },
+  sentence(f, a, w) {
+    if (!arr(a.sentences)) return err(f, `${w}: "sentences" vide`);
+    a.sentences.forEach((s, i) => { if (!arr(s.blocks, 2) || !s.blocks.every(str)) err(f, `${w}.sentences[${i}]: au moins 2 "blocks"`); if ((s.extra || []).some(x => s.blocks.includes(x))) err(f, `${w}.sentences[${i}]: un bloc "extra" est aussi dans "blocks"`); });
+  },
+  opinions(f, a, w) {
+    if (!arr(a.items, 2)) err(f, `${w}: au moins 2 "items"`);
+    else if (!uniq(a.items.map(i => i.id)) || a.items.some(i => !str(i.id) || !str(i.text))) err(f, `${w}: "id" et "text" uniques requis`);
+    if (!arr(a.choices, 2)) err(f, `${w}: au moins 2 "choices"`);
+  },
+  pourqui(f, a, w) {
+    if (!arr(a.gifts, 2) || !arr(a.profiles)) return err(f, `${w}: "gifts" et "profiles" requis`);
+    const ids = a.gifts.map(g => g.id);
+    a.gifts.forEach((g, i) => { if (!str(g.id) || !str(g.text) || !str(g.adj)) err(f, `${w}.gifts[${i}]: "id", "text", "adj" requis`); });
+    a.profiles.forEach((p, i) => {
+      if (!str(p.label) || !str(p.who)) err(f, `${w}.profiles[${i}]: "label" et "who" requis`);
+      [...(p.good || []), ...(p.risky || [])].forEach(id => { if (!ids.includes(id)) err(f, `${w}.profiles[${i}]: cadeau inconnu « ${id} »`); });
+    });
+  },
+  write(f, a, w) { if (!str(a.question)) err(f, `${w}: "question" requis`); },
   highlight(f, a, w) {
     if (!str(a.text)) return err(f, `${w}: "text" requis`);
     const n = (a.text.match(/\[[^\]]+\]/g) || []).length;
@@ -295,11 +348,12 @@ for (const level of readdirSync(contentDir, { withFileTypes: true }).filter(d =>
     data.activities.forEach((a, i) => {
       const w = `activities[${i}] (${a.type})`;
       if (!TYPES.includes(a.type)) return err(f, `${w}: type inconnu`);
-      checkers[a.type](f, a, w);
+      pending.push(checkers[a.type](f, a, w));
     });
     if (data.review) warn(f, `à relire : ${data.review}`);
   }
 }
 
+await Promise.all(pending);
 console.log(errors ? `\n${errors} erreur(s), ${warnings} avertissement(s).` : `✓ Contenu valide (${warnings} avertissement(s)).`);
 process.exit(errors ? 1 : 0);

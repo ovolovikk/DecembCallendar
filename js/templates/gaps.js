@@ -1,5 +1,5 @@
 // Texte à trous: a dialogue with gaps, filled one after another by choosing among options.
-// Lines: [{ "who": "Le client", "text": "… {right|wrong|wrong} …" }]. Optional "box": reference list.
+// Lines: [{ "who": "Le client", "text": "… {right|wrong|wrong} …", "hint": "shown after a wrong pick" }]. Optional "box": reference list.
 import { el, esc, shuffle, flash } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 
@@ -13,7 +13,7 @@ export default function gaps(body, act, api) {
       for (const m of l.text.matchAll(GAP)) {
         const opts = m[1].split("|").map(s => s.trim());
         html += esc(l.text.slice(last, m.index)) + `<span class="gap" data-g="${all.length}">…</span>`;
-        all.push({ answer: opts[0], options: shuffle(opts), tries: 0 });
+        all.push({ answer: opts[0], options: shuffle(opts), tries: 0, hint: l.hint });
         last = m.index + m[0].length;
       }
       return { ...l, html: html + esc(l.text.slice(last)) };
@@ -60,7 +60,7 @@ export default function gaps(body, act, api) {
         cur++; show();
       } else {
         g.tries++; if (btn) { btn.disabled = true; flash(btn, "bad"); }
-        ck.bad();
+        ck.bad(g.hint ? "✗ " + g.hint : undefined);
       }
     };
     show();

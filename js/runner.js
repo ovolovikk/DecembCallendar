@@ -5,7 +5,7 @@ import { say } from "./lib/speech.js";
 import { isOnTime, starsFor } from "./lib/dates.js";
 import { confetti } from "./lib/confetti.js";
 
-export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare"];
+export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write"];
 // Shown on the Bravo screen, one at random.
 const MEMES = ["content/memes/1.jpg", "content/memes/2.jpg", "content/memes/3.jpg"];
 
@@ -28,7 +28,7 @@ export function runDay(data, env) {
     ctrl = new AbortController();
     const signal = ctrl.signal;
     const acts = data.activities || [];
-    const ctx = { errors: 0, right: 0, total: 0, answers: [], cats: {} };
+    const ctx = { errors: 0, right: 0, total: 0, answers: [], cats: {}, shared: {} };
     for (let i = 0; i < acts.length; i++) {
       if (signal.aborted) return;
       drawSteps(i, acts.length + 1);
@@ -91,6 +91,8 @@ function makeApi({ env, ctx, signal, i, n, act, data, base }) {
     step: `Étape ${i + 1} / ${n}`,
     /** The whole day (read-only), e.g. to re-read an earlier step's texts. */
     day: data,
+    /** State shared by the steps of one play (e.g. the opinions shown again on the final card). */
+    shared: ctx.shared,
     scrollTop() { env.sheet.scrollTop = 0; },
     /** URL of a file next to the day JSON (photos: "img/…"). */
     asset: p => base + p,

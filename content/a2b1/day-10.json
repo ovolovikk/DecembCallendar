@@ -1,0 +1,144 @@
+{
+  "day": 10,
+  "level": "a2b1",
+  "title": "Faire du ski ou jouer aux cartes ?",
+  "vocab": [
+    "le ski",
+    "le snowboard",
+    "la luge",
+    "le patinage",
+    "la raquette",
+    "le ski de fond",
+    "le hockey",
+    "le curling",
+    "les cartes",
+    "les échecs",
+    "les jeux de société",
+    "la piste",
+    "la neige",
+    "la patinoire"
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "title": "Étape 1 · Faire de ou jouer à ?",
+      "intro": "Range les activités : on dit « faire de… » ou « jouer à… » ? Fais glisser chaque carte, ou touche-la puis touche le bon panier.",
+      "baskets": [
+        {
+          "id": "faire",
+          "label": "faire de…",
+          "emoji": "🏃"
+        },
+        {
+          "id": "jouer",
+          "label": "jouer à…",
+          "emoji": "🎮"
+        }
+      ],
+      "items": [
+        {
+          "text": "le ski",
+          "emoji": "⛷️",
+          "basket": "faire"
+        },
+        {
+          "text": "le snowboard",
+          "emoji": "🏂",
+          "basket": "faire"
+        },
+        {
+          "text": "la luge",
+          "emoji": "🛷",
+          "basket": "faire"
+        },
+        {
+          "text": "le patinage",
+          "emoji": "⛸️",
+          "basket": "faire"
+        },
+        {
+          "text": "la raquette",
+          "emoji": "🥾",
+          "basket": "faire"
+        },
+        {
+          "text": "le ski de fond",
+          "emoji": "🎿",
+          "basket": "faire"
+        },
+        {
+          "text": "le hockey",
+          "emoji": "🏒",
+          "basket": "jouer"
+        },
+        {
+          "text": "le curling",
+          "emoji": "🥌",
+          "basket": "jouer"
+        },
+        {
+          "text": "les cartes",
+          "emoji": "🃏",
+          "basket": "jouer"
+        },
+        {
+          "text": "les échecs",
+          "emoji": "♟️",
+          "basket": "jouer"
+        },
+        {
+          "text": "les jeux de société",
+          "emoji": "🎲",
+          "basket": "jouer"
+        }
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Étape 2 · Choisis la bonne forme",
+      "intro": "Complète chaque phrase avec la bonne forme.",
+      "doneText": "✓ Bravo, toutes les phrases sont justes !",
+      "box": {
+        "title": "Rappel",
+        "items": [
+          "faire du ski · faire de la luge",
+          "jouer au hockey · jouer aux cartes"
+        ]
+      },
+      "lines": [
+        {
+          "text": "Je fais {du|de la|au} ski.",
+          "hint": "faire de + le = du, faire de + la = de la."
+        },
+        {
+          "text": "Elle fait {de la|du|à la} luge.",
+          "hint": "faire de + le = du, faire de + la = de la."
+        },
+        {
+          "text": "Nous faisons {du|de la|au} patinage.",
+          "hint": "faire de + le = du, faire de + la = de la."
+        },
+        {
+          "text": "Ils jouent {au|du|à le} hockey.",
+          "hint": "jouer à + le = au, jouer à + les = aux."
+        },
+        {
+          "text": "Tu joues {aux|des|au} cartes ?",
+          "hint": "jouer à + le = au, jouer à + les = aux."
+        },
+        {
+          "text": "Vous jouez {aux|des|au} échecs.",
+          "hint": "jouer à + le = au, jouer à + les = aux."
+        },
+        {
+          "text": "Je joue {au|du|à la} curling.",
+          "hint": "jouer à + le = au, jouer à + les = aux."
+        },
+        {
+          "text": "Il fait {du|de la|au} snowboard.",
+          "hint": "faire de + le = du, faire de + la = de la."
+        }
+      ]
+    }
+  ]
+}

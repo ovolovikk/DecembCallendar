@@ -1,0 +1,59 @@
+{
+  "day": 9,
+  "level": "a2b1",
+  "title": "Les films de Noël",
+  "vocab": [
+    "le film",
+    "le garçon",
+    "le voleur",
+    "le fantôme",
+    "le monstre",
+    "le voisin",
+    "échanger",
+    "protéger"
+  ],
+  "activities": [
+    {
+      "type": "drag",
+      "title": "Quel film ?",
+      "intro": "Lis les résumés. Mets chaque titre de film sur son résumé : fais-le glisser, ou touche le titre puis le résumé.",
+      "pairs": [
+        {
+          "text": "Maman, j'ai raté l'avion !",
+          "poster": "img/film-maman.jpg",
+          "original": "Home Alone",
+          "def": "Un garçon reste seul à la maison pendant les vacances. Il protège sa maison contre deux voleurs."
+        },
+        {
+          "text": "Le Drôle de Noël de Scrooge",
+          "poster": "img/film-scrooge.jpg",
+          "original": "A Christmas Carol",
+          "def": "Un vieil homme riche n'aime pas Noël. La nuit de Noël, trois fantômes lui rendent visite."
+        },
+        {
+          "text": "Le Grinch",
+          "poster": "img/film-grinch.jpg",
+          "original": "How the Grinch Stole Christmas",
+          "def": "Un monstre vert déteste Noël. Il veut voler les cadeaux de tout un village."
+        },
+        {
+          "text": "The Holiday",
+          "poster": "img/film-vacances.jpg",
+          "def": "Deux femmes échangent leurs maisons pour Noël. L'une va en Angleterre, l'autre en Californie."
+        },
+        {
+          "text": "Le Pôle Express",
+          "poster": "img/film-pole-express.jpg",
+          "original": "The Polar Express",
+          "def": "Un petit garçon monte dans un train magique la nuit de Noël. Le train va au pôle Nord."
+        },
+        {
+          "text": "Voisin contre voisin",
+          "poster": "img/film-voisin.jpg",
+          "original": "Deck the Halls",
+          "def": "Deux voisins se font la guerre à Noël. Ils mettent beaucoup de lumières sur leurs maisons."
+        }
+      ]
+    }
+  ]
+}

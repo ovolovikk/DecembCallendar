@@ -1,0 +1,60 @@
+{
+  "day": 9,
+  "level": "b2c1",
+  "title": "Les films de Noël",
+  "vocab": [
+    "le cambrioleur",
+    "l'avare",
+    "insensible",
+    "aigri",
+    "déçu",
+    "embarquer",
+    "bouleverser",
+    "illuminer"
+  ],
+  "activities": [
+    {
+      "type": "drag",
+      "title": "Quel film ?",
+      "intro": "Lis les résumés. Mets chaque titre de film sur son résumé : fais-le glisser, ou touche le titre puis le résumé.",
+      "pairs": [
+        {
+          "text": "Maman, j'ai raté l'avion !",
+          "poster": "img/film-maman.jpg",
+          "original": "Home Alone",
+          "def": "Oublié par sa famille au moment du départ en vacances, un enfant doit défendre seul la maison contre des cambrioleurs."
+        },
+        {
+          "text": "Le Drôle de Noël de Scrooge",
+          "poster": "img/film-scrooge.jpg",
+          "original": "A Christmas Carol",
+          "def": "Un vieil avare, insensible à la générosité de Noël, affronte la veille de la fête les fantômes de son passé, de son présent et de son avenir."
+        },
+        {
+          "text": "Le Grinch",
+          "poster": "img/film-grinch.jpg",
+          "original": "How the Grinch Stole Christmas",
+          "def": "Un être solitaire et aigri, qui déteste les fêtes, tente de voler Noël à un village joyeux."
+        },
+        {
+          "text": "Les Vacances",
+          "poster": "img/film-vacances.jpg",
+          "original": "The Holiday",
+          "def": "Déçues en amour, deux femmes, l'une à Los Angeles, l'autre en Angleterre, échangent leur maison le temps des fêtes et y font des rencontres inattendues."
+        },
+        {
+          "text": "Le Pôle Express",
+          "poster": "img/film-pole-express.jpg",
+          "original": "The Polar Express",
+          "def": "Un enfant qui doute de l'existence du Père Noël embarque en pleine nuit dans un train mystérieux à destination du pôle Nord."
+        },
+        {
+          "text": "Voisin contre voisin",
+          "poster": "img/film-voisin.jpg",
+          "original": "Deck the Halls",
+          "def": "Un père de famille obsédé par Noël voit son quartier bouleversé par un nouveau voisin, décidé à illuminer sa maison jusqu'à la rendre visible depuis l'espace."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "day": 7,
+  "level": "a2b1",
+  "title": "Les chansons de Noël",
+  "vocab": [
+    "le vent",
+    "l'hiver",
+    "le sapin",
+    "la neige",
+    "le chemin",
+    "la branche",
+    "la cloche",
+    "la bougie",
+    "siffler"
+  ],
+  "activities": [
+    {
+      "type": "song",
+      "title": "Écoute et complète",
+      "intro": "Une chanson de Noël très connue en France. Écoute d'abord, puis complète les paroles.",
+      "audio": "audio/vive-le-vent.m4a",
+      "mode": "select",
+      "listenText": "Écoute la chanson. Regarde ces mots : lesquels tu entends ?",
+      "fillText": "Choisis le mot que tu entends.",
+      "lyricsFile": "audio/vive-le-vent.txt",
+      "gaps": [
+        {
+          "word": "sifflant",
+          "options": [
+            "chantant",
+            "glissant"
+          ]
+        },
+        {
+          "word": "sapins",
+          "options": [
+            "lapins",
+            "matins"
+          ]
+        },
+        {
+          "word": "neige",
+          "options": [
+            "beige",
+            "pluie"
+          ]
+        },
+        {
+          "word": "chemin",
+          "options": [
+            "matin",
+            "jardin"
+          ]
+        },
+        {
+          "word": "branches",
+          "options": [
+            "planches",
+            "manches"
+          ]
+        },
+        {
+          "word": "cloches",
+          "options": [
+            "poches",
+            "roches"
+          ]
+        }
+      ]
+    }
+  ]
+}

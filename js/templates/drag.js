@@ -33,6 +33,9 @@ export default function drag(body, act, api) {
     const fill = (z, p) => {
       z.classList.add("filled"); z.disabled = true;
       z.querySelector(".slot").textContent = p.text;
+      // After the match: original title in brackets, poster (optional).
+      if (p.original) z.querySelector(".slot").insertAdjacentHTML("beforeend", ` <span class="orig">(${esc(p.original)})</span>`);
+      if (p.poster) z.querySelector(".slot").insertAdjacentHTML("afterbegin", `<img class="poster" src="${esc(api.asset(p.poster))}" alt="">`);
       z.setAttribute("aria-label", `${p.photo ? "Photo" : p.def || p.target} : ${p.text}`);
       tray.querySelector(`[data-k="${p.k}"]`)?.remove();
       left--;

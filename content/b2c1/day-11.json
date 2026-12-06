@@ -1,0 +1,155 @@
+{
+  "day": 11,
+  "level": "b2c1",
+  "title": "Cadeaux : à chacun ses goûts",
+  "vocab": [
+    "pratique",
+    "original",
+    "personnalisé",
+    "impersonnel",
+    "déplacé",
+    "vexant",
+    "gênant",
+    "attentionné",
+    "risqué",
+    "durable",
+    "touchant"
+  ],
+  "activities": [
+    {
+      "type": "opinions",
+      "title": "Étapes 1–2 · Les situations, mon avis",
+      "intro": "Lis chaque situation et donne ton avis, puis choisis une ou deux raisons. Il n'y a pas de bonne réponse.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Offrir un bon pour un week-end à quelqu'un qui travaille trop."
+        },
+        {
+          "id": "s2",
+          "text": "Offrir un parfum sans connaître les goûts de la personne."
+        },
+        {
+          "id": "s3",
+          "text": "Offrir un abonnement à une revue qui correspond à ses passions."
+        },
+        {
+          "id": "s4",
+          "text": "Offrir un objet recyclé sans le dire."
+        },
+        {
+          "id": "s5",
+          "text": "Offrir un cadeau fait main."
+        },
+        {
+          "id": "s6",
+          "text": "Offrir un abonnement à une salle de sport à quelqu'un."
+        },
+        {
+          "id": "s7",
+          "text": "Offrir un cadeau trop cher à un collègue."
+        },
+        {
+          "id": "s8",
+          "text": "Offrir un livre avec une dédicace."
+        }
+      ],
+      "choices": [
+        {
+          "id": "excellente",
+          "label": "excellente idée"
+        },
+        {
+          "id": "bien",
+          "label": "plutôt bien"
+        },
+        {
+          "id": "discutable",
+          "label": "discutable"
+        },
+        {
+          "id": "eviter",
+          "label": "à éviter"
+        }
+      ],
+      "reasons": [
+        "attentionné",
+        "risqué",
+        "durable",
+        "déplacé",
+        "personnalisé",
+        "vexant",
+        "gênant",
+        "touchant",
+        "pratique",
+        "original",
+        "impersonnel"
+      ],
+      "maxReasons": 2
+    },
+    {
+      "type": "sentence",
+      "title": "Étape 3 · Nuance",
+      "intro": "Construis des phrases nuancées avec les blocs. Attention à la grammaire : certains blocs sont faux.",
+      "box": {
+        "title": "Les mots pour nuancer",
+        "items": [
+          "à mon avis · selon moi · ça dépend de",
+          "alors que · tandis que · même si",
+          "il vaut mieux éviter de · cela peut sembler"
+        ]
+      },
+      "sentences": [
+        {
+          "blocks": [
+            "À mon avis,",
+            "offrir un parfum sans connaître les goûts de la personne",
+            "est risqué,",
+            "alors qu'",
+            "un livre dédicacé",
+            "est plus touchant."
+          ],
+          "extra": [
+            "tandis que",
+            "est risquée,"
+          ]
+        },
+        {
+          "blocks": [
+            "Selon moi,",
+            "il vaut mieux éviter d'",
+            "offrir un cadeau trop cher à un collègue,",
+            "même si",
+            "cela peut sembler",
+            "généreux."
+          ],
+          "extra": [
+            "il vaut mieux éviter de",
+            "généreuse."
+          ]
+        },
+        {
+          "blocks": [
+            "Ça dépend de",
+            "la personne :",
+            "un abonnement à une salle de sport",
+            "peut être",
+            "pratique",
+            "ou vexant."
+          ],
+          "extra": [
+            "Ça dépend du",
+            "vexante."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "title": "Étape 4 · Débat (facultatif)",
+      "optional": true,
+      "intro": "Donne ton opinion en 4 ou 5 phrases. Ta prof lira ta réponse.",
+      "question": "Un cadeau idéal, c'est un cadeau utile ou un cadeau symbolique ?"
+    }
+  ]
+}

@@ -188,6 +188,24 @@ const play = {
       await press(btn(page, i === a.rounds.length - 1 ? "Continuer" : "Consigne suivante"));
     }
   },
+  // Living room: one free placement, then every instruction done with the minimum number, in the first spots of its zone.
+  async salon(page, a) {
+    await press(page.locator('.sal .sticker[data-key="boule"]'));
+    await press(page.locator('.sal-slot[data-slot="mur-0"]'));
+    await expect(page.locator('.sal-slot[data-slot="mur-0"]')).toHaveClass(/full/);
+    await press(btn(page, "Passer aux consignes"));
+    for (const [i, r] of a.rounds.entries()) {
+      const slots = page.locator(r.zones.map(z => `.sal-slot[data-zone="${z}"]`).join(", "));
+      for (let k = 0; k < (r.min || 1); k++) {
+        await press(page.locator(`.sal .sticker[data-key="${r.item}"]`));
+        await press(slots.nth(k));
+        await expect(slots.nth(k)).toHaveClass(/full/);
+      }
+      await press(btn(page, "Vérifier"));
+      await expect(page.locator(".fb").first()).toContainText("Bravo");
+      await press(btn(page, i === a.rounds.length - 1 ? "Continuer" : "Consigne suivante"));
+    }
+  },
   async decor(page, a) {
     for (let r = 0; r < a.rounds.length; r++) {
       for (const q of a.rounds[r].require) {
@@ -284,6 +302,52 @@ const play = {
     await expect(page.locator(".cmp-score")).toHaveText(`${a.cards.length} / ${a.cards.length}`);
     await press(btn(page, "Continuer"));
   },
+  // Song: round 1 listen, round 2 fill every gap (select or type), then the notes.
+  async song(page, a) {
+    await press(btn(page, "Je suis prêt(e) !"));
+    for (const [i, g] of a.gaps.entries()) {
+      if (a.mode === "type") {
+        const inp = page.getByRole("textbox", { name: `Mot ${i + 1}`, exact: true });
+        await inp.fill(i % 2 ? g.word.toUpperCase() : g.word);
+        await inp.press("Enter");
+      } else await page.getByRole("combobox", { name: `Mot ${i + 1}`, exact: true }).selectOption(g.word);
+      await expect(page.locator("#gc")).toHaveText(`${i + 1} / ${a.gaps.length}`);
+    }
+    await expect(page.locator(".song-note")).toHaveCount(a.gaps.filter(g => g.note).length);
+    await press(btn(page, "Continuer"));
+  },
+  async opinions(page, a) {
+    for (const [i, it] of a.items.entries()) {
+      const row = page.locator(`.op-row[data-id="${it.id}"]`);
+      await press(row.locator(".op-c").nth(i % a.choices.length));
+      if (a.reasons) await press(row.locator(".op-r").first());
+    }
+    if (a.top) await expect(page.locator(".op-sum li").first()).toBeVisible();
+    await press(btn(page, a.button || "Continuer"));
+  },
+  async sentence(page, a) {
+    for (const [i, s] of a.sentences.entries()) {
+      await buildIt(page, s.blocks);
+      await press(btn(page, i === a.sentences.length - 1 ? "Continuer" : "Phrase suivante"));
+    }
+  },
+  async pourqui(page, a) {
+    for (const [i, p] of a.profiles.entries()) {
+      const g = a.gifts[i % a.gifts.length];
+      await press(page.locator(`.pq-g[data-g="${g.id}"]`));
+      await expect(page.locator(".pq-note")).not.toBeEmpty();
+      await press(btn(page, "J'offre ce cadeau"));
+      await buildIt(page, [p.who, "j'offre", g.text, "parce que", "c'est", g.adj + "."]);
+      await press(btn(page, i === a.profiles.length - 1 ? "Ma carte de Noël" : "Personne suivante"));
+    }
+    await expect(page.locator(".pq-card li")).toHaveCount(a.profiles.length);
+    await press(btn(page, "Continuer"));
+  },
+  async write(page, a) {
+    await page.locator(".wr-ta").fill("Un cadeau pratique est utile. Mais un cadeau touchant et original, c'est mieux.");
+    await expect(page.locator(".wr-words .chip.on").first()).toBeVisible();
+    await press(btn(page, "J'ai fini"));
+  },
   async highlight(page) {
     const t = page.locator(".w[data-t]");
     const n = await t.count();
@@ -327,6 +391,11 @@ const play = {
   },
 };
 
+async function buildIt(page, blocks) {
+  for (const b of blocks) await press(page.locator(".bld-tray").getByRole("button", { name: b, exact: true }).first());
+  await press(btn(page, "Vérifier"));
+  await expect(page.locator(".bld-line.ok")).toBeVisible();
+}
 async function openDay(page, d) {
   await press(page.locator(`.door[data-day="${d}"]`));
   await expect(page.locator("#modal")).toBeVisible();
@@ -357,7 +426,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}`);
@@ -438,7 +507,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.
@@ -504,8 +573,8 @@ test("day 6 compare: one try per card, mistakes listed, keys → ← ↓ work", 
 });
 
 test("b2c1 day without content says Bientôt", async ({ page }) => {
-  await page.goto(`/?level=b2c1&date=${date(7)}`);
-  await openDay(page, 7);
+  await page.goto(`/?level=b2c1&date=${date(12)}`);
+  await openDay(page, 12);
   await expect(page.locator("#body")).toContainText("Bientôt");
 });
 

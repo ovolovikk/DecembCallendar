@@ -537,3 +537,78 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .cmp-miss{list-style:none; padding:0; margin:10px 0 0; display:flex; flex-direction:column; gap:8px; text-align:left}
 .cmp-miss li{background:#fff; border-radius:12px; padding:10px 12px; border:1.5px solid var(--paper-2)}
 .cmp-miss strong{color:var(--ok); white-space:nowrap}
+
+/* ---------- song (listen and fill) ---------- */
+.song-player{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; position:sticky; top:0; z-index:3; background:var(--paper); padding:6px 0}
+.song-player .btn{min-height:44px; padding:8px 14px}
+.song-player [aria-pressed="true"]{background:#fff6d6; border-color:var(--gold)}
+.song-bar{flex-basis:100%; height:6px; border-radius:3px; background:var(--paper-2); overflow:hidden}
+.song-bar i{display:block; height:100%; width:0; background:var(--gold); transition:width .25s linear}
+.song-k{margin:0 0 8px; font-weight:800}
+.song-words{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.song-text p{margin:0 0 4px; line-height:2.1}
+.song-text .song-gap-line{height:10px}
+.song-sel{font:inherit; font-weight:700; border:2px solid var(--gold); border-radius:8px; padding:2px 4px; background:#fffaf0; max-width:100%}
+.song-sel.bad,.song-in.bad input{border-color:var(--bad); animation:shake .4s}
+.song-in input{font:inherit; font-weight:700; border:0; border-bottom:2px solid var(--gold); background:#fffaf0; padding:0 4px; border-radius:4px 4px 0 0; max-width:60vw}
+.song-in input:focus{outline:2px solid var(--gold-2)}
+.song-in .gap-opts{display:flex; flex-wrap:wrap; gap:6px; padding:4px 0 6px}
+.song-ok{color:var(--ok); font-weight:800; background:#e3f1e8; border-radius:4px; padding:0 4px}
+.song-text.done .song-ok{background:#fff3c4; color:var(--ink)}
+.song-notes{display:flex; flex-direction:column; gap:8px}
+.song-note{background:#fff; border:1.5px solid var(--paper-2); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:2px}
+.song-note strong{color:var(--red); font-family:var(--f-display); font-size:18px}
+.song-note em{color:var(--muted); font-style:normal; font-weight:700}
+
+/* ---------- salon (day 8) ---------- */
+.sal .scene-wrap{width:min(560px, 100%); border-radius:16px; overflow:hidden}
+.sal-slot{
+  position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; padding:0;
+  background:rgba(255,255,255,.18); border:2px dashed rgba(122,75,42,.7); cursor:pointer
+}
+.sal-slot.full{background:transparent; border-color:transparent}
+.sal-scene.picking .sal-slot:not(.full){border-style:solid; border-color:var(--gold); background:rgba(255,226,140,.45); animation:pulse 1.6s ease-in-out infinite}
+.sal-scene.picking .sal-slot.full{border:2px dashed rgba(255,255,255,.8)}
+.sal-slot.over{outline:3px solid var(--gold); outline-offset:2px}
+.sal .sticker{position:relative}
+.sal-n{position:absolute; top:2px; right:4px; font-size:12px; color:var(--red)}
+.zone .poster{display:block; width:64px; height:92px; object-fit:cover; border-radius:6px; margin:0 auto 6px; box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.zone .orig{font-weight:600; color:var(--muted); font-size:13px}
+
+/* ---------- opinions / pour qui / builder / write (day 11) ---------- */
+.op-list{display:flex; flex-direction:column; gap:10px}
+.op-row{background:#fff; border:1.5px solid var(--paper-2); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:8px}
+.op-word{display:flex; align-items:center; gap:10px; background:none; border:0; padding:0; text-align:left; font-weight:800; font-size:16px; min-height:36px}
+.op-word .e{font-size:26px}
+.op-ch{display:grid; grid-template-columns:repeat(auto-fit, minmax(84px, 1fr)); gap:6px}
+.op-c{border:2px solid var(--paper-2); background:var(--paper); border-radius:10px; padding:8px 6px; font-weight:800; font-size:14px; min-height:40px}
+.op-c[aria-pressed="true"]{border-color:var(--gold); background:#fff3c4}
+.op-c.c-adore[aria-pressed="true"],.op-c.c-excellente[aria-pressed="true"]{border-color:var(--ok); background:#e3f1e8; color:var(--ok)}
+.op-c.c-bof[aria-pressed="true"],.op-c.c-eviter[aria-pressed="true"]{border-color:#d9822b; background:#fdeedd; color:#a35a12}
+.op-why{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.op-why .small{width:100%; color:var(--muted)}
+.op-r[aria-pressed="true"]{border-color:var(--gold); background:#fff3c4}
+.op-phrase{margin:0; font-style:italic; color:var(--muted)}
+.op-sum{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.op-sum div{background:#fff; border-radius:12px; padding:10px 12px; border:1.5px solid var(--paper-2)}
+.op-sum h4{margin:0 0 4px}
+.op-sum ol{margin:0; padding-left:20px}
+.pq-who{margin:0; font:700 22px/1.2 var(--f-display); color:var(--red)}
+.pq-gifts{display:flex; flex-wrap:wrap; gap:8px}
+.pq-g.sel{border-color:var(--gold); background:#fff3c4}
+.pq-note{margin:0; min-height:1.5em; font-weight:800; font-size:17px}
+.pq-note.fit-good{color:var(--ok)} .pq-note.fit-ok{color:#9a7a12} .pq-note.fit-risky{color:#c2610c}
+.pq-card{background:#fff; border:3px solid var(--gold); border-radius:18px; padding:16px 18px; box-shadow:0 14px 28px -14px rgba(21,32,60,.5)}
+.pq-card h3{margin:0 0 8px; font-family:var(--f-display); color:var(--red)}
+.pq-card ul{margin:0 0 8px; padding-left:18px}
+.pq-card p{margin:4px 0 0}
+.bld{display:flex; flex-direction:column; gap:10px}
+.bld-line{min-height:56px; background:#fff; border:2px dashed var(--paper-2); border-radius:14px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.bld-line.ok{border-style:solid; border-color:var(--ok); background:#eef8f1}
+.bld-line.bad{animation:shake .4s; border-color:var(--bad)}
+.bld-ph{color:var(--muted); font-size:14px}
+.bld-on{background:#fff6d6; border-color:var(--gold)}
+.wr-q{margin:0; font:700 19px/1.3 var(--f-display)}
+.wr-ta{width:100%; font:inherit; font-size:16px; border:2px solid var(--paper-2); border-radius:12px; padding:10px 12px; resize:vertical}
+.wr-words{display:flex; flex-wrap:wrap; gap:6px}
+.wr-words .chip.on{background:#e3f1e8; border-color:var(--ok); color:var(--ok)}

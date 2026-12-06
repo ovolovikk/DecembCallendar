@@ -1,0 +1,114 @@
+{
+  "day": 7,
+  "level": "b2c1",
+  "title": "Les chansons de Noël",
+  "vocab": [
+    "divin",
+    "jouer d'un instrument",
+    "le hautbois",
+    "résonner",
+    "la musette",
+    "l'avènement",
+    "le prophète",
+    "chantons !"
+  ],
+  "activities": [
+    {
+      "type": "song",
+      "title": "Écoute et complète",
+      "intro": "Un chant de Noël traditionnel français. Écoute d'abord, puis complète les paroles.",
+      "audio": "audio/il-est-ne.m4a",
+      "clip": [
+        0,
+        36.5
+      ],
+      "mode": "type",
+      "listenText": "Écoute le refrain et le premier couplet. Ces mots sont dans la chanson… ou presque. Lesquels tu entends ?",
+      "fillText": "Écris le mot que tu entends (Entrée pour vérifier), ou touche un des mots proposés.",
+      "notesTitle": "Les mots de la chanson",
+      "lyrics": "Il est né le divin Enfant,\nJouez hautbois, résonnez musettes !\nIl est né le divin Enfant,\nChantons tous son avènement !\n\nDepuis plus de quatre mille ans\nNous le promettaient les prophètes,\nDepuis plus de quatre mille ans\nNous attendions cet heureux temps.",
+      "gaps": [
+        {
+          "word": "divin",
+          "options": [
+            "devin",
+            "divan",
+            "voisin"
+          ],
+          "note": "Qui vient de Dieu. Registre solennel : « le divin Enfant » = Jésus.",
+          "ua": "божественний"
+        },
+        {
+          "word": "Jouez",
+          "options": [
+            "Jouer",
+            "Joué",
+            "Jouait"
+          ],
+          "note": "Impératif de jouer : jouer d'un instrument (du hautbois, de la musette).",
+          "ua": "грайте"
+        },
+        {
+          "word": "hautbois",
+          "options": [
+            "au bois",
+            "aux bois",
+            "beau bois"
+          ],
+          "note": "Instrument à vent en bois, au son aigu et nasillard.",
+          "ua": "гобой"
+        },
+        {
+          "word": "résonnez",
+          "options": [
+            "raisonnez",
+            "résonner",
+            "résonné"
+          ],
+          "note": "Impératif de résonner : faire entendre un son fort. Attention : « raisonner » = réfléchir.",
+          "ua": "лунайте, звучіть"
+        },
+        {
+          "word": "musettes",
+          "options": [
+            "mouettes",
+            "musées",
+            "minettes"
+          ],
+          "note": "Petite cornemuse, instrument des bergers et des fêtes populaires.",
+          "ua": "музети (маленькі волинки)"
+        },
+        {
+          "word": "Chantons",
+          "options": [
+            "Chanton",
+            "Chantent",
+            "Chantez"
+          ],
+          "note": "Impératif à la 1re personne du pluriel : « nous » s'encourage à chanter.",
+          "ua": "співаймо"
+        },
+        {
+          "word": "avènement",
+          "options": [
+            "événement",
+            "avancement",
+            "abonnement"
+          ],
+          "note": "Arrivée solennelle, venue d'un personnage important. Mot littéraire.",
+          "ua": "пришестя, прихід"
+        },
+        {
+          "word": "prophètes",
+          "options": [
+            "poètes",
+            "parfaites",
+            "profitent"
+          ],
+          "note": "Personne qui annonce l'avenir au nom de Dieu.",
+          "ua": "пророки"
+        }
+      ]
+    }
+  ]
+}

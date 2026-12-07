@@ -188,15 +188,17 @@ const play = {
       await press(btn(page, i === a.rounds.length - 1 ? "Continuer" : "Consigne suivante"));
     }
   },
-  // Living room: one free placement, then every instruction done with the minimum number, in the first spots of its zone.
+  // Living room: one free placement (unless "free": false), then every instruction done with the exact number, in the first spots of its zone.
   async salon(page, a) {
-    await press(page.locator('.sal .sticker[data-key="boule"]'));
-    await press(page.locator('.sal-slot[data-slot="mur-0"]'));
-    await expect(page.locator('.sal-slot[data-slot="mur-0"]')).toHaveClass(/full/);
-    await press(btn(page, "Passer aux consignes"));
+    if (a.free !== false) {
+      await press(page.locator('.sal .sticker[data-key="boule"]'));
+      await press(page.locator('.sal-slot[data-slot="mur-0"]'));
+      await expect(page.locator('.sal-slot[data-slot="mur-0"]')).toHaveClass(/full/);
+      await press(btn(page, "Passer aux consignes"));
+    }
     for (const [i, r] of a.rounds.entries()) {
       const slots = page.locator(r.zones.map(z => `.sal-slot[data-zone="${z}"]`).join(", "));
-      for (let k = 0; k < (r.min || 1); k++) {
+      for (let k = 0; k < (r.count || 1); k++) {
         await press(page.locator(`.sal .sticker[data-key="${r.item}"]`));
         await press(slots.nth(k));
         await expect(slots.nth(k)).toHaveClass(/full/);

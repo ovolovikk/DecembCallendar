@@ -13,7 +13,6 @@
     "le coussin",
     "la crèche",
     "les rideaux",
-    "la couronne au crochet",
     "la boule de Noël",
     "le cadeau",
     "la photo encadrée",
@@ -24,7 +23,6 @@
       "type": "salon",
       "title": "Décore le salon",
       "intro": "Voici le salon. Touche une décoration en bas, puis une place dans la pièce (ou fais-la glisser). Touche une décoration dans la pièce pour l'enlever.",
-      "freeText": "D'abord, décore le salon comme tu veux ! Touche chaque décoration pour entendre son nom.",
       "stickers": [
         {
           "kind": "nappe",
@@ -63,10 +61,6 @@
           "word": "les rideaux"
         },
         {
-          "kind": "crochet",
-          "word": "la couronne au crochet"
-        },
-        {
           "kind": "boule",
           "word": "la boule de Noël"
         },
@@ -85,55 +79,72 @@
       ],
       "rounds": [
         {
-          "instruction": "Accroche les chaussettes de Noël à la cheminée.",
+          "instruction": "Accroche deux chaussettes de Noël à la cheminée.",
           "item": "chaussettes",
           "zones": [
             "cheminee"
           ],
-          "min": 2
+          "count": 2
         },
         {
-          "instruction": "Mets la couronne sur la porte.",
+          "instruction": "Mets une couronne de Noël sur la porte.",
           "item": "couronne",
           "zones": [
             "porte"
           ],
-          "min": 1
+          "count": 1
         },
         {
-          "instruction": "Pose le plaid sur le canapé.",
+          "instruction": "Pose un plaid sur le canapé.",
           "item": "plaid",
           "zones": [
             "canape"
           ],
-          "min": 1
+          "count": 1
         },
         {
-          "instruction": "Mets les bougies sur la table basse.",
+          "instruction": "Mets une bougie sur la table basse.",
           "item": "bougie",
           "zones": [
             "table"
           ],
-          "min": 2
+          "count": 1
         },
         {
-          "instruction": "Colle les flocons en papier sur la fenêtre.",
+          "instruction": "Colle trois flocons en papier sur la fenêtre.",
           "item": "flocons",
           "zones": [
             "fenetre"
           ],
-          "min": 2
+          "count": 3
         },
         {
-          "instruction": "Mets les cadeaux sous le sapin ou à côté de la cheminée.",
+          "instruction": "Mets deux cadeaux sous le sapin ou à côté de la cheminée.",
           "item": "cadeau",
           "zones": [
             "sapin",
             "cote-cheminee"
           ],
-          "min": 2
+          "count": 2
+        },
+        {
+          "instruction": "Mets une nappe sur la table basse.",
+          "item": "nappe",
+          "zones": [
+            "table"
+          ],
+          "count": 1
+        },
+        {
+          "instruction": "Mets les rideaux à la fenêtre.",
+          "item": "rideaux",
+          "zones": [
+            "fenetre"
+          ],
+          "count": 1
         }
-      ]
+      ],
+      "free": false
     }
   ]
 }

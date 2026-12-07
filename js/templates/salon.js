@@ -1,6 +1,6 @@
 // T23 La maison en fête: decorate the living room freely, then follow the instructions (zone + number checked).
 // Tap a decoration in the tray, then a spot in the room (or drag it there). Tap a decoration in the room to take it off.
-// JSON: stickers [{ kind, word }], rounds [{ instruction, item, zones: [...], min? }]
+// JSON: stickers [{ kind, word }], rounds [{ instruction, item, zones: [...], count? }] — count = exactly that many in those zones (default 1)
 import { el, esc, shuffle, toast, flash } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 import { dnd } from "../lib/dnd.js";
@@ -73,9 +73,9 @@ export default function salonTask(body, act, api) {
     const round = () => act.rounds[ri];
     const count = (r, zones = r.zones) => Object.entries(placed).filter(([id, k]) => k === r.item && zones.includes(slotById(id).zone)).length;
     function wrongMsg(r) {
-      const n = count(r), want = r.min || 1;
-      if (n >= want) return null;
-      if (n) return want === 2 ? "Il en faut au moins deux." : `Il en faut au moins ${want}.`;
+      const n = count(r), want = r.count || 1;
+      if (n === want) return null;
+      if (n) return `Compte bien : il en faut ${want}${n > want ? ", pas plus" : ""}.`;
       if (Object.values(placed).includes(r.item)) return "Regarde bien où tu l'as mis.";
       return "Relis bien la consigne : quelle décoration ?";
     }
@@ -94,7 +94,9 @@ export default function salonTask(body, act, api) {
       if (m) { flash(scene); ck.bad("✗ " + m); } else win(false);
     };
     function solve() {
-      const r = round(), want = r.min || 1;
+      const r = round(), want = r.count || 1;
+      const mine = Object.keys(placed).filter(id => placed[id] === r.item && r.zones.includes(slotById(id).zone));
+      mine.slice(want).forEach(id => delete placed[id]);
       const free = SLOTS.filter(s => r.zones.includes(s.zone) && placed[s.id] !== r.item);
       for (let n = count(r); n < want && free.length; n++) placed[free.shift().id] = r.item;
       draw(); win(true);

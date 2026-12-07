@@ -259,7 +259,8 @@ const checkers = {
       if (!str(r.instruction)) err(f, `${rw}: "instruction" requis`);
       if (!a.stickers.some(s => s.kind === r.item)) err(f, `${rw}: « ${r.item} » n'est pas dans les décorations`);
       if (!arr(r.zones) || r.zones.some(z => !ZONES[z])) err(f, `${rw}: "zones" parmi ${Object.keys(ZONES).join(", ")}`);
-      else if (r.min && r.min > r.zones.reduce((n, z) => n + ZONES[z].slots.length, 0)) err(f, `${rw}: pas assez de places pour "min" = ${r.min}`);
+      else if (r.count && r.count > r.zones.reduce((n, z) => n + ZONES[z].slots.length, 0)) err(f, `${rw}: pas assez de places pour "count" = ${r.count}`);
+      if (r.min) err(f, `${rw}: "min" remplacé par "count" (nombre exact)`);
     });
   },
   sentence(f, a, w) {

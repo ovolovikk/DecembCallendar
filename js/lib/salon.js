@@ -3,7 +3,7 @@ export const VB = [0, 0, 400, 300];
 
 // Slots where a decoration can go, by zone. x, y = centre in scene units.
 export const ZONES = {
-  fenetre: { label: "la fenêtre", slots: [[48, 72], [82, 72], [65, 112]] },
+  fenetre: { label: "la fenêtre", slots: [[48, 68], [82, 68], [48, 108], [82, 108]] },
   porte: { label: "la porte", slots: [[368, 110]] },
   cheminee: { label: "la cheminée", slots: [[184, 136], [215, 136], [246, 136]] },
   mur: { label: "le mur", slots: [[215, 72], [140, 40], [250, 30]] },

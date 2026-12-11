@@ -10,7 +10,8 @@ const BATCH = 40;
 
 // One-off lines for single days (only in that day's reminder):
 // ps = P.S. at the end; head = own title line; body = own text instead of "Відкривай календар",
-// {calendar} = the link, its text is linkText (default "календарі"); noContact drops the "Якщо будуть питання" line.
+// {calendar} = the link, its text is linkText (default "календарі"); noContact drops the "Якщо будуть питання" line;
+// off = no reminder at all that day.
 export const SPECIAL = {
   3: { ps: "P.S. Ти можеш перепроходити минулі дні, щоб отримати більше зірочок ⭐" },
   6: {
@@ -75,6 +76,7 @@ async function pending(env, day, teacherIds) {
 }
 
 export async function sendReminders(env, day, teacherIds) {
+  if (SPECIAL[day]?.off) return { day, off: true };
   const todo = await pending(env, day, teacherIds);
   const infos = {};
   let ok = 0;

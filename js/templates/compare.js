@@ -1,7 +1,9 @@
 // Compare: one statement at a time, three answers. Swipe right / left / down, arrow keys → ← ↓, or the three buttons.
 // One try per card: green or red frame, then the sentence from the text that says it. Summary at the end.
-// JSON: { choices: { right: {id, label}, left: {id, label}, down: {id, label} }, cards: [{ text, answer, explanation }] }
+// JSON: { choices: { right: {id, label}, left: {id, label}, down: {id, label} }, cards: [{ text, answer, explanation, time? }] }
+// With "src" (our video): the video above the cards, and "Revoir ce passage" after each answer that has a "time".
 import { el, esc, richText, shuffle } from "../lib/util.js";
+import { clipBox, videoPanel } from "../lib/clip.js";
 import { say } from "../lib/speech.js";
 
 const DIRS = ["left", "down", "right"];
@@ -30,6 +32,7 @@ export default function compare(body, act, api) {
         <p class="fb" id="cfb" aria-live="polite"></p>
         <div class="row center"><button class="btn gold" type="button" id="cnext" hidden>Suivant</button>${api.teacher ? `<button class="btn ghost" type="button" id="csol">Voir la solution</button>` : ""}</div>
       </div>`;
+    if (act.src) body.querySelector(".cmp-stage").before(videoPanel(api, act));
     const deck = body.querySelector("#deck"), fb = body.querySelector("#cfb"), next = body.querySelector("#cnext");
     const btns = [...body.querySelectorAll(".cmp-b")];
     const sol = body.querySelector("#csol");
@@ -45,6 +48,7 @@ export default function compare(body, act, api) {
       deck.appendChild(card);
       fb.className = "fb"; fb.textContent = "";
       next.hidden = true; btns.forEach(b => { b.disabled = false; b.classList.remove("pick", "right"); });
+      body.querySelector(".cmp-stage .clip")?.remove();
       if (sol) sol.hidden = false;
       bindDrag(card);
     }
@@ -65,6 +69,7 @@ export default function compare(body, act, api) {
       });
       fb.className = "fb " + (ok || shown ? "good" : "bad");
       fb.textContent = (ok ? "✓ Oui ! " : shown ? "" : `✗ Non : ${label(c.answer)}. `) + (c.explanation || "");
+      if (act.src && c.time) fb.after(clipBox(api, act.src, c.time, { label: "▶ Revoir ce passage" }));
       if (sol) sol.hidden = true;
       say(c.text);
       next.textContent = i === cards.length - 1 ? "Voir le résultat" : "Suivant";

@@ -1,6 +1,8 @@
 // Texte à trous: a dialogue with gaps, filled one after another by choosing among options.
 // Lines: [{ "who": "Le client", "text": "… {right|wrong|wrong} …", "hint": "shown after a wrong pick" }]. Optional "box": reference list.
+// Optional "src" + "clip" ("0:07–0:20"): listen to just that passage of our video (Écouter / Plus lent).
 import { el, esc, shuffle, flash } from "../lib/util.js";
+import { clipBox } from "../lib/clip.js";
 import { say } from "../lib/speech.js";
 
 const GAP = /\{([^}]+)\}/g;
@@ -25,6 +27,7 @@ export default function gaps(body, act, api) {
       (act.heading ? `<h3 class="dlg-h">${esc(act.heading)}</h3>` : "") +
       `<div class="counter" id="gc"></div><div class="dlg">${lines.map(l =>
         `<p class="ln">${l.who ? `<b>${esc(l.who)} :</b> ` : ""}${l.html}</p>`).join("")}</div>`;
+    if (act.src && act.clip) body.querySelector(".intro")?.after(clipBox(api, act.src, act.clip, { slow: true }));
     const ck = api.checker(body, { hint: null, onSolution: () => pick(all[cur].answer, true) });
     const opts = el("div", "gap-opts");
     let cur = 0;

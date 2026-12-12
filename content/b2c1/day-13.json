@@ -1,0 +1,125 @@
+{
+  "day": 13,
+  "level": "b2c1",
+  "title": "Les pubs de Noël",
+  "vocab": [
+    "une publicité",
+    "une peluche",
+    "apeuré",
+    "un conte",
+    "solitaire",
+    "un prédateur",
+    "renoncer à",
+    "de ses propres mains",
+    "un lutin",
+    "une caissière",
+    "rassembler",
+    "isolé",
+    "faire un don"
+  ],
+  "activities": [
+    {
+      "type": "order",
+      "title": "Pub A · Dans l'ordre",
+      "intro": "Regarde la première pub. Puis remets les événements dans l'ordre.",
+      "src": "video/intermarche-loup.mp4",
+      "poster": "video/intermarche-loup.jpg",
+      "videoLabel": "La pub : « Conte de Noël » (Intermarché)",
+      "videoTitle": "Conte de Noël, Intermarché",
+      "items": [
+        "Lors du réveillon, un enfant apeuré découvre qu'on vient de lui offrir une peluche en forme de loup.",
+        "Pour le rassurer, un adulte lui raconte un conte.",
+        "Craint de tous, un loup solitaire s'attaque aux autres habitants de la forêt.",
+        "Un hérisson courageux ose lui conseiller de ne plus manger les autres animaux.",
+        "Pour se faire des amis, le loup renonce à sa nature de prédateur et apprend à cuisiner.",
+        "Il se présente au repas de Noël avec un plat de légumes préparé de ses propres mains.",
+        "Les animaux de la forêt l'acceptent et partagent le repas avec lui."
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Pub B · Vrai, faux ou on ne sait pas ?",
+      "intro": "Regarde la publicité, puis réponds. Vrai, faux ou on ne sait pas ? Glisse la carte (→ vrai, ← faux, ↓ on ne sait pas) ou utilise les boutons.",
+      "src": "video/migros-lutins.mp4",
+      "poster": "video/migros-lutins.jpg",
+      "videoLabel": "La pub : les lutins (Migros)",
+      "videoTitle": "Les lutins, Migros",
+      "choices": {
+        "right": {
+          "id": "vrai",
+          "label": "Vrai"
+        },
+        "left": {
+          "id": "faux",
+          "label": "Faux"
+        },
+        "down": {
+          "id": "nsp",
+          "label": "On ne sait pas"
+        }
+      },
+      "cards": [
+        {
+          "text": "Les lutins vivent dans les caisses du supermarché.",
+          "answer": "vrai",
+          "explanation": "On les découvre dans les caisses.",
+          "time": "0:00–0:09"
+        },
+        {
+          "text": "La caissière est effrayée quand elle découvre les lutins.",
+          "answer": "faux",
+          "explanation": "Elle est étonnée, pas effrayée.",
+          "time": "0:03–0:12"
+        },
+        {
+          "text": "La caissière rassemble les lutins dans une même pièce.",
+          "answer": "vrai",
+          "explanation": "Elle les met tous ensemble.",
+          "time": "0:39–1:03"
+        },
+        {
+          "text": "Au début, les lutins se sentent isolés.",
+          "answer": "vrai",
+          "explanation": "Ils sont tristes, chacun dans sa caisse.",
+          "time": "0:15–0:36"
+        },
+        {
+          "text": "Dans la pièce, les lutins discutent et sont joyeux.",
+          "answer": "vrai",
+          "explanation": "Ils ne sont plus seuls.",
+          "time": "0:57–1:10"
+        },
+        {
+          "text": "Les lutins parlent avec la caissière.",
+          "answer": "nsp",
+          "explanation": "La publicité ne le montre pas clairement.",
+          "time": "0:39–1:00"
+        },
+        {
+          "text": "Le but de la publicité est de vendre un produit du supermarché.",
+          "answer": "faux",
+          "explanation": "Le but n'est pas de vendre un produit, mais d'inciter à faire un don.",
+          "time": "1:03–1:15"
+        },
+        {
+          "text": "La caissière travaille dans ce supermarché depuis dix ans.",
+          "answer": "nsp",
+          "explanation": "Aucune information dans la publicité.",
+          "time": "0:00–0:12"
+        },
+        {
+          "text": "Le but de la publicité est de collecter des dons.",
+          "answer": "vrai",
+          "explanation": "Le slogan le dit : « Tous ensemble, faisons un don. »",
+          "time": "1:03–1:12"
+        },
+        {
+          "text": "L'ambiance de la publicité passe de la tristesse à la joie.",
+          "answer": "vrai",
+          "explanation": "Les lutins sont isolés et tristes au début, puis joyeux et réconfortés à la fin.",
+          "time": "0:27–1:10"
+        }
+      ]
+    }
+  ]
+}

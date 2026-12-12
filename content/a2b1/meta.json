@@ -17,7 +17,9 @@
     12,
     17
   ],
-  "preview": [],
+  "preview": [
+    13
+  ],
   "days": {
     "1": {
       "title": "Les mots de la météo en hiver",
@@ -68,7 +70,7 @@
       "emoji": "🧣"
     },
     "13": {
-      "title": "La pub de Noël",
+      "title": "Les pubs de Noël",
       "emoji": "📺"
     },
     "14": {

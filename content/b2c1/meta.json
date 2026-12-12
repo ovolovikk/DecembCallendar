@@ -16,7 +16,9 @@
     11,
     12
   ],
-  "preview": [],
+  "preview": [
+    13
+  ],
   "days": {
     "1": {
       "title": "Un froid de canard",
@@ -65,6 +67,10 @@
     "12": {
       "title": "Les idiomes de l'hiver",
       "emoji": "🧣"
+    },
+    "13": {
+      "title": "Les pubs de Noël",
+      "emoji": "📺"
     }
   }
 }

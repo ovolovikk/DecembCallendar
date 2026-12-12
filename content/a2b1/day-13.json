@@ -1,0 +1,120 @@
+{
+  "day": 13,
+  "level": "a2b1",
+  "title": "Les pubs de Noël",
+  "vocab": [
+    "une pub (une publicité)",
+    "un loup",
+    "un loup en peluche",
+    "avoir peur de",
+    "raconter une histoire",
+    "la forêt",
+    "seul / seule",
+    "un copain",
+    "un hérisson",
+    "cuisiner",
+    "des légumes",
+    "un plat",
+    "le repas de Noël"
+  ],
+  "activities": [
+    {
+      "type": "order",
+      "title": "Étape 1 · Dans l'ordre",
+      "intro": "Regarde la pub. Puis mets les événements dans l'ordre : touche les cartes dans le bon ordre.",
+      "src": "video/intermarche-loup.mp4",
+      "poster": "video/intermarche-loup.jpg",
+      "videoLabel": "La pub : « Conte de Noël » (Intermarché)",
+      "videoTitle": "Conte de Noël, Intermarché",
+      "items": [
+        "Un enfant reçoit un loup en peluche à Noël.",
+        "L'enfant a peur du loup.",
+        "Un adulte raconte une histoire à l'enfant.",
+        "Dans la forêt, le loup mange les autres animaux. Il est seul.",
+        "Le hérisson dit : « Arrête de manger les gens ! »",
+        "Le loup apprend à cuisiner des légumes.",
+        "Le loup arrive au repas de Noël avec un plat de légumes.",
+        "Les animaux acceptent le loup. Il a des amis."
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Étape 2 · Écoute et complète (1)",
+      "intro": "Écoute le passage et complète le dialogue avec les mots de la boîte.",
+      "src": "video/intermarche-loup.mp4",
+      "clip": "0:07–0:20",
+      "box": {
+        "title": "Les mots",
+        "items": [
+          "veux un cadeau",
+          "a peur des loups",
+          "vivait dans la forêt",
+          "n'avait pas de copains"
+        ]
+      },
+      "lines": [
+        {
+          "who": "Papa",
+          "text": "Lulu. Tu {veux un cadeau|a peur des loups|vivait dans la forêt|n'avait pas de copains} ? Mais…",
+          "hint": "Écoute encore."
+        },
+        {
+          "who": "Maman",
+          "text": "Il {a peur des loups|veux un cadeau|vivait dans la forêt|n'avait pas de copains}.",
+          "hint": "Écoute encore."
+        },
+        {
+          "who": "Papa",
+          "text": "Ahhh mais il ne faut pas ! Parce qu'à la base, le premier loup {vivait dans la forêt|veux un cadeau|a peur des loups|n'avait pas de copains} et euh… il {n'avait pas de copains|veux un cadeau|a peur des loups|vivait dans la forêt}.",
+          "hint": "Écoute encore."
+        }
+      ]
+    },
+    {
+      "type": "gaps",
+      "title": "Étape 3 · Écoute et complète (2)",
+      "intro": "Écoute le passage et complète. Attention : un mot de la boîte est en trop !",
+      "src": "video/intermarche-loup.mp4",
+      "clip": "0:27–0:46",
+      "box": {
+        "title": "Les mots",
+        "items": [
+          "Eh ben",
+          "Ah",
+          "quoi",
+          "Bah",
+          "Pff"
+        ]
+      },
+      "lines": [
+        {
+          "who": "Le loup",
+          "text": "{Eh ben|Ah|quoi|Bah|Pff}, sympa.",
+          "hint": "Écoute encore."
+        },
+        {
+          "who": "Le hérisson",
+          "text": "En même temps, si tu ne mangeais pas tout le monde…"
+        },
+        {
+          "who": "Le loup",
+          "text": "J'suis un loup ! Qu'est-ce que tu veux que je mange ?"
+        },
+        {
+          "who": "Le hérisson",
+          "text": "{Ah|Eh ben|quoi|Bah|Pff}, déjà, pas des gens. Des carottes, des champignons, des fruits, des légumes {quoi|Eh ben|Ah|Bah|Pff}.",
+          "hint": "Écoute encore."
+        },
+        {
+          "who": "Le loup",
+          "text": "Ça se chasse comment, les légumes ?"
+        },
+        {
+          "who": "Le hérisson",
+          "text": "{Bah|Eh ben|Ah|quoi|Pff}, laisse tomber…",
+          "hint": "Écoute encore."
+        }
+      ]
+    }
+  ]
+}

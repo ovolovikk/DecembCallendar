@@ -1,8 +1,9 @@
 // Remettre dans l'ordre: tap the cards in order to fill numbered slots, then Vérifier.
 // "items": in the right order; an array entry is a group whose cards may go in any order among themselves.
 // Optional "scale": { "top": "+5 °C", "bottom": "−25 °C" } draws a thermometer beside the slots.
-// Optional "youtube": the video stays available above the task.
+// Optional "youtube" (or our own "src"): the video stays available above the task.
 import { el, esc, shuffle, flash } from "../lib/util.js";
+import { videoPanel } from "../lib/clip.js";
 import { say } from "../lib/speech.js";
 
 export default function order(body, act, api) {
@@ -18,6 +19,7 @@ export default function order(body, act, api) {
     const locked = new Set(), tries = {};
 
     body.innerHTML = api.intro(act.intro) + (act.youtube ? videoBox(act) : "");
+    if (act.src) body.appendChild(videoPanel(api, act));
     const tray = el("div", "tray"); tray.setAttribute("aria-label", "Cartes à placer");
     for (const it of mixed(items)) tray.appendChild(chip(it));
     const list = el("ol", "ord");

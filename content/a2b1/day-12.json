@@ -1,0 +1,157 @@
+{
+  "day": 12,
+  "level": "a2b1",
+  "title": "Les idiomes de l'hiver",
+  "vocab": [
+    "un froid de canard",
+    "un temps de chien",
+    "claquer des dents",
+    "avoir la chair de poule",
+    "Il pleut des cordes",
+    "Noël au balcon, Pâques au tison"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Des expressions pour parler du froid et du mauvais temps. Touche la carte : tu vois l'expression et son sens. Le bouton « UA » donne la traduction.",
+      "cards": [
+        {
+          "image": "🦆❄️",
+          "text": "un froid de canard",
+          "def": "Il fait très, très froid.",
+          "ua": "дуже холодно"
+        },
+        {
+          "image": "🌬️🌧️",
+          "text": "un temps de chien",
+          "def": "Il fait très mauvais.",
+          "ua": "жахлива погода"
+        },
+        {
+          "image": "🥶",
+          "text": "claquer des dents",
+          "def": "On a très froid, les dents font du bruit.",
+          "ua": "цокотіти зубами"
+        },
+        {
+          "image": "🐔💪",
+          "text": "avoir la chair de poule",
+          "def": "On a froid ou peur : la peau est comme celle d'une poule.",
+          "ua": "мурашки по шкірі"
+        },
+        {
+          "image": "🌧️🪢",
+          "text": "Il pleut des cordes",
+          "def": "Il pleut très fort.",
+          "ua": "ллє як з відра"
+        },
+        {
+          "image": "☀️🎄🔥",
+          "text": "Noël au balcon, Pâques au tison",
+          "def": "Si Noël est chaud, Pâques sera froid.",
+          "ua": "якщо на Різдво тепло, на Великдень буде холодно"
+        }
+      ]
+    },
+    {
+      "type": "memory",
+      "title": "Étape 2 · Memory",
+      "intro": "Retourne deux cartes et trouve les paires : une expression et son image.",
+      "count": 6,
+      "pairs": [
+        {
+          "word": "un froid de canard",
+          "image": "🦆❄️"
+        },
+        {
+          "word": "un temps de chien",
+          "image": "🌬️🌧️"
+        },
+        {
+          "word": "claquer des dents",
+          "image": "🥶"
+        },
+        {
+          "word": "avoir la chair de poule",
+          "image": "🐔💪"
+        },
+        {
+          "word": "Il pleut des cordes",
+          "image": "🌧️🪢"
+        },
+        {
+          "word": "Noël au balcon, Pâques au tison",
+          "image": "☀️🎄🔥"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3 · Complète",
+      "intro": "Quelle expression complète la phrase ?",
+      "questions": [
+        {
+          "text": "Prends ton parapluie ! ___",
+          "options": [
+            "Il pleut des cordes.",
+            "Il fait un froid de canard.",
+            "J'ai la chair de poule."
+          ],
+          "answer": "Il pleut des cordes.",
+          "explanation": "« Il pleut des cordes » : Il pleut très fort."
+        },
+        {
+          "text": "J'ai tellement froid que je ___.",
+          "options": [
+            "claque des dents",
+            "fais un temps de chien",
+            "pleus des cordes"
+          ],
+          "answer": "claque des dents",
+          "explanation": "« claquer des dents » : On a très froid, les dents font du bruit."
+        },
+        {
+          "text": "Il fait doux en décembre : ___",
+          "options": [
+            "Noël au balcon, Pâques au tison.",
+            "il pleut des cordes.",
+            "un froid de canard !"
+          ],
+          "answer": "Noël au balcon, Pâques au tison.",
+          "explanation": "« Noël au balcon, Pâques au tison » : Si Noël est chaud, Pâques sera froid."
+        },
+        {
+          "text": "Je reste à la maison : il fait ___.",
+          "options": [
+            "un temps de chien",
+            "un temps de canard",
+            "une chair de poule"
+          ],
+          "answer": "un temps de chien",
+          "explanation": "« un temps de chien » : Il fait très mauvais."
+        },
+        {
+          "text": "Cette musique est très belle, j'ai ___.",
+          "options": [
+            "la chair de poule",
+            "la chair de canard",
+            "un temps de chien"
+          ],
+          "answer": "la chair de poule",
+          "explanation": "« avoir la chair de poule » : On a froid ou peur : la peau est comme celle d'une poule."
+        },
+        {
+          "text": "Dehors, il fait ___ ! Je mets mon bonnet.",
+          "options": [
+            "un froid de canard",
+            "un temps de poule",
+            "des cordes"
+          ],
+          "answer": "un froid de canard",
+          "explanation": "« un froid de canard » : Il fait très, très froid."
+        }
+      ]
+    }
+  ]
+}

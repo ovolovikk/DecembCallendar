@@ -612,3 +612,9 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .wr-ta{width:100%; font:inherit; font-size:16px; border:2px solid var(--paper-2); border-radius:12px; padding:10px 12px; resize:vertical}
 .wr-words{display:flex; flex-wrap:wrap; gap:6px}
 .wr-words .chip.on{background:#e3f1e8; border-color:var(--ok); color:var(--ok)}
+
+/* Idiom cards (flip with def / example / ua) */
+.face.back.rich .p{display:flex; flex-direction:column; gap:6px; padding:0 14px; font-family:var(--f-body); font-size:15px; line-height:1.3}
+.face.back.rich .idiom{font-family:var(--f-display); font-size:clamp(20px, 5vw, 24px); line-height:1.15}
+.face.back.rich .ex{font-style:italic; color:var(--muted)}
+.face.back.rich .ua{color:#1f5fa8; font-weight:600}

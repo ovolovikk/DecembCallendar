@@ -2,18 +2,70 @@
   "level": "b2c1",
   "label": "Niveau B2–C1",
   "year": 2026,
-  "available": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  "available": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "preview": [
+    12
+  ],
   "days": {
-    "1": { "title": "Un froid de canard", "emoji": "🥶" },
-    "2": { "title": "Paré pour le grand froid", "emoji": "🧤" },
-    "3": { "title": "Le marché de Noël", "emoji": "🎪" },
-    "4": { "title": "D'où vient le marché de Noël ?", "emoji": "🏰" },
-    "5": { "title": "Le sapin de Noël", "emoji": "🎄" },
-    "6": { "title": "Saint-Nicolas", "emoji": "🍊" },
-    "7": { "title": "Les chansons de Noël", "emoji": "🎶" },
-    "8": { "title": "La maison en fête", "emoji": "🧶" },
-    "9": { "title": "Les films de Noël", "emoji": "🎬" },
-    "10": { "title": "Faire du ski ou jouer aux cartes ?", "emoji": "⛷️" },
-    "11": { "title": "Cadeaux : à chacun ses goûts", "emoji": "🎁" }
+    "1": {
+      "title": "Un froid de canard",
+      "emoji": "🥶"
+    },
+    "2": {
+      "title": "Paré pour le grand froid",
+      "emoji": "🧤"
+    },
+    "3": {
+      "title": "Le marché de Noël",
+      "emoji": "🎪"
+    },
+    "4": {
+      "title": "D'où vient le marché de Noël ?",
+      "emoji": "🏰"
+    },
+    "5": {
+      "title": "Le sapin de Noël",
+      "emoji": "🎄"
+    },
+    "6": {
+      "title": "Saint-Nicolas",
+      "emoji": "🍊"
+    },
+    "7": {
+      "title": "Les chansons de Noël",
+      "emoji": "🎶"
+    },
+    "8": {
+      "title": "La maison en fête",
+      "emoji": "🧶"
+    },
+    "9": {
+      "title": "Les films de Noël",
+      "emoji": "🎬"
+    },
+    "10": {
+      "title": "Faire du ski ou jouer aux cartes ?",
+      "emoji": "⛷️"
+    },
+    "11": {
+      "title": "Cadeaux : à chacun ses goûts",
+      "emoji": "🎁"
+    },
+    "12": {
+      "title": "Les idiomes de l'hiver",
+      "emoji": "🧣"
+    }
   }
 }

@@ -1,0 +1,244 @@
+{
+  "day": 12,
+  "level": "b2c1",
+  "title": "Les idiomes de l'hiver",
+  "vocab": [
+    "il gèle à pierre fendre",
+    "un vent à décorner les bœufs",
+    "rester de glace",
+    "briser la glace",
+    "l'effet boule de neige",
+    "croire au Père Noël"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Six expressions autour du froid et de l'hiver. Touche la carte pour voir la définition et un exemple. « Traduire » donne la traduction.",
+      "uaLabel": "Traduire",
+      "cards": [
+        {
+          "text": "il gèle à pierre fendre",
+          "def": "il fait un froid extrême",
+          "example": "Ce matin, il gèle à pierre fendre.",
+          "ua": "тріскучий мороз"
+        },
+        {
+          "text": "un vent à décorner les bœufs",
+          "def": "un vent très violent",
+          "example": "Sur la côte, il y avait un vent à décorner les bœufs.",
+          "ua": "шалений вітер, що з ніг збиває"
+        },
+        {
+          "text": "rester de glace",
+          "def": "ne montrer aucune émotion",
+          "example": "Il est resté de glace en apprenant la nouvelle.",
+          "ua": "залишатися незворушним"
+        },
+        {
+          "text": "briser la glace",
+          "def": "détendre l'atmosphère au début d'un échange",
+          "example": "Une blague m'a aidé à briser la glace.",
+          "ua": "розтопити кригу"
+        },
+        {
+          "text": "l'effet boule de neige",
+          "def": "un phénomène qui s'amplifie de plus en plus",
+          "example": "Une petite erreur a eu un effet boule de neige.",
+          "ua": "ефект снігової кулі"
+        },
+        {
+          "text": "croire au Père Noël",
+          "def": "être naïf, croire à quelque chose d'irréaliste",
+          "example": "Il croit au Père Noël s'il pense réussir sans travailler.",
+          "ua": "вірити в казки"
+        }
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 2 · Associe",
+      "intro": "Mets chaque expression sur sa définition : fais-la glisser, ou touche l'expression puis la définition.",
+      "pairs": [
+        {
+          "text": "il gèle à pierre fendre",
+          "def": "il fait un froid extrême"
+        },
+        {
+          "text": "un vent à décorner les bœufs",
+          "def": "un vent très violent"
+        },
+        {
+          "text": "rester de glace",
+          "def": "ne montrer aucune émotion"
+        },
+        {
+          "text": "briser la glace",
+          "def": "détendre l'atmosphère au début d'un échange"
+        },
+        {
+          "text": "l'effet boule de neige",
+          "def": "un phénomène qui s'amplifie de plus en plus"
+        },
+        {
+          "text": "croire au Père Noël",
+          "def": "être naïf, croire à quelque chose d'irréaliste"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3a · Quelle expression ?",
+      "intro": "Quelle expression convient à la situation ?",
+      "questions": [
+        {
+          "text": "Un petit retard, puis des erreurs en série : c'est ___.",
+          "options": [
+            "l'effet boule de neige",
+            "un temps de chien",
+            "briser la glace"
+          ],
+          "answer": "l'effet boule de neige",
+          "explanation": "« l'effet boule de neige » : un phénomène qui s'amplifie de plus en plus."
+        },
+        {
+          "text": "Il espère qu'on va lui offrir une voiture pour rien : il ___ !",
+          "options": [
+            "croit au Père Noël",
+            "reste de glace",
+            "fait un froid de canard"
+          ],
+          "answer": "croit au Père Noël",
+          "explanation": "« croire au Père Noël » : être naïf, croire à quelque chose d'irréaliste."
+        },
+        {
+          "text": "Ce matin, le thermomètre affichait −12 °C : ___.",
+          "options": [
+            "il gèle à pierre fendre",
+            "il fait un temps de chien",
+            "c'est l'effet boule de neige"
+          ],
+          "answer": "il gèle à pierre fendre",
+          "explanation": "« il gèle à pierre fendre » : il fait un froid extrême."
+        },
+        {
+          "text": "Au début de la réunion, il a fait une blague pour ___.",
+          "options": [
+            "briser la glace",
+            "rester de glace",
+            "croire au Père Noël"
+          ],
+          "answer": "briser la glace",
+          "explanation": "« briser la glace » : détendre l'atmosphère au début d'un échange."
+        },
+        {
+          "text": "Malgré la mauvaise nouvelle, elle est ___.",
+          "options": [
+            "restée de glace",
+            "gelée à pierre fendre",
+            "un froid de canard"
+          ],
+          "answer": "restée de glace",
+          "explanation": "« rester de glace » : ne montrer aucune émotion."
+        },
+        {
+          "text": "Sur la plage, on tenait à peine debout : ___.",
+          "options": [
+            "un vent à décorner les bœufs",
+            "un froid de canard",
+            "l'effet boule de neige"
+          ],
+          "answer": "un vent à décorner les bœufs",
+          "explanation": "« un vent à décorner les bœufs » : un vent très violent."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3b · La bonne forme",
+      "intro": "Choisis la forme correcte du verbe.",
+      "questions": [
+        {
+          "text": "Quand j'ai appris la nouvelle, je ___ de glace.",
+          "options": [
+            "suis restée",
+            "restais",
+            "resterais"
+          ],
+          "answer": "suis restée",
+          "explanation": "Passé composé : une réaction à un moment précis, quand j'ai appris la nouvelle."
+        },
+        {
+          "text": "Avant la réunion, il ___ une blague pour briser la glace.",
+          "options": [
+            "a fait",
+            "faisait",
+            "fera"
+          ],
+          "answer": "a fait",
+          "explanation": "Passé composé : une action unique et terminée dans le passé."
+        },
+        {
+          "text": "Hier, il ___ à pierre fendre.",
+          "options": [
+            "gelait",
+            "a gelé",
+            "gèlera"
+          ],
+          "answer": "gelait",
+          "accept": [
+            "a gelé"
+          ],
+          "explanation": "« Il gelait » décrit l'état, le décor d'hier (imparfait). « Il a gelé » est aussi correct : on présente le gel comme un événement.",
+          "acceptNote": "« Il a gelé » présente le gel comme un événement de la journée (passé composé). « Il gelait » est aussi correct : il décrit l'état, le décor."
+        }
+      ]
+    },
+    {
+      "type": "swipe",
+      "title": "Étape 4 · Sens propre ou sens figuré ?",
+      "intro": "Glisse la carte à droite si le sens est figuré, à gauche si le sens est propre (au sens littéral). Tu peux aussi utiliser les boutons.",
+      "labels": {
+        "left": "Sens propre",
+        "right": "Sens figuré"
+      },
+      "cards": [
+        {
+          "text": "Il a brisé la glace du lac avec un bâton.",
+          "answer": false,
+          "explanation": "Il casse vraiment la glace."
+        },
+        {
+          "text": "Elle a brisé la glace en lui posant une question.",
+          "answer": true,
+          "explanation": "Elle rend la conversation plus facile."
+        },
+        {
+          "text": "Il gèle à pierre fendre ce matin.",
+          "answer": false,
+          "explanation": "Il fait vraiment un froid extrême : c'est une description de la météo."
+        },
+        {
+          "text": "Cette tendance fait boule de neige sur les réseaux.",
+          "answer": true,
+          "explanation": "La tendance grandit de plus en plus, comme une boule de neige qui roule."
+        },
+        {
+          "text": "Il a roulé une boule de neige pour faire un bonhomme.",
+          "answer": false,
+          "explanation": "Une vraie boule de neige, pour un vrai bonhomme de neige."
+        },
+        {
+          "text": "Il croit au Père Noël s'il pense gagner sans travailler.",
+          "answer": true,
+          "explanation": "Il est naïf : il croit à quelque chose d'irréaliste."
+        },
+        {
+          "text": "Mon petit frère croit au Père Noël et écrit sa lettre.",
+          "answer": false,
+          "explanation": "Un enfant qui croit vraiment au Père Noël."
+        }
+      ]
+    }
+  ]
+}

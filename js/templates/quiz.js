@@ -1,4 +1,5 @@
 // T5 Quiz: one correct option, hint removes a wrong option, solution after 2 mistakes.
+// Optional per question: "accept" = other options also right (with "acceptNote" shown when one of them is picked).
 import { el, esc, shuffle } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 
@@ -39,19 +40,20 @@ export default function quiz(body, act, api) {
         onSolution: () => finish(true),
       });
       ck.row.append(el("span", "spacer"), nx);
-      const finish = asSolution => {
+      const finish = (asSolution, picked = q.answer) => {
         solved = true;
-        btns.forEach(b => { b.disabled = true; if (b.dataset.o === q.answer) { b.classList.add("good"); b.lastChild.textContent = "✓"; } });
-        ck.good((asSolution ? `Solution : ${q.answer}. ` : "✓ Oui ! ") + (q.explanation || ""));
+        btns.forEach(b => { b.disabled = true; if (b.dataset.o === picked) { b.classList.add("good"); b.lastChild.textContent = "✓"; } });
+        const note = picked !== q.answer && q.acceptNote ? q.acceptNote : q.explanation || "";
+        ck.good((asSolution ? `Solution : ${q.answer}. ` : "✓ Oui ! ") + note);
         ck.lock();
         api.item(!asSolution && ck.wrong === 0, q.cat);
         if (q.time && (act.youtube || act.src)) replay(q.time);
         nx.hidden = false; nx.focus();
-        say(q.answer);
+        say(picked);
       };
       const choose = (b, o) => {
         if (solved) return;
-        if (o === q.answer) { finish(false); return; }
+        if (o === q.answer || (q.accept || []).includes(o)) { finish(false, o); return; }
         b.classList.add("bad"); b.disabled = true; b.lastChild.textContent = "✗";
         ck.bad();
       };

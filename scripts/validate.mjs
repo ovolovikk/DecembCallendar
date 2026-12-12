@@ -71,7 +71,7 @@ const checkers = {
   flip(f, a, w) {
     if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
     a.cards.forEach((c, i) => {
-      if (!(str(c.image) || str(c.photo)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo") et "text" requis`);
+      if (!(str(c.image) || str(c.photo) || str(c.def)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo", ou "def") et "text" requis`);
       if (c.photo) checkPhoto(f, `${w}.cards[${i}]`, c.photo);
     });
   },
@@ -93,6 +93,7 @@ const checkers = {
       else {
         if (!q.options.includes(q.answer)) err(f, `${qw}: la réponse « ${q.answer} » n'est pas dans les options`);
         if (!uniq(q.options)) err(f, `${qw}: options en double`);
+        (q.accept || []).forEach(o => { if (!q.options.includes(o)) err(f, `${qw}: "accept" « ${o} » n'est pas dans les options`); });
       }
       if (q.scene) checkPieces(f, qw + ".scene", q.scene.pieces);
     });
@@ -330,7 +331,7 @@ for (const level of readdirSync(contentDir, { withFileTypes: true }).filter(d =>
   if (!str(meta.label)) err(`${level}/meta.json`, `"label" requis`);
   if (!Number.isInteger(meta.year)) err(`${level}/meta.json`, `"year" requis`);
   const files = readdirSync(dir).filter(n => /^day-\d{2}\.json$/.test(n));
-  for (const d of meta.available || []) {
+  for (const d of [...(meta.available || []), ...(meta.preview || [])]) {
     if (!existsSync(join(dir, `day-${String(d).padStart(2, "0")}.json`))) err(`${level}/meta.json`, `jour ${d} dans "available" mais fichier absent`);
   }
   for (const name of files) {
@@ -342,7 +343,7 @@ for (const level of readdirSync(contentDir, { withFileTypes: true }).filter(d =>
     if (data.day !== num) err(f, `"day" = ${data.day}, attendu ${num}`);
     if (data.level !== level) err(f, `"level" = ${data.level}, attendu ${level}`);
     if (!str(data.title)) err(f, `"title" requis`);
-    if (!(meta.available || []).includes(num)) warn(f, `pas dans meta.available : la case affichera « Bientôt »`);
+    if (!(meta.available || []).includes(num) && !(meta.preview || []).includes(num)) warn(f, `pas dans meta.available : la case affichera « Bientôt »`);
     if (!arr(data.vocab)) err(f, `"vocab" requis (6–10 mots)`);
     else if (data.vocab.length < 6 || data.vocab.length > 10) warn(f, `"vocab" a ${data.vocab.length} mots (conseillé : 6–10)`);
     if (!arr(data.activities)) { err(f, `"activities" vide`); continue; }

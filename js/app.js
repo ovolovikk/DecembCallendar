@@ -16,6 +16,8 @@ const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A
 
 const params = new URLSearchParams(location.search);
 const teacher = params.get("teacher") === "1";
+// Days in meta "preview" open only for the teacher (?teacher=1) or with ?preview=1, students see « Bientôt ».
+const previewOk = teacher || params.get("preview") === "1";
 if (!teacher) adoptCode(params);
 const { level, levelFromLink } = pickLevel();
 
@@ -121,7 +123,7 @@ async function openDay(d) {
   const info = dayInfo(d);
   openModal({ num: d, sub: `Jour ${d} · ${d} décembre`, title: info.title });
   let data = null;
-  if (meta.available.includes(d)) {
+  if (meta.available.includes(d) || (previewOk && (meta.preview || []).includes(d))) {
     try {
       const r = await fetch(`content/${level}/day-${String(d).padStart(2, "0")}.json`, { cache: "no-cache" });
       if (r.ok) data = await r.json();

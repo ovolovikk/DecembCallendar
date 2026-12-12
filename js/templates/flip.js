@@ -1,5 +1,7 @@
 // T15 Cartes à retourner: picture → phrase (or, with "photo", French word → photo),
 // "Je connais / Je ne connais pas", unknown cards come back at the end.
+// Idiom cards: optional "def" (French explanation) and "example" on the back, "ua" shown by a button
+// under the card (label "uaLabel", default "UA"). Without "image" the front shows the text itself.
 import { say } from "../lib/speech.js";
 import { reduced, esc, shuffle } from "../lib/util.js";
 
@@ -16,6 +18,7 @@ export default function flip(body, act, api) {
           <div class="face front"><span class="e" id="fe"></span><span class="hint">Touche pour retourner</span></div>
           <div class="face back" id="fb"><div class="p" id="fp"></div></div>
         </div></button>
+        <button class="link-btn" id="ua" type="button" hidden></button>
         <div class="row center" id="known" hidden>
           <button class="btn ghost" id="no" type="button">Je ne connais pas</button>
           <button class="btn gold" id="yes" type="button">Je connais</button>
@@ -35,11 +38,21 @@ export default function flip(body, act, api) {
         $("#fe").className = "w"; $("#fe").textContent = c.text;
         $("#fb").classList.add("photo");
         $("#fp").innerHTML = `<img src="${esc(api.asset(c.photo))}" alt="${esc(c.text)}">`;
+      } else if (c.def || c.example || c.ua) {
+        if (c.image) { $("#fe").className = "e"; $("#fe").textContent = c.image; }
+        else { $("#fe").className = "w"; $("#fe").textContent = c.text; }
+        $("#fb").classList.remove("photo");
+        $("#fp").innerHTML = `<span class="idiom">${esc(c.text)}</span>` +
+          (c.def ? `<span class="def">${esc(c.def)}</span>` : "") +
+          (c.example ? `<span class="ex">${esc(c.example)}</span>` : "") +
+          (c.ua ? `<span class="ua" hidden>${esc(c.ua)}</span>` : "");
       } else {
         $("#fe").className = "e"; $("#fe").textContent = c.image;
         $("#fb").classList.remove("photo");
         $("#fp").textContent = c.text;
       }
+      $("#fb").classList.toggle("rich", !c.photo && !!(c.def || c.example || c.ua));
+      $("#ua").hidden = true;
       card.setAttribute("aria-label", c.photo ? `${c.text} — retourner la carte` : "Retourner la carte");
       if (c.photo) say(c.text);
       $("#fc").textContent = `${Math.min(seen + 1, cards.length)} / ${cards.length}` + (again ? " · on révise" : "");
@@ -51,13 +64,19 @@ export default function flip(body, act, api) {
       card.classList.add("on"); card.setAttribute("aria-label", text);
       if (!queue[pos].c.photo) say(text);
       $("#known").hidden = false;
+      if (queue[pos].c.ua) { $("#ua").hidden = false; $("#ua").textContent = act.uaLabel || "UA"; }
+    };
+    $("#ua").onclick = () => {
+      const u = $("#fp .ua"); if (!u) return;
+      u.hidden = !u.hidden;
+      $("#ua").textContent = u.hidden ? (act.uaLabel || "UA") : "Masquer";
     };
     const adv = known => {
       const cur = queue[pos];
       if (!cur.again) seen++;
       if (!known && !cur.again) queue.push({ ...cur, again: true });
       card.classList.remove("on");
-      ready = false; $("#known").hidden = true;
+      ready = false; $("#known").hidden = true; $("#ua").hidden = true;
       pos++; setTimeout(show, reduced ? 0 : 280);
     };
     $("#yes").onclick = () => adv(true);

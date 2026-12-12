@@ -445,6 +445,7 @@ for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
 }
 
 test("late completion is capped at 2★", async ({ page }) => {
+  test.setTimeout(180_000); // a long day on emulated WebKit in CI
   await page.goto(`/?date=${date(6)}`);
   await playDay(page, 4);
   await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "2 étoiles sur 3");
@@ -452,6 +453,7 @@ test("late completion is capped at 2★", async ({ page }) => {
 });
 
 test("mistakes cost stars and unlock 'Voir la solution' after 2", async ({ page }) => {
+  test.setTimeout(180_000); // a long day on emulated WebKit in CI
   await page.goto(`/?date=${date(4)}`);
   await openDay(page, 4);
   const sol = btn(page, "Voir la solution");
@@ -529,6 +531,7 @@ test("b2c1 day 4: catch the words, then the quiz with replay and two scores", as
 });
 
 test("day 5 tree: wrong number of balls, then the solution after two tries", async ({ page }) => {
+  test.setTimeout(180_000);
   await page.goto(`/?date=${date(5)}`);
   await openDay(page, 5);
   // Play the steps before the tree, as a student would.

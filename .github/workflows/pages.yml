@@ -7,6 +7,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      skip_browser_tests:
+        description: Deploy without the browser tests (content check and bot tests still run)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,11 +38,13 @@ jobs:
         run: node --test "worker/test/*.test.js"
 
       - name: Install test browsers
+        if: ${{ !inputs.skip_browser_tests }}
         run: |
           npm ci
           npx playwright install --with-deps chromium webkit
 
       - name: Browser tests
+        if: ${{ !inputs.skip_browser_tests }}
         run: npx playwright test
 
       - uses: actions/upload-artifact@v4

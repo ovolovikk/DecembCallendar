@@ -18,8 +18,8 @@ EVENING_DAYS = "4"
 
 # Daily reminder: 10:00 Kyiv (08:00 UTC in winter), 1–24 December; later runs pick up the rest.
 [triggers]
-# UTC: 8:xx = 10:00 Kyiv, 16:xx = 18:00 Kyiv (December is UTC+2). Each day sends at one of them, see EVENING_DAYS.
-crons = ["0,10,20,30,40,50 8,16 1-24 12 *"]
+# UTC: 8:xx = 10:00 Kyiv, 14:xx = 16:00, 16:xx = 18:00 (December is UTC+2). Each day sends at one of them, see EVENING_DAYS and SPECIAL[day].hour.
+crons = ["0,10,20,30,40,50 8,14,16 1-24 12 *"]
 
 [[d1_databases]]
 binding = "DB"

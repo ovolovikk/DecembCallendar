@@ -11,7 +11,7 @@ const BATCH = 40;
 // One-off lines for single days (only in that day's reminder):
 // ps = P.S. at the end; head = own title line; body = own text instead of "Відкривай календар",
 // {calendar} = the link, its text is linkText (default "календарі"); noContact drops the "Якщо будуть питання" line;
-// off = no reminder at all that day.
+// off = no reminder at all that day; hour = send at that Kyiv hour (10, 16 or 18, see the cron) instead.
 export const SPECIAL = {
   3: { ps: "P.S. Ти можеш перепроходити минулі дні, щоб отримати більше зірочок ⭐" },
   6: {
@@ -27,6 +27,14 @@ export const SPECIAL = {
     linkText: "скриньці",
     noContact: true,
     ps: "P.S. А ще ти можеш подарувати своїм рідним сертифікат на урок з французької 🇫🇷 Пиши @missvolovik ❤️",
+  },
+  12: {
+    hour: 16, // the day went live in the afternoon
+    head: "Jour 12 : Les idiomes de l'hiver",
+    body: "Сподіваюся, що ви класно виспалися в цю суботу, і вже готові відкривати нову {calendar} ! 🤭\n\n" +
+      "А я тим часом перевіряю ваші відповіді про подарунки, скоро повернуся із фідбеком ❤️\n\n" +
+      "Нагадую, що попередні дні можна також пройти або перепройти 🤫",
+    linkText: "комірочку",
   },
 };
 

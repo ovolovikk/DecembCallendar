@@ -2,7 +2,7 @@
 import { validateResult, CODE_RE, LEVELS } from "./validate.js";
 import { saveResult, userByCode, setLevel, levelOf, progressOf } from "./db.js";
 import { handleUpdate, notifyLetters, nameOf, tg, teachers, STUDENT_COMMANDS } from "./bot.js";
-import { adventDay, sendReminders, sendTestReminder } from "./remind.js";
+import { adventDay, sendReminders, sendTestReminder, SPECIAL } from "./remind.js";
 import { rosterLevel } from "./roster.js";
 
 const MAX_BODY = 32 * 1024;
@@ -102,14 +102,15 @@ export default {
   },
 
   // Cron (wrangler.toml): daily reminders to students, 1–24 December at 10:00 Kyiv time,
-  // or at 18:00 on the days listed in EVENING_DAYS (the cron runs at both hours, each day uses one).
+  // or at 18:00 on the days listed in EVENING_DAYS, or at SPECIAL[day].hour (the cron runs at 10, 16 and 18).
   async scheduled(event, env, ctx) {
     const now = new Date(event.scheduledTime);
     const day = adventDay(now, env.TIMEZONE);
     if (!day) return;
     const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: env.TIMEZONE || "Europe/Kyiv", hour: "numeric", hourCycle: "h23" }).format(now));
     const evening = String(env.EVENING_DAYS || "").split(",").map(s => s.trim()).includes(String(day));
-    if ((hour >= 15) !== evening) return;
+    const at = SPECIAL[day]?.hour;
+    if (at != null ? hour !== at : evening ? hour < 17 : hour >= 15) return;
     ctx.waitUntil(teachers(env).then(t => sendReminders(env, day, t)).then(r => console.log("reminders", JSON.stringify(r))));
   },
 };

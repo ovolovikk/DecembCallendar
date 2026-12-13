@@ -1,4 +1,5 @@
 // T19 Tri: put cards into 2–4 baskets. feedback "instant" (each card) or "end" (Vérifier at the end).
+// Optional per item "note": one sentence shown when the card lands in the right basket (instant mode).
 import { el, esc, shuffle, flash } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 import { dnd } from "../lib/dnd.js";
@@ -68,7 +69,7 @@ export default function sort(body, act, api) {
         const it = items[+item.dataset.k];
         if (instant) {
           if (z.dataset.b === it.basket) {
-            addTo(it, it.basket, false); say(it.text); api.item(!tries[it.k]); ck.good("✓ Oui !");
+            addTo(it, it.basket, false); say(it.text); api.item(!tries[it.k]); ck.good("✓ Oui !" + (it.note ? " " + it.note : ""));
             if (!tray.children.length) finish(false);
           } else {
             tries[it.k] = 1; flash(z, "bad"); flash(item); ck.bad();

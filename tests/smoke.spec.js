@@ -345,6 +345,20 @@ const play = {
     await expect(page.locator(".pq-card li")).toHaveCount(a.profiles.length);
     await press(btn(page, "Continuer"));
   },
+  // Sudoku: one wrong symbol checked, then every empty cell filled from the solution.
+  async sudoku(page, a) {
+    const empty = [];
+    a.grid.forEach((r, i) => [...r].forEach((ch, j) => { if (!/\d/.test(ch)) empty.push([i, j]); }));
+    const sym = n => page.locator(`.sdk-s[data-n="${n}"]`);
+    const cell = ([r, c]) => page.locator(`.sdk-c[data-r="${r}"][data-c="${c}"]`);
+    const [r0, c0] = empty[0], right = Number(a.solution[r0][c0]);
+    await press(cell(empty[0])); await press(sym(right === 1 ? 2 : 1));
+    await press(btn(page, "Vérifier"));
+    await expect(cell(empty[0])).toHaveClass(/bad/);
+    for (const [r, c] of empty) { await press(cell([r, c])); await press(sym(Number(a.solution[r][c]))); }
+    await expect(page.locator(".fb").first()).toContainText("Bravo");
+    await press(btn(page, "Continuer"));
+  },
   async write(page, a) {
     await page.locator(".wr-ta").fill("Un cadeau pratique est utile. Mais un cadeau touchant et original, c'est mieux.");
     await expect(page.locator(".wr-words .chip.on").first()).toBeVisible();
@@ -372,7 +386,8 @@ const play = {
     await press(btn(page, "Continuer"));
   },
   async read(page, a) {
-    await expect(page.locator(".read-text strong").first()).toBeVisible();
+    await expect(page.locator(a.words ? ".read-text .wd" : ".read-text strong").first()).toBeVisible();
+    if (a.words) await expect(page.locator(".read-text .wd")).toHaveCount(a.words.length);
     await press(btn(page, a.button || "J'ai lu le texte"));
   },
   async order(page, a) {
@@ -428,7 +443,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -511,7 +526,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.

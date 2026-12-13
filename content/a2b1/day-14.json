@@ -1,0 +1,226 @@
+{
+  "day": 14,
+  "level": "a2b1",
+  "title": "Les vacances sans écran",
+  "vocab": [
+    "faire un puzzle",
+    "faire un sudoku",
+    "faire des mots croisés",
+    "colorier",
+    "faire du tricot",
+    "jouer à un jeu de société",
+    "jouer aux cartes",
+    "lire un livre",
+    "faire de l'origami",
+    "dessiner",
+    "faire un gâteau",
+    "écrire une carte postale"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre les idées",
+      "intro": "Pendant les vacances, on peut s'amuser sans écran. Découvre des idées ! Touche la carte pour voir l'explication.",
+      "uaOpen": true,
+      "cards": [
+        {
+          "img": "img/hobby-puzzle.jpg",
+          "text": "faire un puzzle",
+          "def": "On assemble beaucoup de petits morceaux.",
+          "ua": "складати пазл"
+        },
+        {
+          "img": "img/hobby-sudoku.jpg",
+          "text": "faire un sudoku",
+          "def": "On met des chiffres dans une grille.",
+          "ua": "розв'язувати судоку"
+        },
+        {
+          "img": "img/hobby-mots-croises.jpg",
+          "text": "faire des mots croisés",
+          "def": "On écrit des mots dans une grille avec des définitions.",
+          "ua": "розгадувати сканворд"
+        },
+        {
+          "img": "img/hobby-colorier.jpg",
+          "text": "colorier",
+          "def": "On met des couleurs sur un dessin.",
+          "ua": "розфарбовувати"
+        },
+        {
+          "img": "img/hobby-tricot.jpg",
+          "text": "faire du tricot",
+          "def": "On fait un pull ou une écharpe avec de la laine.",
+          "ua": "в'язати"
+        },
+        {
+          "img": "img/hobby-jeu-societe.jpg",
+          "text": "jouer à un jeu de société",
+          "def": "On joue à plusieurs autour d'une table.",
+          "ua": "грати в настільну гру"
+        },
+        {
+          "img": "img/hobby-cartes.jpg",
+          "text": "jouer aux cartes",
+          "def": "On joue avec des cartes.",
+          "ua": "грати в карти"
+        },
+        {
+          "img": "img/hobby-livre.jpg",
+          "text": "lire un livre",
+          "def": "On lit une histoire.",
+          "ua": "читати книгу"
+        },
+        {
+          "img": "img/hobby-origami.jpg",
+          "text": "faire de l'origami",
+          "def": "On plie du papier pour faire un animal ou une étoile.",
+          "ua": "складати орігамі"
+        },
+        {
+          "img": "img/hobby-dessiner.jpg",
+          "text": "dessiner",
+          "def": "On fait un dessin avec un crayon.",
+          "ua": "малювати"
+        },
+        {
+          "img": "img/hobby-gateau.jpg",
+          "text": "faire un gâteau",
+          "def": "On prépare un dessert dans la cuisine.",
+          "ua": "пекти торт"
+        },
+        {
+          "img": "img/hobby-carte-postale.jpg",
+          "text": "écrire une carte postale",
+          "def": "On écrit un petit message à un ami.",
+          "ua": "писати листівку"
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "title": "Étape 2 · Faire, jouer ou autre ?",
+      "intro": "Range chaque mot : on dit « faire », « jouer à » ou un autre verbe ? Fais glisser la carte, ou touche-la puis touche la bonne colonne.",
+      "feedback": "instant",
+      "baskets": [
+        {
+          "id": "faire",
+          "label": "faire",
+          "emoji": "🛠️"
+        },
+        {
+          "id": "jouer",
+          "label": "jouer à",
+          "emoji": "🎲"
+        },
+        {
+          "id": "autre",
+          "label": "autre verbe",
+          "emoji": "✏️"
+        }
+      ],
+      "items": [
+        {
+          "text": "un puzzle",
+          "basket": "faire",
+          "note": "On dit « faire un puzzle »."
+        },
+        {
+          "text": "un sudoku",
+          "basket": "faire",
+          "note": "On dit « faire un sudoku »."
+        },
+        {
+          "text": "des mots croisés",
+          "basket": "faire",
+          "note": "On dit « faire des mots croisés »."
+        },
+        {
+          "text": "du tricot",
+          "basket": "faire",
+          "note": "On dit « faire du tricot »."
+        },
+        {
+          "text": "de l'origami",
+          "basket": "faire",
+          "note": "On dit « faire de l'origami »."
+        },
+        {
+          "text": "un gâteau",
+          "basket": "faire",
+          "note": "On dit « faire un gâteau »."
+        },
+        {
+          "text": "un jeu de société",
+          "basket": "jouer",
+          "note": "On dit « jouer à un jeu de société »."
+        },
+        {
+          "text": "aux cartes",
+          "basket": "jouer",
+          "note": "On dit « jouer aux cartes »."
+        },
+        {
+          "text": "un livre",
+          "basket": "autre",
+          "note": "Un livre, on le lit : « lire un livre »."
+        },
+        {
+          "text": "un dessin",
+          "basket": "autre",
+          "note": "On dit « dessiner » ou « faire un dessin » ; ici : dessiner."
+        },
+        {
+          "text": "un coloriage",
+          "basket": "autre",
+          "note": "Un coloriage, on le colorie : « colorier »."
+        },
+        {
+          "text": "une carte postale",
+          "basket": "autre",
+          "note": "Une carte postale, on l'écrit : « écrire une carte postale »."
+        }
+      ]
+    },
+    {
+      "type": "sudoku",
+      "title": "Étape 3 · Le sudoku de Noël",
+      "intro": "Joue ! Touche une case vide, puis un symbole (ou fais glisser le symbole sur la case).",
+      "rule": "Chaque ligne, chaque colonne et chaque carré contiennent les quatre symboles.",
+      "grid": [
+        "12_4",
+        "_41_",
+        "_14_",
+        "4__1"
+      ],
+      "solution": [
+        "1234",
+        "3412",
+        "2143",
+        "4321"
+      ],
+      "symbols": [
+        {
+          "n": 1,
+          "emoji": "⭐",
+          "label": "l'étoile"
+        },
+        {
+          "n": 2,
+          "emoji": "🎄",
+          "label": "le sapin"
+        },
+        {
+          "n": 3,
+          "emoji": "🎁",
+          "label": "le cadeau"
+        },
+        {
+          "n": 4,
+          "icon": "boule",
+          "label": "la boule"
+        }
+      ]
+    }
+  ]
+}

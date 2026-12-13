@@ -17,7 +17,9 @@
     12,
     13
   ],
-  "preview": [],
+  "preview": [
+    14
+  ],
   "days": {
     "1": {
       "title": "Un froid de canard",
@@ -70,6 +72,10 @@
     "13": {
       "title": "Les pubs de Noël",
       "emoji": "📺"
+    },
+    "14": {
+      "title": "Les vacances sans écran",
+      "emoji": "🧩"
     }
   }
 }

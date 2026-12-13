@@ -1,7 +1,8 @@
 // T15 Cartes à retourner: picture → phrase (or, with "photo", French word → photo),
 // "Je connais / Je ne connais pas", unknown cards come back at the end.
 // Idiom cards: optional "def" (French explanation) and "example" on the back, "ua" shown by a button
-// under the card (label "uaLabel", default "UA"). Without "image" the front shows the text itself.
+// under the card (label "uaLabel", default "UA"; "uaOpen": shown from the start). Without "image" the front shows
+// the text itself; "img" (a photo file) puts the photo and the text on the front.
 import { say } from "../lib/speech.js";
 import { reduced, esc, shuffle } from "../lib/util.js";
 
@@ -9,7 +10,7 @@ export default function flip(body, act, api) {
   return new Promise(done => {
     const cards = act.shuffle === false ? act.cards : shuffle(act.cards);
     const queue = cards.map(c => ({ c, again: false }));
-    cards.forEach(c => { if (c.photo) new Image().src = api.asset(c.photo); });
+    cards.forEach(c => { if (c.photo || c.img) new Image().src = api.asset(c.photo || c.img); });
     let pos = 0, seen = 0, ready = true;
     body.innerHTML = api.intro(act.intro) + `
       <div class="flip-stage">
@@ -39,13 +40,14 @@ export default function flip(body, act, api) {
         $("#fb").classList.add("photo");
         $("#fp").innerHTML = `<img src="${esc(api.asset(c.photo))}" alt="${esc(c.text)}">`;
       } else if (c.def || c.example || c.ua) {
-        if (c.image) { $("#fe").className = "e"; $("#fe").textContent = c.image; }
+        if (c.img) { $("#fe").className = "pic"; $("#fe").innerHTML = `<img src="${esc(api.asset(c.img))}" alt=""><b>${esc(c.text)}</b>`; }
+        else if (c.image) { $("#fe").className = "e"; $("#fe").textContent = c.image; }
         else { $("#fe").className = "w"; $("#fe").textContent = c.text; }
         $("#fb").classList.remove("photo");
         $("#fp").innerHTML = `<span class="idiom">${esc(c.text)}</span>` +
           (c.def ? `<span class="def">${esc(c.def)}</span>` : "") +
           (c.example ? `<span class="ex">${esc(c.example)}</span>` : "") +
-          (c.ua ? `<span class="ua" hidden>${esc(c.ua)}</span>` : "");
+          (c.ua ? `<span class="ua"${act.uaOpen ? "" : " hidden"}>${esc(c.ua)}</span>` : "");
       } else {
         $("#fe").className = "e"; $("#fe").textContent = c.image;
         $("#fb").classList.remove("photo");
@@ -64,7 +66,7 @@ export default function flip(body, act, api) {
       card.classList.add("on"); card.setAttribute("aria-label", text);
       if (!queue[pos].c.photo) say(text);
       $("#known").hidden = false;
-      if (queue[pos].c.ua) { $("#ua").hidden = false; $("#ua").textContent = act.uaLabel || "UA"; }
+      if (queue[pos].c.ua) { $("#ua").hidden = false; $("#ua").textContent = $("#fp .ua")?.hidden === false ? "Masquer" : act.uaLabel || "UA"; }
     };
     $("#ua").onclick = () => {
       const u = $("#fp .ua"); if (!u) return;

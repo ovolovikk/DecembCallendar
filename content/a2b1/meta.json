@@ -18,7 +18,9 @@
     13,
     17
   ],
-  "preview": [],
+  "preview": [
+    14
+  ],
   "days": {
     "1": {
       "title": "Les mots de la météo en hiver",
@@ -73,8 +75,8 @@
       "emoji": "📺"
     },
     "14": {
-      "title": "Noël dans le monde",
-      "emoji": "🌍"
+      "title": "Les vacances sans écran",
+      "emoji": "🧩"
     },
     "15": {
       "title": "L'ambiance et les émotions",

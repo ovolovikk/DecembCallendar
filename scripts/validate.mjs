@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -71,8 +71,9 @@ const checkers = {
   flip(f, a, w) {
     if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
     a.cards.forEach((c, i) => {
-      if (!(str(c.image) || str(c.photo) || str(c.def)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo", ou "def") et "text" requis`);
+      if (!(str(c.image) || str(c.photo) || str(c.img) || str(c.def)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo", ou "def") et "text" requis`);
       if (c.photo) checkPhoto(f, `${w}.cards[${i}]`, c.photo);
+      if (c.img) checkPhoto(f, `${w}.cards[${i}]`, c.img);
     });
   },
   memory(f, a, w) {
@@ -283,6 +284,18 @@ const checkers = {
     });
   },
   write(f, a, w) { if (!str(a.question)) err(f, `${w}: "question" requis`); },
+  sudoku(f, a, w) {
+    const n = a.solution?.length;
+    if (!arr(a.solution) || !arr(a.grid) || a.grid.length !== n) return err(f, `${w}: "grid" et "solution" de même taille requis`);
+    const want = [...Array(n)].map((_, i) => String(i + 1)).join("");
+    const sorted = s => [...s].sort().join("");
+    const rows = a.solution, cols = rows.map((_, c) => rows.map(r => r[c]).join(""));
+    const b = Math.sqrt(n), boxes = [];
+    for (let i = 0; i < n; i++) { let s = ""; for (let k = 0; k < n; k++) s += rows[Math.floor(i / b) * b + Math.floor(k / b)][(i % b) * b + (k % b)]; boxes.push(s); }
+    if (![...rows, ...cols, ...boxes].every(s => sorted(s) === want)) err(f, `${w}: "solution" n'est pas un sudoku valide`);
+    a.grid.forEach((r, i) => [...r].forEach((ch, j) => { if (/\d/.test(ch) && ch !== rows[i][j]) err(f, `${w}: case ${i + 1},${j + 1} ≠ solution`); }));
+    if (!arr(a.symbols) || a.symbols.length !== n) err(f, `${w}: ${n} "symbols" requis`);
+  },
   highlight(f, a, w) {
     if (!str(a.text)) return err(f, `${w}: "text" requis`);
     const n = (a.text.match(/\[[^\]]+\]/g) || []).length;

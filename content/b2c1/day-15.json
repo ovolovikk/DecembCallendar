@@ -1,0 +1,282 @@
+{
+  "day": 15,
+  "level": "b2c1",
+  "title": "L'ambiance de Noël",
+  "vocab": [
+    "l'effervescence",
+    "scintiller",
+    "la nostalgie",
+    "la pression",
+    "la mélancolie",
+    "l'émerveillement",
+    "dissiper",
+    "chaleureux",
+    "nostalgique",
+    "rétro",
+    "intimiste",
+    "paisible",
+    "féerique",
+    "festif",
+    "joyeux",
+    "décalé",
+    "cocasse",
+    "déjanté",
+    "kitsch",
+    "insolite",
+    "embarrassant",
+    "chaotique",
+    "paniqué",
+    "tendu",
+    "mélancolique"
+  ],
+  "activities": [
+    {
+      "type": "read",
+      "title": "Étape 1 · Lis et découvre",
+      "intro": "Qu'évoque Noël pour toi ? Affine tes mots. Lis le texte et touche les mots en couleur.",
+      "heading": "L'ambiance de Noël",
+      "translate": "Traduire",
+      "text": "À l'approche de Noël, une **effervescence** gagne les villes. Les rues **scintillent**, l'air sent la cannelle et les marrons grillés. Chez certains, cette période réveille la **nostalgie** de l'enfance ; chez d'autres, elle provoque un sentiment de **pression**, voire de **mélancolie**, lorsque des proches sont absents. Pourtant, l'**émerveillement** des enfants suffit souvent à **dissiper** la fatigue des préparatifs.",
+      "words": [
+        {
+          "word": "une effervescence",
+          "key": "effervescence",
+          "def": "= une agitation joyeuse",
+          "ua": "пожвавлення, святковий гамір",
+          "example": "Une effervescence règne dans les magasins."
+        },
+        {
+          "word": "scintiller",
+          "key": "scintillent",
+          "def": "= briller par petites lumières",
+          "ua": "виблискувати, мерехтіти",
+          "example": "Les guirlandes scintillent."
+        },
+        {
+          "word": "la nostalgie",
+          "key": "nostalgie",
+          "def": "= un regret tendre du passé",
+          "ua": "ностальгія",
+          "example": "Il ressent de la nostalgie."
+        },
+        {
+          "word": "la pression",
+          "key": "pression",
+          "def": "= une tension liée à une obligation",
+          "ua": "тиск, напруга",
+          "example": "Elle sent la pression des préparatifs."
+        },
+        {
+          "word": "la mélancolie",
+          "key": "mélancolie",
+          "def": "= une tristesse douce",
+          "ua": "меланхолія",
+          "example": "Une pointe de mélancolie l'envahit."
+        },
+        {
+          "word": "l'émerveillement",
+          "key": "émerveillement",
+          "def": "= une grande admiration pleine de joie",
+          "ua": "захват, зачарування",
+          "example": "Les enfants regardent le sapin avec émerveillement."
+        },
+        {
+          "word": "dissiper",
+          "key": "dissiper",
+          "def": "= faire disparaître",
+          "ua": "розвіювати",
+          "example": "Un sourire dissipe l'inquiétude."
+        }
+      ]
+    },
+    {
+      "type": "ambiance",
+      "mode": "album",
+      "title": "Étape 2 · Quelle ambiance ?",
+      "intro": "Regarde la photo. Touche un mot pour le découvrir, puis ajoute-le à la photo (ou fais-le glisser). De 2 à 6 mots par photo : il n'y a pas de mauvaise réponse !",
+      "question": "Quelle atmosphère de Noël ressens-tu sur cette photo ?",
+      "min": 2,
+      "max": 6,
+      "photos": [
+        {
+          "img": "img/ambiance-1.jpg",
+          "alt": "Un salon des années 70 : un sapin lumineux, une vieille télé qui passe un dessin animé de Noël, des biscuits sur la table."
+        },
+        {
+          "img": "img/ambiance-2.jpg",
+          "alt": "Une fête de Noël au bureau : des collègues avec des bonnets de Noël devant un sapin fait de cartons."
+        },
+        {
+          "img": "img/ambiance-3.jpg",
+          "alt": "Un sapin prend feu pendant une fête de famille, les invités âgés crient et rient."
+        },
+        {
+          "img": "img/ambiance-4.jpg",
+          "alt": "Un chat blanc avec des lunettes de soleil, une chaîne en or et un bonnet de Noël, devant la neige."
+        }
+      ],
+      "words": [
+        {
+          "fr": "chaleureux",
+          "fem": "chaleureuse",
+          "ua": "теплий, привітний",
+          "forAtmosphere": true,
+          "example": "Une soirée chaleureuse au coin du feu."
+        },
+        {
+          "fr": "nostalgique",
+          "fem": "nostalgique",
+          "ua": "ностальгійний",
+          "forAtmosphere": true,
+          "example": "Une chanson nostalgique de mon enfance."
+        },
+        {
+          "fr": "rétro",
+          "fem": "rétro",
+          "ua": "ретро",
+          "forAtmosphere": true,
+          "example": "Une décoration rétro, comme chez mes grands-parents."
+        },
+        {
+          "fr": "intimiste",
+          "fem": "intimiste",
+          "ua": "камерний, домашній",
+          "forAtmosphere": true,
+          "example": "Un dîner intimiste, à deux."
+        },
+        {
+          "fr": "paisible",
+          "fem": "paisible",
+          "ua": "спокійний",
+          "forAtmosphere": true,
+          "example": "Une soirée paisible sous la neige."
+        },
+        {
+          "fr": "féerique",
+          "fem": "féerique",
+          "ua": "казковий",
+          "forAtmosphere": true,
+          "example": "Une ville féerique avec mille lumières."
+        },
+        {
+          "fr": "festif",
+          "fem": "festive",
+          "ua": "святковий",
+          "forAtmosphere": true,
+          "example": "Une ambiance festive au bureau."
+        },
+        {
+          "fr": "joyeux",
+          "fem": "joyeuse",
+          "ua": "радісний",
+          "forAtmosphere": true,
+          "example": "Une fête joyeuse avec toute la famille."
+        },
+        {
+          "fr": "décalé",
+          "fem": "décalée",
+          "ua": "нестандартний",
+          "forAtmosphere": true,
+          "example": "Une fête décalée, pleine de second degré."
+        },
+        {
+          "fr": "cocasse",
+          "fem": "cocasse",
+          "ua": "кумедний",
+          "forAtmosphere": true,
+          "example": "Une situation cocasse : le chat dans le sapin !"
+        },
+        {
+          "fr": "déjanté",
+          "fem": "déjantée",
+          "ua": "шалений, безглуздо-веселий",
+          "forAtmosphere": true,
+          "example": "Une soirée complètement déjantée."
+        },
+        {
+          "fr": "kitsch",
+          "fem": "kitsch",
+          "ua": "кітчевий",
+          "forAtmosphere": true,
+          "example": "Un pull de Noël très kitsch."
+        },
+        {
+          "fr": "insolite",
+          "fem": "insolite",
+          "ua": "незвичний",
+          "forAtmosphere": true,
+          "example": "Un cadeau insolite."
+        },
+        {
+          "fr": "embarrassant",
+          "fem": "embarrassante",
+          "ua": "ніяковий",
+          "forAtmosphere": true,
+          "example": "Un moment embarrassant devant toute la famille."
+        },
+        {
+          "fr": "chaotique",
+          "fem": "chaotique",
+          "ua": "хаотичний",
+          "forAtmosphere": true,
+          "example": "Un réveillon chaotique : tout le monde parle en même temps."
+        },
+        {
+          "fr": "paniqué",
+          "fem": "paniquée",
+          "ua": "охоплений панікою",
+          "forAtmosphere": false,
+          "example": "Paniqué, il cherche un cadeau le 24 au soir."
+        },
+        {
+          "fr": "tendu",
+          "fem": "tendue",
+          "ua": "напружений",
+          "forAtmosphere": false,
+          "example": "Le repas est un peu tendu."
+        },
+        {
+          "fr": "mélancolique",
+          "fem": "mélancolique",
+          "ua": "меланхолійний",
+          "forAtmosphere": true,
+          "example": "Une musique mélancolique."
+        }
+      ]
+    },
+    {
+      "type": "ambiance",
+      "mode": "phrase",
+      "title": "Étape 3 · Mon Noël en une phrase",
+      "intro": "Compose ta phrase avec les listes. Tes mots de l'étape 2 sont en premier. Il n'y a pas de bonne ou de mauvaise réponse.",
+      "parts": [
+        {
+          "before": "L'ambiance de Noël est surtout ",
+          "from": "words",
+          "label": "L'ambiance"
+        },
+        {
+          "before": ", même si ",
+          "options": [
+            "la fatigue se fait sentir",
+            "certains proches sont absents",
+            "les préparatifs sont longs",
+            "le temps passe vite"
+          ],
+          "label": "même si"
+        },
+        {
+          "before": ". Quand je pense aux fêtes, je me sens ",
+          "options": [
+            "émerveillé(e)",
+            "nostalgique",
+            "stressé(e)",
+            "apaisé(e)"
+          ],
+          "after": ".",
+          "label": "je me sens"
+        }
+      ]
+    }
+  ]
+}

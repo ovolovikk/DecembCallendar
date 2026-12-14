@@ -637,3 +637,28 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .sdk-s{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:66px; padding:8px 6px; border:2px solid var(--gold); border-radius:12px; background:#fff; font:800 24px var(--f-body); touch-action:none}
 .sdk-s .e{font-size:30px; line-height:1} .sdk-s small{font-size:12px; color:var(--muted)}
 .sdk-dig{font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center}
+
+/* Ambiance (day 15) */
+.amb{display:flex; flex-direction:column; gap:12px}
+.amb-ph{width:100%; max-height:280px; object-fit:cover; border-radius:14px}
+.amb-q{font-weight:700; margin:0}
+.amb-drop{border:2px dashed var(--gold); border-radius:14px; padding:10px; min-height:70px; background:#fffdf6; display:flex; flex-direction:column; gap:6px}
+.amb-dl{font-size:13px; color:var(--muted); font-weight:700}
+.amb-in{display:flex; flex-wrap:wrap; gap:6px}
+.amb-n{align-self:flex-end; font-size:12px; color:var(--muted)}
+.amb-bank{display:flex; flex-wrap:wrap; gap:6px}
+.amb-bank .chip.used{opacity:.4}
+.chip.on{background:var(--gold); border-color:var(--gold)}
+.amb-card{background:#fff; border:2px solid var(--gold); border-radius:14px; padding:12px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center}
+.amb-card .ua{color:#1f5fa8; font-weight:600; flex-basis:100%}
+.amb-card i{flex-basis:100%; color:var(--muted)}
+.amb-card .row{flex-basis:100%}
+.amb-album{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.amb-album figure{margin:0; background:#fff; border-radius:12px; overflow:hidden}
+.amb-album img{width:100%; aspect-ratio:3/2; object-fit:cover; display:block}
+.amb-album figcaption{padding:6px 8px; font-size:13px; font-weight:700}
+.amb-fav{font-size:16px}
+.amb-sent{font-size:18px; line-height:2.1; background:#fff; border-radius:14px; padding:14px}
+.amb-sent select{font:700 16px var(--f-body); border:2px solid var(--gold); border-radius:8px; padding:2px 4px; max-width:100%; background:#fffdf6; color:var(--ink)}
+.amb-out{font-family:var(--f-display); font-size:20px; line-height:1.3}
+.zone .tag{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:#e4f5e4; color:#2c6b2c; font-size:12px; font-weight:800}

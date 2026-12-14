@@ -345,6 +345,25 @@ const play = {
     await expect(page.locator(".pq-card li")).toHaveCount(a.profiles.length);
     await press(btn(page, "Continuer"));
   },
+  // Ambiance: album = the first words of the bank (found by text) under each photo, then the album; phrase = just continue.
+  async ambiance(page, a) {
+    if (a.mode === "phrase") {
+      await expect(page.locator(".amb-sent select").first()).toBeVisible();
+      await expect(page.locator(".amb-out")).toContainText(a.parts[1].options ? "même si" : "");
+      await press(btn(page, "Continuer"));
+      return;
+    }
+    for (let i = 0; i < a.photos.length; i++) {
+      for (const w of a.words.slice(i, i + 2)) {
+        await press(page.locator(".amb-bank .chip", { hasText: new RegExp(`^${w.fr}$`) }));
+        await press(btn(page, a.addLabel || "Ajouter à la photo"));
+      }
+      await expect(page.locator(".amb-in .chip")).toHaveCount(2);
+      await press(btn(page, i === a.photos.length - 1 ? "Voir mon album" : "Photo suivante"));
+    }
+    await expect(page.locator(".amb-album figure")).toHaveCount(a.photos.length);
+    await press(btn(page, "Continuer"));
+  },
   // Sudoku: one wrong symbol checked, then every empty cell filled from the solution.
   async sudoku(page, a) {
     const empty = [];
@@ -443,7 +462,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -526,7 +545,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.

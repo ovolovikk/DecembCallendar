@@ -16,7 +16,9 @@
     11,
     12,
     13,
-    14
+    14,
+    15,
+    16
   ],
   "preview": [],
   "days": {
@@ -75,6 +77,14 @@
     "14": {
       "title": "Les vacances sans écran",
       "emoji": "🧩"
+    },
+    "16": {
+      "title": "Les vœux, tout un art",
+      "emoji": "💌"
+    },
+    "15": {
+      "title": "L'ambiance de Noël",
+      "emoji": "✨"
     }
   }
 }

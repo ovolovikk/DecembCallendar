@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -71,7 +71,7 @@ const checkers = {
   flip(f, a, w) {
     if (!arr(a.cards)) return err(f, `${w}: "cards" vide`);
     a.cards.forEach((c, i) => {
-      if (!(str(c.image) || str(c.photo) || str(c.img) || str(c.def)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo", ou "def") et "text" requis`);
+      if (!(str(c.image) || str(c.photo) || str(c.img) || str(c.def) || str(c.ua)) || !str(c.text)) err(f, `${w}.cards[${i}]: "image" (ou "photo", ou "def") et "text" requis`);
       if (c.photo) checkPhoto(f, `${w}.cards[${i}]`, c.photo);
       if (c.img) checkPhoto(f, `${w}.cards[${i}]`, c.img);
     });
@@ -284,6 +284,17 @@ const checkers = {
     });
   },
   write(f, a, w) { if (!str(a.question)) err(f, `${w}: "question" requis`); },
+  ambiance(f, a, w) {
+    if (a.mode === "phrase") {
+      if (!arr(a.parts)) return err(f, `${w}: "parts" requis`);
+      a.parts.forEach((p, i) => { if (p.from !== "words" && !arr(p.options, 2)) err(f, `${w}.parts[${i}]: "options" (2+) ou "from": "words"`); });
+      return;
+    }
+    if (!arr(a.photos)) err(f, `${w}: "photos" requis`);
+    (a.photos || []).forEach((p, i) => { checkPhoto(f, `${w}.photos[${i}]`, p.img); if (!str(p.alt)) warn(f, `${w}.photos[${i}]: pas d'"alt"`); });
+    if (!arr(a.words, 6)) err(f, `${w}: au moins 6 "words"`);
+    (a.words || []).forEach((x, i) => { if (!str(x.fr) || !str(x.ua) || !str(x.fem)) err(f, `${w}.words[${i}]: "fr", "fem" et "ua" requis`); });
+  },
   sudoku(f, a, w) {
     const n = a.solution?.length;
     if (!arr(a.solution) || !arr(a.grid) || a.grid.length !== n) return err(f, `${w}: "grid" et "solution" de même taille requis`);

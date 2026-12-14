@@ -1,0 +1,188 @@
+{
+  "day": 16,
+  "level": "b2c1",
+  "title": "Les vœux, tout un art",
+  "vocab": [
+    "un vœu",
+    "un rituel social",
+    "une carte de vœux",
+    "formuler",
+    "la formule de politesse",
+    "cordialement",
+    "les meilleurs vœux"
+  ],
+  "activities": [
+    {
+      "type": "read",
+      "title": "Étape 1 · Lis et découvre",
+      "intro": "Les vœux, c'est tout un art. Choisis le bon ton. Lis le texte et touche les mots en couleur.",
+      "heading": "Présenter ses vœux",
+      "translate": "Traduire",
+      "text": "En France, présenter ses **vœux** est un véritable **rituel social** : on envoie des **cartes de vœux**, on trinque et l'on **formule** des souhaits de santé et de bonheur. Selon le destinataire, la **formule de politesse** change : on écrira « Je t'embrasse » à un proche, mais « **Cordialement** » ou « Je vous présente **mes meilleurs vœux** » à un supérieur. Traditionnellement, on peut adresser ses vœux jusqu'à la fin du mois de janvier.",
+      "words": [
+        {
+          "word": "un vœu",
+          "key": "vœux",
+          "def": "un souhait de bonheur",
+          "example": "Mes vœux les plus chers pour toi !",
+          "ua": "побажання"
+        },
+        {
+          "word": "un rituel social",
+          "key": "rituel social",
+          "def": "une habitude partagée par un groupe",
+          "example": "Le repas du dimanche est un rituel social.",
+          "ua": "суспільний ритуал"
+        },
+        {
+          "word": "une carte de vœux",
+          "key": "cartes de vœux",
+          "def": "une carte où l'on souhaite une bonne année",
+          "example": "J'ai reçu une jolie carte de vœux.",
+          "ua": "новорічна листівка"
+        },
+        {
+          "word": "formuler",
+          "key": "formule",
+          "def": "exprimer avec des mots précis",
+          "example": "Il formule un souhait pour la nouvelle année.",
+          "ua": "формулювати, висловлювати"
+        },
+        {
+          "word": "la formule de politesse",
+          "key": "formule de politesse",
+          "def": "la phrase de fin qui montre le respect",
+          "example": "Choisis bien ta formule de politesse.",
+          "ua": "формула ввічливості"
+        },
+        {
+          "word": "cordialement",
+          "key": "Cordialement",
+          "def": "formule de fin neutre et respectueuse",
+          "example": "Je termine mon e-mail par « Cordialement ».",
+          "ua": "з повагою"
+        },
+        {
+          "word": "les meilleurs vœux",
+          "key": "mes meilleurs vœux",
+          "def": "les souhaits les plus sincères",
+          "example": "Je vous adresse mes meilleurs vœux.",
+          "ua": "найкращі побажання"
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "title": "Étape 2 · Registre",
+      "intro": "Familier, courant ou formel ? Fais glisser chaque formule dans la bonne colonne, ou touche-la puis touche la colonne.",
+      "feedback": "instant",
+      "baskets": [
+        {
+          "id": "fam",
+          "label": "familier",
+          "emoji": "😜"
+        },
+        {
+          "id": "cour",
+          "label": "courant",
+          "emoji": "🙂"
+        },
+        {
+          "id": "form",
+          "label": "formel",
+          "emoji": "🎩"
+        }
+      ],
+      "items": [
+        {
+          "text": "Gros bisous !",
+          "basket": "fam",
+          "note": "« Bisous » : entre proches, très familier."
+        },
+        {
+          "text": "Bonne année, mon vieux !",
+          "basket": "fam",
+          "note": "« Mon vieux » : entre amis, familier."
+        },
+        {
+          "text": "À plus !",
+          "basket": "fam",
+          "note": "Abréviation familière de « À plus tard »."
+        },
+        {
+          "text": "Joyeuses fêtes !",
+          "basket": "cour",
+          "note": "Une formule simple, pour tout le monde."
+        },
+        {
+          "text": "Bonne année !",
+          "basket": "cour",
+          "note": "La formule de base, neutre."
+        },
+        {
+          "text": "Meilleurs vœux !",
+          "basket": "cour",
+          "note": "Courant : sur une carte comme à l'oral."
+        },
+        {
+          "text": "Je vous présente mes meilleurs vœux pour cette nouvelle année.",
+          "basket": "form",
+          "note": "« Je vous présente » : très poli, écrit."
+        },
+        {
+          "text": "Que cette nouvelle année vous apporte santé et réussite.",
+          "basket": "form",
+          "note": "Le subjonctif « Que… apporte » : style soutenu."
+        },
+        {
+          "text": "Recevez mes vœux les plus sincères.",
+          "basket": "form",
+          "note": "« Recevez » : formule écrite et formelle."
+        },
+        {
+          "text": "Cordialement.",
+          "basket": "form",
+          "note": "Pour finir un e-mail professionnel."
+        }
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 3 · À qui ?",
+      "intro": "Qui reçoit ce message ? Associe chaque formule à la bonne personne.",
+      "wrongHint": "Tu ou vous ? Familier, courant ou formel ?",
+      "pairs": [
+        {
+          "text": "Bonne année, mon vieux ! On se voit bientôt ?",
+          "def": "Un ami d'enfance",
+          "tag": "familier · tu",
+          "note": "« Mon vieux » : on se connaît depuis longtemps."
+        },
+        {
+          "text": "Joyeuses fêtes ! À l'année prochaine !",
+          "def": "Une collègue sympathique",
+          "tag": "courant · tu",
+          "note": "Avec une collègue sympa : ton courant, amical."
+        },
+        {
+          "text": "Je vous souhaite de belles fêtes, madame.",
+          "def": "Ma voisine âgée",
+          "tag": "courant · vous",
+          "note": "« Madame » et « vous » : poli, mais simple."
+        },
+        {
+          "text": "Monsieur le Directeur, je vous présente mes meilleurs vœux pour cette année.",
+          "def": "Mon directeur",
+          "tag": "formel · vous",
+          "note": "« Monsieur le Directeur » est une marque de respect envers un supérieur."
+        },
+        {
+          "text": "Toute l'équipe vous souhaite santé et réussite pour la nouvelle année.",
+          "def": "Un client",
+          "tag": "formel · vous",
+          "note": "« Toute l'équipe » indique que la phrase vient d'une entreprise."
+        }
+      ]
+    }
+  ]
+}

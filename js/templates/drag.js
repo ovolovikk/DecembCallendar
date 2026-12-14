@@ -1,4 +1,5 @@
 // T3 Glisser-déposer: put each text under its picture (emoji "target" or "photo"). Drag, or tap text then tap picture.
+// Optional: per pair "tag" (e.g. "familier · tu", shown on the match) and "note" (explanation); act "wrongHint".
 import { el, esc, shuffle, flash } from "../lib/util.js";
 import { say } from "../lib/speech.js";
 import { dnd } from "../lib/dnd.js";
@@ -35,6 +36,7 @@ export default function drag(body, act, api) {
       z.querySelector(".slot").textContent = p.text;
       // After the match: original title in brackets, poster (optional).
       if (p.original) z.querySelector(".slot").insertAdjacentHTML("beforeend", ` <span class="orig">(${esc(p.original)})</span>`);
+      if (p.tag) z.querySelector(".slot").insertAdjacentHTML("beforeend", ` <span class="tag">${esc(p.tag)}</span>`);
       if (p.poster) z.querySelector(".slot").insertAdjacentHTML("afterbegin", `<img class="poster" src="${esc(api.asset(p.poster))}" alt="">`);
       z.setAttribute("aria-label", `${p.photo ? "Photo" : p.def || p.target} : ${p.text}`);
       tray.querySelector(`[data-k="${p.k}"]`)?.remove();
@@ -60,12 +62,12 @@ export default function drag(body, act, api) {
         if (item.dataset.k === z.dataset.k) {
           fill(z, p); say(p.text);
           api.item(!tries[p.k]);
-          ck.good("✓ Oui !");
+          ck.good("✓ Oui !" + (p.note ? " " + p.note : ""));
           finishIfDone(false);
         } else {
           tries[p.k] = (tries[p.k] || 0) + 1;
           flash(z, "bad"); flash(item);
-          ck.bad();
+          ck.bad(act.wrongHint ? "✗ " + act.wrongHint : undefined);
         }
       },
     });

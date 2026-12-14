@@ -1,0 +1,148 @@
+{
+  "day": 16,
+  "level": "a2b1",
+  "title": "Souhaiter de bonnes fêtes",
+  "vocab": [
+    "Joyeux Noël !",
+    "Bonne année !",
+    "Bonnes fêtes !",
+    "Meilleurs vœux !",
+    "Je te souhaite…",
+    "Je vous souhaite…",
+    "Bonne santé !",
+    "Je t'embrasse.",
+    "Bisous !",
+    "À bientôt !"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Comment souhaiter un joyeux Noël ? Apprends les formules ! Touche la carte pour voir la traduction.",
+      "uaOpen": true,
+      "cards": [
+        {
+          "text": "Joyeux Noël !",
+          "ua": "З Різдвом!"
+        },
+        {
+          "text": "Bonne année !",
+          "ua": "З Новим роком!"
+        },
+        {
+          "text": "Bonnes fêtes !",
+          "ua": "Гарних свят!"
+        },
+        {
+          "text": "Meilleurs vœux !",
+          "ua": "Найкращі побажання!"
+        },
+        {
+          "text": "Je te souhaite…",
+          "ua": "Я бажаю тобі…"
+        },
+        {
+          "text": "Je vous souhaite…",
+          "ua": "Я бажаю вам…"
+        },
+        {
+          "text": "Bonne santé !",
+          "ua": "Міцного здоров'я!"
+        },
+        {
+          "text": "Je t'embrasse.",
+          "ua": "Обіймаю тебе."
+        },
+        {
+          "text": "Bisous !",
+          "ua": "Цьомки! (неформально)"
+        },
+        {
+          "text": "À bientôt !",
+          "ua": "До скорої зустрічі!"
+        }
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 2 · À qui ?",
+      "intro": "Qui dirait cette phrase ? Associe chaque formule à la bonne personne : fais-la glisser, ou touche la formule puis la personne.",
+      "wrongHint": "Tu ou vous ? Familier ou formel ?",
+      "pairs": [
+        {
+          "text": "Joyeux Noël, à plus !",
+          "def": "Un ami",
+          "tag": "tu",
+          "note": "Entre amis, on utilise un ton familier."
+        },
+        {
+          "text": "Joyeux Noël, mamie ! Je t'embrasse très fort.",
+          "def": "Ma grand-mère",
+          "tag": "tu",
+          "note": "Avec la famille, on dit « tu » et « Je t'embrasse »."
+        },
+        {
+          "text": "Joyeux Noël, mon chéri ! Bisous !",
+          "def": "Mon petit neveu",
+          "tag": "tu",
+          "note": "« Mon chéri » et « Bisous » : un ton très affectueux."
+        },
+        {
+          "text": "Bonnes fêtes à vous et à votre famille.",
+          "def": "Mon voisin",
+          "tag": "vous",
+          "note": "Avec un voisin, on dit « vous »."
+        },
+        {
+          "text": "Je vous souhaite de joyeuses fêtes.",
+          "def": "Ma professeure",
+          "tag": "vous",
+          "note": "« Je vous souhaite » : respectueux, avec « vous »."
+        },
+        {
+          "text": "Meilleurs vœux. Cordialement.",
+          "def": "Un e-mail officiel",
+          "tag": "vous",
+          "note": "« Cordialement » : formule formelle pour finir un message officiel."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3 · Que répondre ?",
+      "intro": "Choisis la bonne réponse : attention au sens et à « tu » / « vous » !",
+      "questions": [
+        {
+          "text": "Un ami : « Joyeux Noël ! »",
+          "options": [
+            "Merci, à toi aussi !",
+            "Merci, à vous aussi !",
+            "De rien."
+          ],
+          "answer": "Merci, à toi aussi !",
+          "explanation": "Avec un ami, on dit « tu » : à toi aussi."
+        },
+        {
+          "text": "Mon voisin : « Je vous souhaite de bonnes fêtes. »",
+          "options": [
+            "Merci, à vous aussi !",
+            "Merci, à toi aussi !",
+            "De rien."
+          ],
+          "answer": "Merci, à vous aussi !",
+          "explanation": "Le voisin dit « vous », on répond avec « vous »."
+        },
+        {
+          "text": "Ma grand-mère : « Bonne année, ma chérie ! »",
+          "options": [
+            "Merci, mamie ! Je t'embrasse.",
+            "Merci, madame.",
+            "Au revoir."
+          ],
+          "answer": "Merci, mamie ! Je t'embrasse.",
+          "explanation": "Avec sa grand-mère, on est affectueux : « Je t'embrasse »."
+        }
+      ]
+    }
+  ]
+}

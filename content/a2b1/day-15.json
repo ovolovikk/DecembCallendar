@@ -1,0 +1,321 @@
+{
+  "day": 15,
+  "level": "a2b1",
+  "title": "Les émotions de Noël",
+  "vocab": [
+    "content(e)",
+    "triste",
+    "surpris(e)",
+    "fatigué(e)",
+    "impatient(e)",
+    "stressé(e)",
+    "fier / fière",
+    "ému(e)",
+    "déçu(e)",
+    "détendu(e)",
+    "un peu",
+    "assez",
+    "très"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Comment te sens-tu à Noël ? Découvre les émotions ! Touche la carte. « il / elle » change la forme du mot.",
+      "frontText": true,
+      "genders": true,
+      "uaOpen": true,
+      "cards": [
+        {
+          "image": "😊",
+          "text": "content",
+          "def": "= heureux(se)",
+          "ua": "задоволений 😊",
+          "f": "contente"
+        },
+        {
+          "image": "😢",
+          "text": "triste",
+          "def": "On a envie de pleurer.",
+          "ua": "сумний 😔"
+        },
+        {
+          "image": "😲",
+          "text": "surpris",
+          "def": "= étonné(e)",
+          "ua": "здивований 😱",
+          "f": "surprise"
+        },
+        {
+          "image": "🥱",
+          "text": "fatigué",
+          "def": "= épuisé(e)",
+          "ua": "втомлений 🥱",
+          "f": "fatiguée"
+        },
+        {
+          "image": "😤",
+          "text": "impatient",
+          "def": "= qui a hâte",
+          "ua": "нетерплячий 🫠",
+          "f": "impatiente"
+        },
+        {
+          "image": "😰",
+          "text": "stressé",
+          "def": "On a trop de choses à faire.",
+          "ua": "знервований 😬",
+          "f": "stressée"
+        },
+        {
+          "image": "😎",
+          "text": "fier",
+          "def": "On est content de quelqu'un ou de soi.",
+          "ua": "гордий 🤩🥇",
+          "f": "fière"
+        },
+        {
+          "image": "🥹",
+          "text": "ému",
+          "def": "= touché(e)",
+          "ua": "зворушений 🥹",
+          "f": "émue"
+        },
+        {
+          "image": "😞",
+          "text": "déçu",
+          "def": "Ce n'est pas comme on voulait.",
+          "ua": "розчарований 😩",
+          "f": "déçue"
+        },
+        {
+          "image": "😌",
+          "text": "détendu",
+          "def": "= calme et tranquille",
+          "ua": "розслаблений 😮‍💨",
+          "f": "détendue"
+        }
+      ]
+    },
+    {
+      "type": "memory",
+      "title": "Étape 2 · Memory",
+      "intro": "Retourne deux cartes et trouve les paires : un mot et son visage.",
+      "count": 8,
+      "pairs": [
+        {
+          "word": "content(e)",
+          "image": "😊"
+        },
+        {
+          "word": "triste",
+          "image": "😢"
+        },
+        {
+          "word": "surpris(e)",
+          "image": "😲"
+        },
+        {
+          "word": "fatigué(e)",
+          "image": "🥱"
+        },
+        {
+          "word": "impatient(e)",
+          "image": "😤"
+        },
+        {
+          "word": "stressé(e)",
+          "image": "😰"
+        },
+        {
+          "word": "fier / fière",
+          "image": "😎"
+        },
+        {
+          "word": "ému(e)",
+          "image": "🥹"
+        },
+        {
+          "word": "déçu(e)",
+          "image": "😞"
+        },
+        {
+          "word": "détendu(e)",
+          "image": "😌"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 3 · Quelle émotion ?",
+      "intro": "Lis la situation. Quelle émotion ?",
+      "wrongHint": "Pense à la situation.",
+      "questions": [
+        {
+          "text": "Je reçois le cadeau que je voulais.",
+          "options": [
+            "😊 content(e)",
+            "😞 déçu(e)",
+            "🥱 fatigué(e)"
+          ],
+          "answer": "😊 content(e)",
+          "explanation": "J'ai ce que je voulais : je suis content(e)."
+        },
+        {
+          "text": "Je passe Noël loin de ma famille.",
+          "options": [
+            "😢 triste",
+            "😌 détendu(e)",
+            "😤 impatient(e)"
+          ],
+          "answer": "😢 triste",
+          "explanation": "Loin de sa famille à Noël, on est triste."
+        },
+        {
+          "text": "Il y a tant de choses à préparer !",
+          "options": [
+            "😰 stressé(e)",
+            "😌 détendu(e)",
+            "😊 content(e)"
+          ],
+          "answer": "😰 stressé(e)",
+          "explanation": "Trop de choses à faire : on est stressé(e)."
+        },
+        {
+          "text": "Demain, c'est le 24 décembre.",
+          "options": [
+            "😤 impatient(e)",
+            "😢 triste",
+            "🥱 fatigué(e)"
+          ],
+          "answer": "😤 impatient(e)",
+          "explanation": "On a hâte : on est impatient(e)."
+        },
+        {
+          "text": "Papa a cuisiné toute la journée. Il se couche tôt.",
+          "options": [
+            "🥱 fatigué",
+            "😤 impatient",
+            "😲 surpris"
+          ],
+          "answer": "🥱 fatigué",
+          "explanation": "Il a beaucoup travaillé : il est fatigué."
+        },
+        {
+          "text": "Mon frère m'offre un cadeau. Je ne m'y attendais pas.",
+          "options": [
+            "😲 surpris(e)",
+            "😞 déçu(e)",
+            "🥱 fatigué(e)"
+          ],
+          "answer": "😲 surpris(e)",
+          "explanation": "Je ne m'y attendais pas : je suis surpris(e)."
+        },
+        {
+          "text": "Ma fille chante devant toute la famille.",
+          "options": [
+            "😎 fier / fière",
+            "😞 déçu(e)",
+            "😌 détendu(e)"
+          ],
+          "answer": "😎 fier / fière",
+          "explanation": "Je suis content(e) de ma fille : je suis fier / fière."
+        },
+        {
+          "text": "Mon cadeau est cassé.",
+          "options": [
+            "😞 déçu(e)",
+            "😊 content(e)",
+            "😌 détendu(e)"
+          ],
+          "answer": "😞 déçu(e)",
+          "explanation": "Ce n'est pas comme je voulais : je suis déçu(e)."
+        }
+      ]
+    },
+    {
+      "type": "ambiance",
+      "mode": "phrase",
+      "title": "Étape 4 · Mon humeur de Noël",
+      "intro": "Choisis trois émotions et dis à quel point. Il n'y a pas de bonne ou de mauvaise réponse !",
+      "parts": [
+        {
+          "before": "À Noël, je suis ",
+          "options": [
+            "très",
+            "assez",
+            "un peu"
+          ],
+          "label": "à quel point"
+        },
+        {
+          "before": " ",
+          "options": [
+            "content(e)",
+            "triste",
+            "surpris(e)",
+            "fatigué(e)",
+            "impatient(e)",
+            "stressé(e)",
+            "fier / fière",
+            "ému(e)",
+            "déçu(e)",
+            "détendu(e)"
+          ],
+          "label": "émotion 1"
+        },
+        {
+          "before": ", ",
+          "options": [
+            "assez",
+            "très",
+            "un peu"
+          ],
+          "label": "à quel point"
+        },
+        {
+          "before": " ",
+          "options": [
+            "impatient(e)",
+            "stressé(e)",
+            "fier / fière",
+            "ému(e)",
+            "déçu(e)",
+            "détendu(e)",
+            "content(e)",
+            "triste",
+            "surpris(e)",
+            "fatigué(e)"
+          ],
+          "label": "émotion 2"
+        },
+        {
+          "before": " et ",
+          "options": [
+            "un peu",
+            "assez",
+            "très"
+          ],
+          "label": "à quel point"
+        },
+        {
+          "before": " ",
+          "options": [
+            "fatigué(e)",
+            "impatient(e)",
+            "stressé(e)",
+            "fier / fière",
+            "ému(e)",
+            "déçu(e)",
+            "détendu(e)",
+            "content(e)",
+            "triste",
+            "surpris(e)"
+          ],
+          "label": "émotion 3",
+          "after": "."
+        }
+      ]
+    }
+  ]
+}

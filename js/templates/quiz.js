@@ -55,7 +55,7 @@ export default function quiz(body, act, api) {
         if (solved) return;
         if (o === q.answer || (q.accept || []).includes(o)) { finish(false, o); return; }
         b.classList.add("bad"); b.disabled = true; b.lastChild.textContent = "✗";
-        ck.bad();
+        ck.bad(q.wrongHint || act.wrongHint ? "✗ " + (q.wrongHint || act.wrongHint) : undefined);
       };
       // Timecode next to the explanation + a button that plays just that part of the video.
       const replay = time => {

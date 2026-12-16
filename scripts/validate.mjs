@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -324,6 +324,16 @@ const checkers = {
       if (!ids.includes(it.basket)) err(f, `${w}.items[${i}]: panier « ${it.basket} » inconnu`);
     });
     if (a.feedback && !["instant", "end"].includes(a.feedback)) err(f, `${w}: "feedback" = "instant" ou "end"`);
+  },
+  lettre(f, a, w) {
+    for (const k of ["hello", "behave", "wishes", "thanks", "byes"]) {
+      if (!arr(a[k])) { err(f, `${w}: "${k}" requis`); continue; }
+      a[k].forEach((o, i) => { if (!str(o.fr)) err(f, `${w}: ${k}[${i}].fr requis`); });
+    }
+    const tones = new Set((a.hello || []).map(o => o.tone).filter(Boolean));
+    for (const t of tones) for (const k of ["behave", "wishes", "thanks", "byes"]) if (!(a[k] || []).some(o => o.tone === t)) err(f, `${w}: aucune phrase "${k}" pour le ton « ${t} »`);
+    if (!arr(a.names) || a.names.some(n => !str(n.name) || !["m", "f"].includes(n.g))) err(f, `${w}: "names" [{name, g: m|f}] requis`);
+    if (!arr(a.gifts) || a.gifts.some(x => !str(x.word))) err(f, `${w}: "gifts" [{word}] requis`);
   },
   tree(f, a, w) {
     const walk = (n, path, depth) => {

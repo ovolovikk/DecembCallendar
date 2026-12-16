@@ -666,3 +666,59 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .gsw{display:flex; border:2px solid var(--gold); border-radius:999px; overflow:hidden}
 .gsw button{border:0; background:#fff; padding:6px 18px; font:800 15px var(--f-body); color:var(--ink)}
 .gsw button.on{background:var(--gold)}
+
+/* tree: family, UA, gallery */
+.tp-fam{font-size:13px; font-weight:800; color:var(--gold-2); margin:-4px 0 6px}
+.profile .words span{display:inline-flex; flex-direction:column; align-items:center}
+.tp-ua{font-style:normal; font-size:12px; font-weight:600; opacity:.75}
+.tp-gal > div{display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px}
+.tp-card{background:#fff; border-radius:12px; padding:10px 8px; text-align:center; display:flex; flex-direction:column; gap:4px; box-shadow:0 2px 6px rgba(0,0,0,.08); font-size:13px}
+.tp-card .e{font-size:30px}
+.tp-card.off{opacity:.45; background:#eee}
+
+/* lettre au Père Noël */
+.lt-dots{display:flex; gap:6px; justify-content:center; margin:-4px 0 8px}
+.lt-dots i{width:10px; height:10px; border-radius:50%; background:#d8d2c4}
+.lt-dots i.on{background:var(--red)} .lt-dots i.done{background:var(--pine)}
+.lt-bg{position:relative; padding:46px 12px 18px; border-radius:14px; overflow:hidden;
+  background:repeating-linear-gradient(45deg, rgba(29,74,66,.05) 0 2px, transparent 2px 12px), #d9efdf}
+.lt-bg::before{content:""; position:absolute; inset:0 0 auto 0; height:64px;
+  background:linear-gradient(to bottom right, transparent 49.5%, #c5e4cd 50%) left/50% 100% no-repeat,
+             linear-gradient(to bottom left, transparent 49.5%, #c5e4cd 50%) right/50% 100% no-repeat; transform:scaleY(-1)}
+.lt-sheet{position:relative; max-width:560px; margin:0 auto; min-height:260px; padding:18px 20px 24px; background:#fff;
+  border-radius:4px; box-shadow:0 8px 22px rgba(0,0,0,.16); font-family:Caveat, 'Segoe Script', cursive; font-size:24px; line-height:34px; color:#1b2a4a;
+  background-image:repeating-linear-gradient(to bottom, transparent 0 33px, #e3e9f0 33px 34px); background-position:0 16px; transform-origin:top center}
+.lt-l{margin:0} .lt-l:empty{display:none} .lt-l.sign{text-align:right; margin-top:6px}
+.lt-l:nth-child(1), .lt-l:nth-child(5){margin-bottom:10px}
+.lt-l.new{animation:ltWrite .5s steps(18, end) both}
+@keyframes ltWrite{from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)}}
+.lt-panel{display:flex; flex-direction:column; gap:14px; margin-top:14px}
+.lt-q{font-weight:800; margin:0 0 6px}
+.lt-names{display:flex; flex-wrap:wrap; gap:8px}
+.lt-name[aria-pressed="true"], .lt-steps .chip:focus{background:var(--gold)}
+.lt-opt{display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fff; border-radius:12px; padding:6px; margin-bottom:6px; box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lt-pick{flex:1 1 200px; text-align:left; border:2px solid transparent; background:none; border-radius:10px; padding:8px 10px; font:700 16px var(--f-body); color:var(--ink); display:flex; gap:8px; align-items:center; min-height:44px}
+.lt-pick[aria-pressed="true"]{border-color:var(--gold); background:#fdf4dc}
+.lt-pick .e{font-size:22px}
+.lt-say, .lt-tr{border:1.5px solid #d8d2c4; background:#fff; border-radius:999px; min-width:44px; min-height:40px; padding:0 10px; font-weight:800; font-size:13px}
+.lt-ua{flex-basis:100%; padding:0 10px 4px; font-size:14px; color:#4a5568}
+.lt-steps{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.btn.lt-send{background:var(--red); color:#fff; font-size:18px; padding:14px 34px}
+.lt-env{position:absolute; left:50%; bottom:18px; width:min(86%, 380px); aspect-ratio:1.6; transform:translate(-50%, 140%); opacity:0;
+  background:repeating-linear-gradient(-45deg, rgba(0,0,0,.04) 0 3px, transparent 3px 9px), #b32f3a; border-radius:8px; box-shadow:0 10px 26px rgba(0,0,0,.25); transition:transform .5s, opacity .5s}
+.lt-env.in{transform:translate(-50%, 0); opacity:1}
+.lt-label{position:absolute; left:50%; top:73%; transform:translate(-50%, -50%); background:#fff; border-radius:4px; padding:6px 14px; min-width:56%; min-height:3em;
+  font:700 17px/1.15 Caveat, cursive; color:#1b2a4a; text-align:center}
+.lt-flap{position:absolute; inset:0 0 auto 0; height:44%; background:#9c2531; clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top; transform:rotateX(180deg); transition:transform .5s; z-index:2}
+.lt-env.closed .lt-flap{transform:rotateX(0)}
+.lt-seal{position:absolute; left:50%; top:40%; z-index:3; transform:translate(-50%, -50%) scale(0); color:var(--gold); font-size:44px; text-shadow:0 2px 0 #7d5b13; transition:transform .35s}
+.lt-env.closed .lt-seal{transform:translate(-50%, -50%) scale(1)}
+.lt-env.fly{transition:transform 1s ease-in, opacity 1s; transform:translate(-50%, -160%) rotate(-10deg) scale(.6); opacity:0}
+.lt-bg.sending{height:380px}
+.lt-bg.sending .lt-sheet{position:absolute; left:12px; right:12px; top:30px; min-height:0; max-height:300px; overflow:hidden}
+.lt-sheet.fold{transition:transform .6s; transform:scaleY(.33)}
+.lt-sheet.slide{transition:transform .6s, opacity .6s; transform:scaleY(.33) translateY(160%) scale(.7); opacity:0}
+.lt-done{text-align:center} .lt-big{font-family:var(--f-display); font-size:24px; margin:8px 0}
+.lt-know{background:#fff; border-left:5px solid var(--pine); border-radius:8px; padding:10px 14px; margin:10px 0}
+.lt-know p{margin:4px 0 0}
+@media (prefers-reduced-motion: reduce){ .lt-l.new{animation:none} .lt-env, .lt-sheet, .lt-flap, .lt-seal{transition:none} }

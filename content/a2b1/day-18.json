@@ -1,0 +1,564 @@
+{
+  "day": 18,
+  "level": "a2b1",
+  "title": "Quel type de fêtard es-tu ?",
+  "vocab": [
+    "le film classique",
+    "le plaid",
+    "la chanson",
+    "le souvenir",
+    "chaque année",
+    "le dessin animé",
+    "l'enfant",
+    "le sapin",
+    "rêver",
+    "rire",
+    "les cartes",
+    "le jeu",
+    "la partie",
+    "jouer",
+    "gagner",
+    "le jeu de plateau",
+    "le pion",
+    "le plan",
+    "réfléchir",
+    "la stratégie",
+    "la dinde",
+    "les marrons",
+    "la recette",
+    "la tradition",
+    "la grand-mère",
+    "le saumon",
+    "le citron",
+    "la table",
+    "le plat",
+    "élégant",
+    "le biscuit",
+    "l'étoile",
+    "la pâte",
+    "le four",
+    "la bûche",
+    "la crème",
+    "le chocolat",
+    "le dessert",
+    "décorer",
+    "la voix",
+    "le micro",
+    "la fête",
+    "chanter",
+    "la playlist",
+    "la musique",
+    "le rythme",
+    "danser",
+    "le cadeau",
+    "le papier",
+    "la colle",
+    "fait main",
+    "unique",
+    "le ruban",
+    "la surprise",
+    "l'ami",
+    "offrir",
+    "le chocolat chaud",
+    "la boisson",
+    "le gobelet",
+    "chaud",
+    "la spécialité",
+    "le pain d'épices",
+    "les marrons chauds",
+    "la crêpe",
+    "goûter",
+    "la montagne",
+    "le ski",
+    "la neige",
+    "le froid",
+    "partir",
+    "la ville",
+    "la rue",
+    "la photo",
+    "les lumières",
+    "visiter"
+  ],
+  "activities": [
+    {
+      "type": "tree",
+      "title": "Quel type de fêtard es-tu ?",
+      "intro": "Quel type de fêtard es-tu ? Choisis, choisis, choisis, choisis !",
+      "root": {
+        "q": "Le 24 au soir, je préfère…",
+        "a": {
+          "e": "👨‍👩‍👧",
+          "t": "rester en famille",
+          "q": "À la maison, je suis plutôt…",
+          "a": {
+            "e": "🛋️",
+            "t": "dans le salon",
+            "q": "Je préfère…",
+            "a": {
+              "e": "🎬",
+              "t": "regarder un film sous un plaid",
+              "q": "Je regarde…",
+              "a": {
+                "e": "📼",
+                "t": "un film de Noël classique",
+                "r": "nostalgique"
+              },
+              "b": {
+                "e": "🧸",
+                "t": "un dessin animé",
+                "r": "enfant"
+              }
+            },
+            "b": {
+              "e": "🎲",
+              "t": "jouer à un jeu de société",
+              "q": "Je préfère jouer…",
+              "a": {
+                "e": "🃏",
+                "t": "aux cartes",
+                "r": "cartes"
+              },
+              "b": {
+                "e": "♟️",
+                "t": "à un jeu de plateau",
+                "r": "stratege"
+              }
+            }
+          },
+          "b": {
+            "e": "🍳",
+            "t": "dans la cuisine",
+            "q": "Je préfère…",
+            "a": {
+              "e": "🦃",
+              "t": "préparer les plats salés",
+              "q": "Mon plat préféré, c'est…",
+              "a": {
+                "e": "🌰",
+                "t": "la dinde aux marrons",
+                "r": "traditionnel"
+              },
+              "b": {
+                "e": "🐟",
+                "t": "le saumon fumé",
+                "r": "saumon"
+              }
+            },
+            "b": {
+              "e": "🍰",
+              "t": "préparer les desserts",
+              "q": "Je fais…",
+              "a": {
+                "e": "🍪",
+                "t": "des biscuits",
+                "r": "biscuits"
+              },
+              "b": {
+                "e": "🪵",
+                "t": "une bûche de Noël",
+                "r": "buche"
+              }
+            }
+          }
+        },
+        "b": {
+          "e": "🥂",
+          "t": "voir mes amis",
+          "q": "Avec mes amis, on est…",
+          "a": {
+            "e": "🏠",
+            "t": "à la maison",
+            "q": "On préfère…",
+            "a": {
+              "e": "🎶",
+              "t": "mettre de la musique",
+              "q": "Je mets…",
+              "a": {
+                "e": "🎄",
+                "t": "des chansons de Noël",
+                "r": "chanteur"
+              },
+              "b": {
+                "e": "🎧",
+                "t": "de la musique pop",
+                "r": "dj"
+              }
+            },
+            "b": {
+              "e": "🎁",
+              "t": "échanger des cadeaux",
+              "q": "J'offre…",
+              "a": {
+                "e": "✂️",
+                "t": "un cadeau fait main",
+                "r": "creatif"
+              },
+              "b": {
+                "e": "🛍️",
+                "t": "un cadeau acheté",
+                "r": "secret"
+              }
+            }
+          },
+          "b": {
+            "e": "🌃",
+            "t": "dehors",
+            "q": "On préfère…",
+            "a": {
+              "e": "🎪",
+              "t": "aller au marché de Noël",
+              "q": "Au marché, je prends…",
+              "a": {
+                "e": "☕",
+                "t": "un chocolat chaud",
+                "r": "chocolat"
+              },
+              "b": {
+                "e": "🥨",
+                "t": "des spécialités à manger",
+                "r": "gourmand"
+              }
+            },
+            "b": {
+              "e": "✈️",
+              "t": "partir en voyage",
+              "q": "Je pars…",
+              "a": {
+                "e": "🏔️",
+                "t": "à la montagne",
+                "r": "neige"
+              },
+              "b": {
+                "e": "🏙️",
+                "t": "dans une grande ville",
+                "r": "citadin"
+              }
+            }
+          }
+        }
+      },
+      "profiles": {
+        "nostalgique": {
+          "e": "📼",
+          "n": "Le nostalgique des classiques",
+          "f": "Le rêveur cosy",
+          "p": "Tu aimes les films de Noël d'avant. Tu les regardes chaque année sous ton plaid. Tu connais les chansons par cœur.",
+          "w": [
+            "le film classique",
+            "le plaid",
+            "la chanson",
+            "le souvenir",
+            "chaque année"
+          ],
+          "ua": [
+            "класичний фільм",
+            "плед",
+            "пісня",
+            "спогад",
+            "щороку"
+          ]
+        },
+        "enfant": {
+          "e": "🧸",
+          "n": "L'enfant éternel",
+          "f": "Le rêveur cosy",
+          "p": "Tu adores les dessins animés. Tu regardes les films de Noël avec les enfants. Tu rêves encore devant le sapin.",
+          "w": [
+            "le dessin animé",
+            "l'enfant",
+            "le sapin",
+            "rêver",
+            "rire"
+          ],
+          "ua": [
+            "мультфільм",
+            "дитина",
+            "ялинка",
+            "мріяти",
+            "сміятися"
+          ]
+        },
+        "cartes": {
+          "e": "🃏",
+          "n": "Le joueur de cartes",
+          "f": "Le joueur",
+          "p": "Tu adores les cartes. Tu connais beaucoup de jeux. Tu gagnes souvent !",
+          "w": [
+            "les cartes",
+            "le jeu",
+            "la partie",
+            "jouer",
+            "gagner"
+          ],
+          "ua": [
+            "карти",
+            "гра",
+            "партія",
+            "грати",
+            "вигравати"
+          ]
+        },
+        "stratege": {
+          "e": "♟️",
+          "n": "Le stratège",
+          "f": "Le joueur",
+          "p": "Tu aimes réfléchir. Tu joues aux jeux de plateau. Tu fais un plan pour gagner.",
+          "w": [
+            "le jeu de plateau",
+            "le pion",
+            "le plan",
+            "réfléchir",
+            "la stratégie"
+          ],
+          "ua": [
+            "настільна гра",
+            "фішка",
+            "план",
+            "думати, міркувати",
+            "стратегія"
+          ]
+        },
+        "traditionnel": {
+          "e": "🦃",
+          "n": "Le traditionnel",
+          "f": "Le chef du réveillon",
+          "p": "Tu prépares la dinde aux marrons. C'est le plat de ta famille. Tu aimes les recettes de ta grand-mère.",
+          "w": [
+            "la dinde",
+            "les marrons",
+            "la recette",
+            "la tradition",
+            "la grand-mère"
+          ],
+          "ua": [
+            "індичка",
+            "каштани",
+            "рецепт",
+            "традиція",
+            "бабуся"
+          ]
+        },
+        "saumon": {
+          "e": "🐟",
+          "n": "Le gourmet du saumon",
+          "f": "Le chef du réveillon",
+          "p": "Tu aimes les plats élégants. Tu prépares le saumon fumé. Tu aimes une belle table.",
+          "w": [
+            "le saumon",
+            "le citron",
+            "la table",
+            "le plat",
+            "élégant"
+          ],
+          "ua": [
+            "лосось",
+            "лимон",
+            "стіл",
+            "страва",
+            "елегантний"
+          ]
+        },
+        "biscuits": {
+          "e": "🍪",
+          "n": "Le roi des biscuits",
+          "f": "Le pâtissier",
+          "p": "Tu fais des biscuits de Noël. Ils sont en forme d'étoile et de sapin. Les enfants les adorent.",
+          "w": [
+            "le biscuit",
+            "l'étoile",
+            "le sapin",
+            "la pâte",
+            "le four"
+          ],
+          "ua": [
+            "печиво",
+            "зірка",
+            "ялинка",
+            "тісто",
+            "духовка"
+          ]
+        },
+        "buche": {
+          "e": "🪵",
+          "n": "Le maître de la bûche",
+          "f": "Le pâtissier",
+          "p": "Tu fais la bûche de Noël. C'est ton grand projet. Tu décores le dessert avec soin.",
+          "w": [
+            "la bûche",
+            "la crème",
+            "le chocolat",
+            "le dessert",
+            "décorer"
+          ],
+          "ua": [
+            "поліно (торт)",
+            "крем",
+            "шоколад",
+            "десерт",
+            "прикрашати"
+          ]
+        },
+        "chanteur": {
+          "e": "🎤",
+          "n": "Le chanteur de Noël",
+          "f": "Le DJ de Noël",
+          "p": "Tu aimes les chansons de Noël. Tu chantes avec tout le monde. Les voisins t'entendent !",
+          "w": [
+            "la chanson",
+            "la voix",
+            "le micro",
+            "la fête",
+            "chanter"
+          ],
+          "ua": [
+            "пісня",
+            "голос",
+            "мікрофон",
+            "свято, вечірка",
+            "співати"
+          ]
+        },
+        "dj": {
+          "e": "🎧",
+          "n": "Le DJ de la fête",
+          "f": "Le DJ de Noël",
+          "p": "Tu choisis la playlist. Tu mets de la musique pop. Tout le monde danse.",
+          "w": [
+            "la playlist",
+            "la musique",
+            "le rythme",
+            "la fête",
+            "danser"
+          ],
+          "ua": [
+            "плейлист",
+            "музика",
+            "ритм",
+            "свято, вечірка",
+            "танцювати"
+          ]
+        },
+        "creatif": {
+          "e": "✂️",
+          "n": "Le créatif",
+          "f": "Le Père Noël secret",
+          "p": "Tu fais tes cadeaux toi-même. Tu coupes, tu colles, tu décores. Chaque cadeau est unique.",
+          "w": [
+            "le cadeau",
+            "le papier",
+            "la colle",
+            "fait main",
+            "unique"
+          ],
+          "ua": [
+            "подарунок",
+            "папір",
+            "клей",
+            "ручної роботи",
+            "унікальний"
+          ]
+        },
+        "secret": {
+          "e": "🎅",
+          "n": "Le Père Noël secret",
+          "f": "Le Père Noël secret",
+          "p": "Tu choisis un cadeau pour chaque ami. Tu l'emballes avec un joli ruban. Tu aimes faire une surprise.",
+          "w": [
+            "le cadeau",
+            "le ruban",
+            "la surprise",
+            "l'ami",
+            "offrir"
+          ],
+          "ua": [
+            "подарунок",
+            "стрічка",
+            "сюрприз",
+            "друг",
+            "дарувати"
+          ]
+        },
+        "chocolat": {
+          "e": "☕",
+          "n": "Le roi du chocolat chaud",
+          "f": "L'explorateur des marchés",
+          "p": "Au marché, tu prends un chocolat chaud avec de la crème. Tu aimes les boissons chaudes. Ça réchauffe les mains !",
+          "w": [
+            "le chocolat chaud",
+            "la crème",
+            "la boisson",
+            "le gobelet",
+            "chaud"
+          ],
+          "ua": [
+            "гарячий шоколад",
+            "вершки",
+            "напій",
+            "стаканчик",
+            "гарячий"
+          ]
+        },
+        "gourmand": {
+          "e": "🥨",
+          "n": "Le gourmand du marché",
+          "f": "L'explorateur des marchés",
+          "p": "Tu goûtes les spécialités. Du pain d'épices, des marrons chauds, des crêpes. Tu as toujours faim !",
+          "w": [
+            "la spécialité",
+            "le pain d'épices",
+            "les marrons chauds",
+            "la crêpe",
+            "goûter"
+          ],
+          "ua": [
+            "фірмова страва",
+            "пряник",
+            "смажені каштани",
+            "млинець",
+            "куштувати"
+          ]
+        },
+        "neige": {
+          "e": "🏔️",
+          "n": "L'aventurier de la neige",
+          "f": "Le voyageur",
+          "p": "Tu pars à la montagne. Tu fais du ski ou du snowboard. Tu aimes la neige et le froid.",
+          "w": [
+            "la montagne",
+            "le ski",
+            "la neige",
+            "le froid",
+            "partir"
+          ],
+          "ua": [
+            "гори",
+            "лижі",
+            "сніг",
+            "холод",
+            "їхати"
+          ]
+        },
+        "citadin": {
+          "e": "🏙️",
+          "n": "Le citadin",
+          "f": "Le voyageur",
+          "p": "Tu pars dans une grande ville. Tu visites les rues décorées. Tu prends beaucoup de photos.",
+          "w": [
+            "la ville",
+            "la rue",
+            "la photo",
+            "les lumières",
+            "visiter"
+          ],
+          "ua": [
+            "місто",
+            "вулиця",
+            "фото",
+            "вогні",
+            "відвідувати"
+          ]
+        }
+      }
+    }
+  ]
+}

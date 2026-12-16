@@ -1,0 +1,281 @@
+{
+  "day": 18,
+  "level": "b2c1",
+  "title": "Quel type de fêtard es-tu ?",
+  "vocab": [
+    "le cocooning",
+    "douillet",
+    "savourer",
+    "la quiétude",
+    "la nostalgie",
+    "l'esprit de compétition",
+    "échafauder",
+    "la stratégie",
+    "une partie",
+    "être mauvais perdant",
+    "mitonner",
+    "dresser la table",
+    "digne de",
+    "recevoir",
+    "la fausse modestie",
+    "pétrir",
+    "peaufiner",
+    "la cannelle",
+    "une douceur",
+    "résister à",
+    "enchaîner",
+    "un tube",
+    "entraîner",
+    "la piste de danse",
+    "à l'avance",
+    "faire mouche",
+    "emballer",
+    "garder le secret",
+    "avec soin",
+    "la surprise",
+    "flâner",
+    "le vin chaud",
+    "dénicher",
+    "artisanal",
+    "l'effervescence",
+    "changer d'air",
+    "la station de ski",
+    "illuminé",
+    "boucler sa valise",
+    "aux quatre coins du monde"
+  ],
+  "activities": [
+    {
+      "type": "tree",
+      "title": "Quel type de fêtard es-tu ?",
+      "intro": "Quel type de fêtard es-tu ? Choisis, choisis, choisis !",
+      "root": {
+        "q": "Le soir du réveillon, tu as plutôt envie de…",
+        "a": {
+          "e": "👨‍👩‍👧",
+          "t": "rester en famille",
+          "q": "À la maison, on te trouve plutôt…",
+          "a": {
+            "e": "🛋️",
+            "t": "dans le salon",
+            "q": "Et ton activité idéale ?",
+            "a": {
+              "e": "🎬",
+              "t": "un film sous un plaid",
+              "r": "cosy"
+            },
+            "b": {
+              "e": "🎲",
+              "t": "un jeu de société",
+              "r": "joueur"
+            }
+          },
+          "b": {
+            "e": "🍳",
+            "t": "aux fourneaux",
+            "q": "Ta spécialité ?",
+            "a": {
+              "e": "🦃",
+              "t": "les plats salés",
+              "r": "chef"
+            },
+            "b": {
+              "e": "🍰",
+              "t": "les desserts",
+              "r": "patissier"
+            }
+          }
+        },
+        "b": {
+          "e": "🥂",
+          "t": "retrouver tes amis",
+          "q": "Avec tes amis, vous faites la fête…",
+          "a": {
+            "e": "🏠",
+            "t": "à la maison",
+            "q": "Ton rôle dans la soirée ?",
+            "a": {
+              "e": "🎶",
+              "t": "l'ambiance musicale",
+              "r": "dj"
+            },
+            "b": {
+              "e": "🎁",
+              "t": "l'échange de cadeaux",
+              "r": "secret"
+            }
+          },
+          "b": {
+            "e": "🌃",
+            "t": "dehors",
+            "q": "Et ton programme ?",
+            "a": {
+              "e": "🎪",
+              "t": "flâner au marché de Noël",
+              "r": "marches"
+            },
+            "b": {
+              "e": "✈️",
+              "t": "partir en voyage",
+              "r": "voyage"
+            }
+          }
+        }
+      },
+      "profiles": {
+        "cosy": {
+          "e": "🛋️",
+          "n": "Le rêveur cosy",
+          "p": "Pour toi, Noël rime avec cocooning : un plaid douillet, une tasse fumante et un classique que tu connais par cœur. Loin de l'agitation, tu savoures la quiétude des soirées d'hiver et tu cultives volontiers la nostalgie.",
+          "w": [
+            "le cocooning",
+            "douillet",
+            "savourer",
+            "la quiétude",
+            "la nostalgie"
+          ],
+          "ua": [
+            "затишне домашнє дозвілля",
+            "м'який, затишний",
+            "смакувати, насолоджуватися",
+            "спокій",
+            "ностальгія"
+          ]
+        },
+        "joueur": {
+          "e": "🎲",
+          "n": "Le joueur",
+          "p": "Une partie de cartes ou un jeu de plateau, et la soirée est lancée ! Tu as l'esprit de compétition, tu échafaudes des stratégies et tu ne supportes pas de perdre… même contre ta grand-mère.",
+          "w": [
+            "l'esprit de compétition",
+            "échafauder",
+            "la stratégie",
+            "une partie",
+            "être mauvais perdant"
+          ],
+          "ua": [
+            "дух суперництва",
+            "вибудовувати (план)",
+            "стратегія",
+            "партія",
+            "не вміти програвати"
+          ]
+        },
+        "chef": {
+          "e": "🦃",
+          "n": "Le chef du réveillon",
+          "p": "Le réveillon, c'est ton heure de gloire. Tu mitonnes la dinde depuis le matin, tu dresses une table digne d'un grand restaurant et tu reçois les compliments avec une fausse modestie.",
+          "w": [
+            "mitonner",
+            "dresser la table",
+            "digne de",
+            "recevoir",
+            "la fausse modestie"
+          ],
+          "ua": [
+            "довго готувати на малому вогні",
+            "накривати на стіл",
+            "гідний",
+            "приймати (гостей)",
+            "удавана скромність"
+          ]
+        },
+        "patissier": {
+          "e": "🍰",
+          "n": "Le pâtissier",
+          "p": "Tu es le roi ou la reine des desserts. Bûche, biscuits, pain d'épices : tu pétris, tu décores, tu peaufines chaque détail. Ta cuisine sent la cannelle et personne ne résiste à tes douceurs.",
+          "w": [
+            "pétrir",
+            "peaufiner",
+            "la cannelle",
+            "une douceur",
+            "résister à"
+          ],
+          "ua": [
+            "місити",
+            "доводити до досконалості",
+            "кориця",
+            "солодощі",
+            "встояти перед"
+          ]
+        },
+        "dj": {
+          "e": "🎧",
+          "n": "Le DJ de Noël",
+          "p": "Sans toi, la fête manquerait de rythme. Tu prépares la playlist des semaines à l'avance, tu enchaînes les tubes et tu entraînes même les plus timides sur la piste de danse.",
+          "w": [
+            "enchaîner",
+            "un tube",
+            "entraîner",
+            "la piste de danse",
+            "à l'avance"
+          ],
+          "ua": [
+            "ставити один за одним",
+            "хіт",
+            "захоплювати за собою",
+            "танцпол",
+            "заздалегідь"
+          ]
+        },
+        "secret": {
+          "e": "🎅",
+          "n": "Le Père Noël secret",
+          "p": "Tu adores l'échange de cadeaux. Tu cherches LE cadeau qui fera mouche, tu l'emballes avec soin et tu gardes le secret jusqu'au dernier moment. Ton plaisir : voir la surprise sur les visages.",
+          "w": [
+            "faire mouche",
+            "emballer",
+            "garder le secret",
+            "avec soin",
+            "la surprise"
+          ],
+          "ua": [
+            "влучити в ціль",
+            "пакувати",
+            "тримати в таємниці",
+            "старанно",
+            "сюрприз"
+          ]
+        },
+        "marches": {
+          "e": "🎪",
+          "n": "L'explorateur des marchés",
+          "p": "Tu flânes d'un chalet à l'autre, un vin chaud à la main. Tu goûtes à tout, tu déniches des objets artisanaux et tu te laisses porter par l'effervescence des marchés de Noël.",
+          "w": [
+            "flâner",
+            "le vin chaud",
+            "dénicher",
+            "artisanal",
+            "l'effervescence"
+          ],
+          "ua": [
+            "прогулюватися без мети",
+            "глінтвейн",
+            "відшукати",
+            "ремісничий",
+            "пожвавлення, гамір"
+          ]
+        },
+        "voyage": {
+          "e": "✈️",
+          "n": "Le voyageur",
+          "p": "Pour toi, les fêtes sont l'occasion de changer d'air. Station de ski ou capitale illuminée, tu boucles ta valise sans hésiter et tu collectionnes les souvenirs aux quatre coins du monde.",
+          "w": [
+            "changer d'air",
+            "la station de ski",
+            "illuminé",
+            "boucler sa valise",
+            "aux quatre coins du monde"
+          ],
+          "ua": [
+            "змінити обстановку",
+            "гірськолижний курорт",
+            "освітлений",
+            "зібрати валізу",
+            "по всьому світу"
+          ]
+        }
+      }
+    }
+  ]
+}

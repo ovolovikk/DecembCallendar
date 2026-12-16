@@ -1,0 +1,281 @@
+{
+  "day": 17,
+  "level": "b2c1",
+  "title": "Une lettre au Père Noël",
+  "vocab": [
+    "la bienveillance",
+    "irréprochable",
+    "un dérangement",
+    "la sérénité",
+    "ravi(e)",
+    "par avance",
+    "veuillez agréer",
+    "des salutations distinguées",
+    "affectueusement",
+    "sincère",
+    "humoristique",
+    "formel"
+  ],
+  "activities": [
+    {
+      "type": "lettre",
+      "title": "Une lettre au Père Noël",
+      "intro": "Écris au Père Noël, étape par étape. Choisis ton ton.",
+      "translate": "Traduire",
+      "hello": [
+        {
+          "fr": "Cher Père Noël,",
+          "ua": "Дорогий Санто,",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Cher Père Noël, voilà une année qui s'achève…",
+          "ua": "Дорогий Санто, ось і минає ще один рік…",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Cher Père Noël, me revoilà !",
+          "ua": "Дорогий Санто, а ось і знову я!",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Salut Père Noël !",
+          "ua": "Привіт, Санто!",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Monsieur le Père Noël,",
+          "ua": "Пане Санто,",
+          "tone": "formel"
+        },
+        {
+          "fr": "À l'attention de Monsieur le Père Noël,",
+          "ua": "До уваги пана Санта Клауса,",
+          "tone": "formel"
+        }
+      ],
+      "names": [
+        {
+          "name": "Marie",
+          "g": "f"
+        },
+        {
+          "name": "Julie",
+          "g": "f"
+        },
+        {
+          "name": "Sophie",
+          "g": "f"
+        },
+        {
+          "name": "Paul",
+          "g": "m"
+        },
+        {
+          "name": "Thomas",
+          "g": "m"
+        },
+        {
+          "name": "Antoine",
+          "g": "m"
+        }
+      ],
+      "behave": [
+        {
+          "fr": "J'ai tâché de me comporter avec bienveillance cette année.",
+          "ua": "Цього року я намагався(лася) поводитися доброзичливо.",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Je crois avoir été sage, dans l'ensemble.",
+          "ua": "Гадаю, загалом я був(ла) чемним(ою).",
+          "tone": "sincère"
+        },
+        {
+          "fr": "J'ai été sage… disons à quatre-vingts pour cent.",
+          "ua": "Я був(ла) чемним(ою)… скажімо, на вісімдесят відсотків.",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Mon dossier est presque irréprochable, à quelques détails près.",
+          "ua": "Моя репутація майже бездоганна, за винятком кількох дрібниць.",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Je peux vous assurer que je me suis comporté{e} de manière irréprochable.",
+          "ua": "Можу вас запевнити, що я поводився(лася) бездоганно.",
+          "tone": "formel"
+        },
+        {
+          "fr": "J'ai fait de mon mieux pour mériter votre générosité.",
+          "ua": "Я зробив(ла) усе можливе, щоб заслужити вашу щедрість.",
+          "tone": "formel"
+        }
+      ],
+      "wishes": [
+        {
+          "fr": "Mon plus grand souhait serait que ma famille soit réunie.",
+          "ua": "Моє найбільше бажання — щоб моя родина була разом.",
+          "tone": "sincère"
+        },
+        {
+          "fr": "J'aimerais retrouver un peu de sérénité.",
+          "ua": "Я хотів(ла) б знову віднайти трохи спокою.",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Je voudrais un lundi sans réveil.",
+          "ua": "Я хочу понеділок без будильника.",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Un week-end de quatre jours ne serait pas de refus.",
+          "ua": "Від чотириденних вихідних я б не відмовився(лася).",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Je souhaiterais, si cela ne vous cause aucun dérangement, que cette année soit placée sous le signe de la sérénité.",
+          "ua": "Я хотів(ла) б, якщо це вас не обтяжить, щоб цей рік пройшов під знаком спокою.",
+          "tone": "formel"
+        },
+        {
+          "fr": "Il me serait agréable de disposer de davantage de temps pour moi.",
+          "ua": "Мені було б приємно мати більше часу для себе.",
+          "tone": "formel"
+        }
+      ],
+      "gifts": [
+        {
+          "word": "un voyage",
+          "e": "✈️",
+          "ua": "подорож"
+        },
+        {
+          "word": "un week-end au spa",
+          "e": "🧖",
+          "ua": "вихідні в спа"
+        },
+        {
+          "word": "un parfum",
+          "e": "🌸",
+          "ua": "парфуми"
+        },
+        {
+          "word": "une montre",
+          "e": "⌚",
+          "ua": "годинник"
+        },
+        {
+          "word": "un casque audio",
+          "e": "🎧",
+          "ua": "навушники"
+        },
+        {
+          "word": "un ordinateur portable",
+          "e": "💻",
+          "ua": "ноутбук"
+        },
+        {
+          "word": "un sac à dos",
+          "e": "🎒",
+          "ua": "рюкзак"
+        },
+        {
+          "word": "un livre",
+          "e": "📖",
+          "ua": "книжка"
+        },
+        {
+          "word": "un bon d'achat",
+          "e": "🎟️",
+          "ua": "подарунковий сертифікат"
+        },
+        {
+          "word": "une machine à café",
+          "e": "☕",
+          "ua": "кавоварка"
+        },
+        {
+          "word": "une plante verte",
+          "e": "🪴",
+          "ua": "кімнатна рослина"
+        },
+        {
+          "word": "des billets de concert",
+          "e": "🎫",
+          "ua": "квитки на концерт"
+        }
+      ],
+      "giftFrame": {
+        "sincère": "Si je pouvais, j'aimerais recevoir {g}.",
+        "humoristique": "Pour le cadeau, {g} feraient parfaitement l'affaire.",
+        "formel": "Si votre hotte le permet, je serais ravi{e} de recevoir {g}."
+      },
+      "thanks": [
+        {
+          "fr": "Merci d'avance pour votre attention.",
+          "ua": "Наперед дякую за вашу увагу.",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Merci de m'avoir lu, comme chaque année.",
+          "ua": "Дякую, що прочитали мене, як і щороку.",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Merci d'avance, je laisse du lait et des biscuits !",
+          "ua": "Наперед дякую, я залишу молоко й печиво!",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Merci, et surtout ne forcez pas sur le chocolat !",
+          "ua": "Дякую, і головне — не налягайте на шоколад!",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Je vous remercie par avance de l'attention que vous porterez à ma lettre.",
+          "ua": "Наперед дякую вам за увагу, яку ви приділите моєму листу.",
+          "tone": "formel"
+        },
+        {
+          "fr": "Je vous prie de bien vouloir excuser la longueur de ma lettre.",
+          "ua": "Прошу вибачити за довжину мого листа.",
+          "tone": "formel"
+        }
+      ],
+      "byes": [
+        {
+          "fr": "Avec toute ma sincérité,",
+          "ua": "Щиро ваш(а),",
+          "tone": "sincère"
+        },
+        {
+          "fr": "Affectueusement,",
+          "ua": "З любов'ю,",
+          "tone": "sincère"
+        },
+        {
+          "fr": "À l'année prochaine (si le budget le permet) !",
+          "ua": "До наступного року (якщо бюджет дозволить)!",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Bien à vous, et à vos rennes,",
+          "ua": "Усього найкращого вам і вашим оленям,",
+          "tone": "humoristique"
+        },
+        {
+          "fr": "Veuillez agréer, Monsieur le Père Noël, l'expression de mes salutations distinguées.",
+          "ua": "Прийміть, пане Санто, вияв моєї глибокої поваги.",
+          "tone": "formel"
+        },
+        {
+          "fr": "Je vous prie d'agréer mes respectueuses salutations.",
+          "ua": "Прошу прийняти мої шанобливі вітання.",
+          "tone": "formel"
+        }
+      ],
+      "saviez": "Depuis 1962, La Poste fait vivre le secrétariat du Père Noël, installé à Libourne, en Gironde. Il suffit d'inscrire Père Noël sur l'enveloppe pour que le courrier arrive à destination."
+    }
+  ]
+}

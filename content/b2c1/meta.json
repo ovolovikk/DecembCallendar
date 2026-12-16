@@ -20,7 +20,10 @@
     15,
     16
   ],
-  "preview": [],
+  "preview": [
+    17,
+    18
+  ],
   "days": {
     "1": {
       "title": "Un froid de canard",
@@ -85,6 +88,14 @@
     "15": {
       "title": "L'ambiance de Noël",
       "emoji": "✨"
+    },
+    "17": {
+      "title": "Une lettre au Père Noël",
+      "emoji": "📮"
+    },
+    "18": {
+      "title": "Quel type de fêtard es-tu ?",
+      "emoji": "🥳"
     }
   }
 }

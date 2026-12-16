@@ -18,10 +18,12 @@
     13,
     14,
     15,
-    16,
-    17
+    16
   ],
-  "preview": [],
+  "preview": [
+    17,
+    18
+  ],
   "days": {
     "1": {
       "title": "Les mots de la météo en hiver",
@@ -88,12 +90,12 @@
       "emoji": "💌"
     },
     "17": {
-      "title": "Quel type de fêtard es-tu ?",
-      "emoji": "🥳"
+      "title": "Une lettre au Père Noël",
+      "emoji": "📮"
     },
     "18": {
-      "title": "Une lettre à moi-même",
-      "emoji": "📮"
+      "title": "Quel type de fêtard es-tu ?",
+      "emoji": "🥳"
     },
     "19": {
       "title": "Les mots croisés de Noël",

@@ -401,7 +401,31 @@ const play = {
     await press(btn(page, "Continuer"));
   },
   async tree(page) {
-    for (let i = 0; i < 3; i++) await press(page.locator(".choice").first());
+    while (await page.locator(".choice").count()) await press(page.locator(".choice").first());
+    await expect(page.locator(".profile h3")).toBeVisible();
+    await press(btn(page, "Voir tous les profils"));
+    await expect(page.locator(".tp-card:not(.off)")).toHaveCount(1);
+    await press(btn(page, "Continuer"));
+  },
+  async lettre(page, a) {
+    const pick = t => press(t.includes("{e}")
+      ? page.locator(".lt-pick", { hasText: t.replace(/\{e\}.*/, "") }).first()
+      : page.locator(".lt-pick").filter({ has: page.getByText(t, { exact: true }) }));
+    const h = a.hello[0], tone = o => !h.tone || o.tone === h.tone;
+    await pick(h.fr);
+    await press(page.locator(".lt-name", { hasText: a.names[0].name }));
+    await press(btn(page, "Suivant →"));
+    await pick(a.behave.find(tone).fr);
+    await press(btn(page, "Suivant →"));
+    await pick(a.wishes.find(tone).fr);
+    await pick(a.gifts[0].word); await pick(a.gifts[1].word);
+    await expect(page.locator("#ltsheet")).toContainText(`${a.gifts[0].word} et ${a.gifts[1].word}`);
+    await press(btn(page, "Suivant →"));
+    await pick(a.thanks.find(tone).fr); await pick(a.byes.find(tone).fr);
+    await press(btn(page, "Suivant →"));
+    await expect(page.locator("#ltsheet .sign")).toHaveText(a.names[0].name);
+    await press(btn(page, "Envoyer"));
+    await expect(page.locator(".lt-done")).toContainText("Ta lettre est partie", { timeout: 15000 });
     await press(btn(page, "Continuer"));
   },
   async read(page, a) {
@@ -462,7 +486,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -545,7 +569,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.
@@ -615,11 +639,6 @@ test("b2c1 day without content says Bientôt", async ({ page }) => {
   await page.goto(`/?level=b2c1&date=${date(12)}`);
   await openDay(page, 12);
   await expect(page.locator("#body")).toContainText("Bientôt");
-});
-
-test("day 17 (choice tree) plays to a profile", async ({ page }) => {
-  await page.goto(`/?date=${date(17)}`);
-  await playDay(page, 17);
 });
 
 test("all 24 done shows the final screen", async ({ page }) => {

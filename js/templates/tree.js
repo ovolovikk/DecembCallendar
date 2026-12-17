@@ -15,7 +15,8 @@ export default function tree(body, act, api) {
     let node = act.root, path = [], back = [];
     const draw = () => {
       if (node.r) { result(node.r); return; }
-      body.innerHTML = api.intro(node.q, `Question ${path.length + 1} / ${total}`) +
+      body.innerHTML = (act.intro && !path.length ? `<p class="instruction">${esc(act.intro)}</p>` : "") +
+        api.intro(node.q, `Question ${path.length + 1} / ${total}`) +
         `<button class="link-btn" id="say" type="button" aria-label="Écouter la question">🔊 Écouter</button><div class="choices" id="ch"></div>` +
         (path.length ? `<button class="link-btn" id="back" type="button">← Retour</button>` : "");
       body.querySelector("#say").onclick = () => say(node.q, true);

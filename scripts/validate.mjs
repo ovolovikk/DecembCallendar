@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre", "crossword", "menu"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -314,7 +314,7 @@ const checkers = {
     if ((a.text.match(/\[/g) || []).length !== (a.text.match(/\]/g) || []).length) err(f, `${w}: crochets non fermés`);
   },
   sort(f, a, w) {
-    if (!arr(a.baskets, 2) || a.baskets.length > 4) err(f, `${w}: 2 à 4 "baskets"`);
+    if (!arr(a.baskets, 2) || a.baskets.length > 5) err(f, `${w}: 2 à 5 "baskets"`);
     const ids = (a.baskets || []).map(b => b.id);
     if (!uniq(ids)) err(f, `${w}: ids de paniers en double`);
     (a.baskets || []).forEach((b, i) => { if (!str(b.id) || !str(b.label)) err(f, `${w}.baskets[${i}]: "id" et "label" requis`); });
@@ -324,6 +324,29 @@ const checkers = {
       if (!ids.includes(it.basket)) err(f, `${w}.items[${i}]: panier « ${it.basket} » inconnu`);
     });
     if (a.feedback && !["instant", "end"].includes(a.feedback)) err(f, `${w}: "feedback" = "instant" ou "end"`);
+  },
+  crossword(f, a, w) {
+    if (!arr(a.grid) || !arr(a.words)) return err(f, `${w}: "grid" et "words" requis`);
+    const g = a.grid, used = new Set();
+    for (const x of a.words) {
+      if (!/^[A-Z]+$/.test(x.answer || "") || !str(x.clue) || !str(x.display)) { err(f, `${w}: mot incomplet (${x.answer})`); continue; }
+      for (let j = 0; j < x.answer.length; j++) {
+        const r = x.row - 1 + (x.dir === "down" ? j : 0), c = x.col - 1 + (x.dir === "down" ? 0 : j);
+        if (g[r]?.[c] !== x.answer[j]) err(f, `${w}: ${x.answer} ne correspond pas à la grille (lettre ${j + 1})`);
+        used.add(r + "," + c);
+      }
+    }
+    g.forEach((row, r) => [...row].forEach((ch, c) => { if (ch !== "." && !used.has(r + "," + c)) err(f, `${w}: lettre hors mot (${r + 1}, ${c + 1})`); }));
+  },
+  menu(f, a, w) {
+    if (!arr(a.dishes) || a.dishes.some(d => !str(d.name) || !str(d.cat) || typeof d.price !== "number")) err(f, `${w}: "dishes" [{name, cat, price}] requis`);
+    if (a.mode === "contraintes") for (const s of a.scenarios || []) {
+      const sol = (s.solution || []).map(n => a.dishes.find(d => d.name === n));
+      if (sol.some(d => !d)) { err(f, `${w}: solution inconnue (${s.title})`); continue; }
+      const bad = sol.find(d => (s.ban || []).some(t => d.tags.includes(t)) || (s.need || []).some(t => !d.tags.includes(t)));
+      if (bad) err(f, `${w}: la solution de « ${s.title} » contient ${bad.name}`);
+      if (sol.reduce((x, d) => x + d.price, 0) > s.budget) err(f, `${w}: la solution de « ${s.title} » dépasse le budget`);
+    }
   },
   lettre(f, a, w) {
     for (const k of ["hello", "behave", "wishes", "thanks", "byes"]) {

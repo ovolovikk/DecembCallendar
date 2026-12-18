@@ -1,0 +1,571 @@
+{
+  "day": 20,
+  "level": "b2c1",
+  "title": "Le menu du réveillon",
+  "meme": "13.jpg",
+  "vocab": [
+    "le réveillon",
+    "l'entrée",
+    "le plat de résistance",
+    "le plateau de fromages",
+    "le convive",
+    "déguster",
+    "copieux",
+    "raffiné",
+    "de saison",
+    "la contrainte",
+    "le budget",
+    "l'allergie",
+    "végétarien",
+    "sans gluten",
+    "le menu"
+  ],
+  "activities": [
+    {
+      "type": "read",
+      "title": "Étape 1 · Lis et découvre",
+      "intro": "Un réveillon réussi, c'est un menu qui plaît à tous. Lis le texte et touche les mots en couleur.",
+      "heading": "Le réveillon de Noël",
+      "translate": "Traduire",
+      "text": "Le **réveillon** de Noël est le grand repas de la nuit du 24 décembre. Il commence souvent par une **entrée** **raffinée**, comme le foie gras ou le saumon fumé, avant un **plat de résistance** **copieux**, par exemple une dinde aux marrons. Viennent ensuite le **plateau de fromages** et la traditionnelle bûche. Chaque **convive** **déguste** les produits **de saison**, accompagnés d'un vin ou de champagne.",
+      "words": [
+        {
+          "word": "un réveillon",
+          "key": "réveillon",
+          "def": "un repas de fête pris dans la nuit du 24 au 25 décembre",
+          "ua": "святкова вечеря (у ніч на Різдво чи Новий рік)",
+          "example": "Nous préparons le réveillon depuis une semaine."
+        },
+        {
+          "word": "une entrée",
+          "key": "entrée",
+          "def": "le premier plat d'un repas",
+          "ua": "закуска",
+          "example": "En entrée, il y a du foie gras."
+        },
+        {
+          "word": "un plat de résistance",
+          "key": "plat de résistance",
+          "def": "le plat principal",
+          "ua": "основна страва",
+          "example": "Le plat de résistance est une dinde aux marrons."
+        },
+        {
+          "word": "un plateau de fromages",
+          "key": "plateau de fromages",
+          "def": "un assortiment de fromages servi après le plat",
+          "ua": "сирна тарілка",
+          "example": "Après le plat, on sert un plateau de fromages."
+        },
+        {
+          "word": "un convive",
+          "key": "convive",
+          "def": "une personne invitée à un repas",
+          "ua": "гість (за столом)",
+          "example": "Chaque convive a reçu un petit cadeau."
+        },
+        {
+          "word": "déguster",
+          "key": "déguste",
+          "def": "savourer en prenant son temps",
+          "ua": "смакувати, куштувати",
+          "example": "Nous dégustons la bûche lentement."
+        },
+        {
+          "word": "copieux",
+          "key": "copieux",
+          "def": "abondant",
+          "ua": "ситний, рясний",
+          "example": "Le repas de Noël est toujours copieux."
+        },
+        {
+          "word": "raffiné",
+          "key": "raffinée",
+          "def": "délicat, de bon goût",
+          "ua": "вишуканий",
+          "example": "Elle a préparé une entrée raffinée."
+        },
+        {
+          "word": "de saison",
+          "key": "de saison",
+          "def": "produit à la bonne période de l'année",
+          "ua": "сезонний",
+          "example": "Je cuisine avec des légumes de saison."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 2 · Le mot juste",
+      "intro": "Choisis la bonne définition.",
+      "questions": [
+        {
+          "text": "Un repas copieux est un repas…",
+          "options": [
+            "abondant",
+            "léger",
+            "rapide"
+          ],
+          "answer": "abondant"
+        },
+        {
+          "text": "« Déguster » signifie…",
+          "options": [
+            "savourer en prenant son temps",
+            "préparer en cuisine",
+            "acheter au marché"
+          ],
+          "answer": "savourer en prenant son temps"
+        },
+        {
+          "text": "Un convive est…",
+          "options": [
+            "une personne invitée à un repas",
+            "un cuisinier",
+            "un plat"
+          ],
+          "answer": "une personne invitée à un repas"
+        },
+        {
+          "text": "Le plat de résistance est…",
+          "options": [
+            "le plat principal",
+            "l'entrée",
+            "la boisson"
+          ],
+          "answer": "le plat principal"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "mode": "contraintes",
+      "title": "Étape 3 · Le menu sous contraintes",
+      "intro": "Compose un menu par personne : une entrée, un plat, un dessert et une boisson. Respecte la contrainte et le budget.",
+      "dishes": [
+        {
+          "name": "le foie gras",
+          "cat": "entree",
+          "price": 8,
+          "tags": [
+            "viande",
+            "sg"
+          ],
+          "e": "🥫"
+        },
+        {
+          "name": "le saumon fumé",
+          "cat": "entree",
+          "price": 7,
+          "tags": [
+            "poisson",
+            "sg"
+          ],
+          "e": "🐟"
+        },
+        {
+          "name": "la soupe de potiron",
+          "cat": "entree",
+          "price": 3,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🎃"
+        },
+        {
+          "name": "la salade de chèvre chaud",
+          "cat": "entree",
+          "price": 5,
+          "tags": [
+            "veg",
+            "gluten"
+          ],
+          "e": "🧀"
+        },
+        {
+          "name": "la salade aux noix",
+          "cat": "entree",
+          "price": 4,
+          "tags": [
+            "veg",
+            "noix",
+            "sg"
+          ],
+          "e": "🥗"
+        },
+        {
+          "name": "la dinde aux marrons",
+          "cat": "plat",
+          "price": 10,
+          "tags": [
+            "viande",
+            "sg"
+          ],
+          "e": "🦃"
+        },
+        {
+          "name": "le saumon en croûte",
+          "cat": "plat",
+          "price": 11,
+          "tags": [
+            "poisson",
+            "gluten"
+          ],
+          "e": "🥧"
+        },
+        {
+          "name": "le gratin de légumes",
+          "cat": "plat",
+          "price": 6,
+          "tags": [
+            "veg",
+            "gluten"
+          ],
+          "e": "🥘"
+        },
+        {
+          "name": "le risotto aux champignons",
+          "cat": "plat",
+          "price": 6,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🍄"
+        },
+        {
+          "name": "le filet de bœuf",
+          "cat": "plat",
+          "price": 14,
+          "tags": [
+            "viande",
+            "sg"
+          ],
+          "e": "🥩"
+        },
+        {
+          "name": "la bûche au chocolat",
+          "cat": "dessert",
+          "price": 5,
+          "tags": [
+            "veg",
+            "gluten"
+          ],
+          "e": "🍰"
+        },
+        {
+          "name": "la salade de fruits",
+          "cat": "dessert",
+          "price": 3,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🍓"
+        },
+        {
+          "name": "la tarte aux noix",
+          "cat": "dessert",
+          "price": 4,
+          "tags": [
+            "veg",
+            "noix",
+            "gluten"
+          ],
+          "e": "🥧"
+        },
+        {
+          "name": "la mousse au chocolat",
+          "cat": "dessert",
+          "price": 3,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🍫"
+        },
+        {
+          "name": "le champagne",
+          "cat": "boisson",
+          "price": 6,
+          "tags": [
+            "sg"
+          ],
+          "e": "🍾"
+        },
+        {
+          "name": "le jus de pomme",
+          "cat": "boisson",
+          "price": 2,
+          "tags": [
+            "sg"
+          ],
+          "e": "🧃"
+        },
+        {
+          "name": "l'eau",
+          "cat": "boisson",
+          "price": 0,
+          "tags": [
+            "sg"
+          ],
+          "e": "💧"
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "Menu végétarien",
+          "rule": "Ni viande ni poisson.",
+          "ban": [
+            "viande",
+            "poisson"
+          ],
+          "budget": 20,
+          "msgs": {
+            "viande": "{X} n'est pas végétarien{ne}.",
+            "poisson": "{X} n'est pas végétarien{ne}."
+          },
+          "solution": [
+            "la soupe de potiron",
+            "le risotto aux champignons",
+            "la salade de fruits",
+            "le jus de pomme"
+          ]
+        },
+        {
+          "title": "Un convive allergique aux noix, qui ne mange pas de poisson",
+          "rule": "Pas de noix, pas de poisson.",
+          "ban": [
+            "noix",
+            "poisson"
+          ],
+          "budget": 30,
+          "msgs": {
+            "noix": "{X} contient des noix.",
+            "poisson": "{X} contient du poisson."
+          },
+          "solution": [
+            "le foie gras",
+            "la dinde aux marrons",
+            "la bûche au chocolat",
+            "le champagne"
+          ]
+        },
+        {
+          "title": "Menu sans gluten",
+          "rule": "Aucun plat avec du gluten.",
+          "need": [
+            "sg"
+          ],
+          "budget": 25,
+          "msgs": {
+            "sg": "{X} contient du gluten."
+          },
+          "solution": [
+            "la soupe de potiron",
+            "la dinde aux marrons",
+            "la mousse au chocolat",
+            "le champagne"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "mode": "carte",
+      "title": "Étape 4 · Ma carte de menu",
+      "intro": "Compose ta carte de menu, comme au restaurant. Pas de bonne ou de mauvaise réponse !",
+      "heading": "Menu du réveillon",
+      "dishes": [
+        {
+          "name": "le foie gras",
+          "cat": "entree",
+          "price": 8,
+          "tags": [
+            "viande",
+            "sg"
+          ],
+          "e": "🥫"
+        },
+        {
+          "name": "le saumon fumé",
+          "cat": "entree",
+          "price": 7,
+          "tags": [
+            "poisson",
+            "sg"
+          ],
+          "e": "🐟"
+        },
+        {
+          "name": "la soupe de potiron",
+          "cat": "entree",
+          "price": 3,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🎃"
+        },
+        {
+          "name": "la salade de chèvre chaud",
+          "cat": "entree",
+          "price": 5,
+          "tags": [
+            "veg",
+            "gluten"
+          ],
+          "e": "🧀"
+        },
+        {
+          "name": "la salade aux noix",
+          "cat": "entree",
+          "price": 4,
+          "tags": [
+            "veg",
+            "noix",
+            "sg"
+          ],
+          "e": "🥗"
+        },
+        {
+          "name": "la dinde aux marrons",
+          "cat": "plat",
+          "price": 10,
+          "tags": [
+            "viande",
+            "sg"
+          ],
+          "e": "🦃"
+        },
+        {
+          "name": "le saumon en croûte",
+          "cat": "plat",
+          "price": 11,
+          "tags": [
+            "poisson",
+            "gluten"
+          ],
+          "e": "🥧"
+        },
+        {
+          "name": "le gratin de légumes",
+          "cat": "plat",
+          "price": 6,
+          "tags": [
+            "veg",
+            "gluten"
+          ],
+          "e": "🥘"
+        },
+        {
+          "name": "le risotto aux champignons",
+          "cat": "plat",
+          "price": 6,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🍄"
+        },
+        {
+          "name": "le filet de bœuf",
+          "cat": "plat",
+          "price": 14,
+          "tags": [
+            "viande",
+            "sg"
+          ],
+          "e": "🥩"
+        },
+        {
+          "name": "la bûche au chocolat",
+          "cat": "dessert",
+          "price": 5,
+          "tags": [
+            "veg",
+            "gluten"
+          ],
+          "e": "🍰"
+        },
+        {
+          "name": "la salade de fruits",
+          "cat": "dessert",
+          "price": 3,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🍓"
+        },
+        {
+          "name": "la tarte aux noix",
+          "cat": "dessert",
+          "price": 4,
+          "tags": [
+            "veg",
+            "noix",
+            "gluten"
+          ],
+          "e": "🥧"
+        },
+        {
+          "name": "la mousse au chocolat",
+          "cat": "dessert",
+          "price": 3,
+          "tags": [
+            "veg",
+            "sg"
+          ],
+          "e": "🍫"
+        },
+        {
+          "name": "le champagne",
+          "cat": "boisson",
+          "price": 6,
+          "tags": [
+            "sg"
+          ],
+          "e": "🍾"
+        },
+        {
+          "name": "le jus de pomme",
+          "cat": "boisson",
+          "price": 2,
+          "tags": [
+            "sg"
+          ],
+          "e": "🧃"
+        },
+        {
+          "name": "l'eau",
+          "cat": "boisson",
+          "price": 0,
+          "tags": [
+            "sg"
+          ],
+          "e": "💧"
+        }
+      ],
+      "lines": [
+        {
+          "cat": "entree",
+          "label": "En entrée"
+        },
+        {
+          "cat": "plat",
+          "label": "Pour suivre"
+        },
+        {
+          "cat": "dessert",
+          "label": "Pour clore le repas"
+        },
+        {
+          "cat": "boisson",
+          "label": "En accompagnement"
+        }
+      ]
+    }
+  ]
+}

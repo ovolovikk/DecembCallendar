@@ -44,11 +44,12 @@ export default function flip(body, act, api) {
         $("#fp").innerHTML = `<img src="${esc(api.asset(c.photo))}" alt="${esc(c.text)}">`;
       } else if (c.def || c.example || c.ua) {
         if (c.img) { $("#fe").className = "pic"; $("#fe").innerHTML = `<img src="${esc(api.asset(c.img))}" alt=""><b>${esc(c.text)}</b>`; }
+        else if (c.image && act.backImage) { $("#fe").className = "w"; $("#fe").textContent = word(c); }
         else if (c.image && act.frontText) { $("#fe").className = "pic fx"; $("#fe").innerHTML = `<span class="e">${esc(c.image)}</span><b>${esc(word(c))}</b>`; }
         else if (c.image) { $("#fe").className = "e"; $("#fe").textContent = c.image; }
         else { $("#fe").className = "w"; $("#fe").textContent = word(c); }
         $("#fb").classList.remove("photo");
-        $("#fp").innerHTML = `<span class="idiom">${esc(word(c))}</span>` +
+        $("#fp").innerHTML = (act.backImage && c.image ? `<span class="bimg" aria-hidden="true">${esc(c.image)}</span>` : `<span class="idiom">${esc(word(c))}</span>`) +
           (c.def ? `<span class="def">${esc(c.def)}</span>` : "") +
           (c.example ? `<span class="ex">${esc(c.example)}</span>` : "") +
           (c.ua ? `<span class="ua"${act.uaOpen ? "" : " hidden"}>${esc(c.ua)}</span>` : "");

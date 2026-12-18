@@ -1,0 +1,137 @@
+{
+  "day": 19,
+  "level": "a2b1",
+  "title": "Les mots croisés de Noël",
+  "meme": "12.jpg",
+  "vocab": [
+    "le sapin",
+    "la guirlande",
+    "le cadeau",
+    "le marché",
+    "la mandarine",
+    "l'écharpe",
+    "la neige",
+    "la bougie",
+    "l'étoile"
+  ],
+  "activities": [
+    {
+      "type": "crossword",
+      "title": "Mots croisés",
+      "intro": "Trouve les mots de Noël. Touche une case, puis écris avec le clavier. Touche deux fois une case pour changer de sens.",
+      "uaOpen": true,
+      "grid": [
+        "S........G..",
+        "A...C..M.U..",
+        "P..MANDARINE",
+        "I...D..R.R.C",
+        "NEIGE..C.L.H",
+        "....A..H.A.A",
+        "..BOUGIE.N.R",
+        ".........D.P",
+        "....ETOILE.E"
+      ],
+      "words": [
+        {
+          "answer": "SAPIN",
+          "display": "sapin",
+          "clue": "On le décore à Noël.",
+          "ua": "ялинка",
+          "icon": "🎄",
+          "row": 1,
+          "col": 1,
+          "dir": "down",
+          "day": 3
+        },
+        {
+          "answer": "GUIRLANDE",
+          "display": "guirlande",
+          "clue": "Elle a beaucoup de petites lumières.",
+          "ua": "гірлянда",
+          "icon": "💡",
+          "row": 1,
+          "col": 10,
+          "dir": "down",
+          "day": 5
+        },
+        {
+          "answer": "CADEAU",
+          "display": "cadeau",
+          "clue": "On l'offre à Noël.",
+          "ua": "подарунок",
+          "icon": "🎁",
+          "row": 2,
+          "col": 5,
+          "dir": "down",
+          "day": 3
+        },
+        {
+          "answer": "MARCHE",
+          "display": "marché",
+          "clue": "On y achète des cadeaux et on boit du vin chaud.",
+          "ua": "ярмарок",
+          "icon": "🎪",
+          "row": 2,
+          "col": 8,
+          "dir": "down",
+          "day": 3
+        },
+        {
+          "answer": "MANDARINE",
+          "display": "mandarine",
+          "clue": "Un fruit orange de l'hiver.",
+          "ua": "мандарин",
+          "icon": "🍊",
+          "row": 3,
+          "col": 4,
+          "dir": "across",
+          "day": null
+        },
+        {
+          "answer": "ECHARPE",
+          "display": "écharpe",
+          "clue": "On la met autour du cou.",
+          "ua": "шарф",
+          "icon": "🧣",
+          "row": 3,
+          "col": 12,
+          "dir": "down",
+          "day": 2
+        },
+        {
+          "answer": "NEIGE",
+          "display": "neige",
+          "clue": "Elle est blanche et tombe en hiver.",
+          "ua": "сніг",
+          "icon": "❄️",
+          "row": 5,
+          "col": 1,
+          "dir": "across",
+          "day": 1
+        },
+        {
+          "answer": "BOUGIE",
+          "display": "bougie",
+          "clue": "Elle donne de la lumière avec une flamme.",
+          "ua": "свічка",
+          "icon": "🕯️",
+          "row": 7,
+          "col": 3,
+          "dir": "across",
+          "day": 7
+        },
+        {
+          "answer": "ETOILE",
+          "display": "étoile",
+          "clue": "Elle brille en haut du sapin.",
+          "ua": "зірка",
+          "icon": "⭐",
+          "row": 9,
+          "col": 5,
+          "dir": "across",
+          "day": 3
+        }
+      ]
+    }
+  ]
+}

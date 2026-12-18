@@ -1,0 +1,199 @@
+{
+  "day": 19,
+  "level": "b2c1",
+  "title": "Les mots croisés de Noël",
+  "meme": "12.jpg",
+  "vocab": [
+    "flanqué",
+    "convivial",
+    "la nostalgie",
+    "perpétuer",
+    "acheminer",
+    "apaiser",
+    "l'effervescence",
+    "formuler",
+    "dissiper",
+    "scintiller",
+    "le secrétariat",
+    "l'émerveillement",
+    "la sérénité",
+    "bienveillant",
+    "cordialement"
+  ],
+  "activities": [
+    {
+      "type": "crossword",
+      "title": "Mots croisés",
+      "intro": "Retrouve les mots que tu as rencontrés dans le calendrier. Touche une case, puis écris ; touche deux fois pour changer de sens.",
+      "grid": [
+        ".......F.......C...N..",
+        ".......L.....P.O.A.O..",
+        ".....APAISER.E.N.C.S..",
+        ".......N..F..R.V.H.T..",
+        ".F.D...Q..F..P.I.E.A..",
+        ".O.I.S.U..E..E.V.M.L..",
+        ".R.SECRETARIAT.I.I.G..",
+        ".M.S.I....V..U.A.N.I..",
+        ".U.I.N..EMERVEILLEMENT",
+        ".L.P.T....S..R...R....",
+        "SERENITE..C...........",
+        ".R.R.L..BIENVEILLANT..",
+        ".....L....N...........",
+        ".....E....C...........",
+        "...CORDIALEMENT......."
+      ],
+      "words": [
+        {
+          "answer": "FLANQUE",
+          "display": "flanqué",
+          "clue": "accompagné de",
+          "ua": "у супроводі, разом із",
+          "row": 1,
+          "col": 8,
+          "dir": "down",
+          "day": 6
+        },
+        {
+          "answer": "CONVIVIAL",
+          "display": "convivial",
+          "clue": "qui favorise la bonne entente",
+          "ua": "компанійський, дружній",
+          "row": 1,
+          "col": 16,
+          "dir": "down",
+          "day": 14
+        },
+        {
+          "answer": "NOSTALGIE",
+          "display": "nostalgie",
+          "clue": "un regret tendre du passé",
+          "ua": "ностальгія",
+          "row": 1,
+          "col": 20,
+          "dir": "down",
+          "day": 15
+        },
+        {
+          "answer": "PERPETUER",
+          "display": "perpétuer",
+          "clue": "faire durer, continuer",
+          "ua": "продовжувати, зберігати (традицію)",
+          "row": 2,
+          "col": 14,
+          "dir": "down",
+          "day": 6
+        },
+        {
+          "answer": "ACHEMINER",
+          "display": "acheminer",
+          "clue": "faire parvenir à destination",
+          "ua": "доставляти",
+          "row": 2,
+          "col": 18,
+          "dir": "down",
+          "day": null
+        },
+        {
+          "answer": "APAISER",
+          "display": "apaiser",
+          "clue": "rendre calme",
+          "ua": "заспокоювати",
+          "row": 3,
+          "col": 6,
+          "dir": "across",
+          "day": 14
+        },
+        {
+          "answer": "EFFERVESCENCE",
+          "display": "effervescence",
+          "clue": "une agitation joyeuse et collective",
+          "ua": "пожвавлення, святковий гамір",
+          "row": 3,
+          "col": 11,
+          "dir": "down",
+          "day": 15
+        },
+        {
+          "answer": "FORMULER",
+          "display": "formuler",
+          "clue": "exprimer avec des mots précis",
+          "ua": "формулювати",
+          "row": 5,
+          "col": 2,
+          "dir": "down",
+          "day": 16
+        },
+        {
+          "answer": "DISSIPER",
+          "display": "dissiper",
+          "clue": "faire disparaître",
+          "ua": "розвіювати",
+          "row": 5,
+          "col": 4,
+          "dir": "down",
+          "day": 15
+        },
+        {
+          "answer": "SCINTILLER",
+          "display": "scintiller",
+          "clue": "briller par petites lumières",
+          "ua": "виблискувати, мерехтіти",
+          "row": 6,
+          "col": 6,
+          "dir": "down",
+          "day": 15
+        },
+        {
+          "answer": "SECRETARIAT",
+          "display": "secrétariat",
+          "clue": "un service qui répond au courrier",
+          "ua": "секретаріат",
+          "row": 7,
+          "col": 4,
+          "dir": "across",
+          "day": 17
+        },
+        {
+          "answer": "EMERVEILLEMENT",
+          "display": "émerveillement",
+          "clue": "une grande admiration pleine de joie",
+          "ua": "захват, зачарування",
+          "row": 9,
+          "col": 9,
+          "dir": "across",
+          "day": 15
+        },
+        {
+          "answer": "SERENITE",
+          "display": "sérénité",
+          "clue": "un état de grand calme",
+          "ua": "спокій, безтурботність",
+          "row": 11,
+          "col": 1,
+          "dir": "across",
+          "day": 17
+        },
+        {
+          "answer": "BIENVEILLANT",
+          "display": "bienveillant",
+          "clue": "plein de bonté",
+          "ua": "доброзичливий",
+          "row": 12,
+          "col": 9,
+          "dir": "across",
+          "day": 6
+        },
+        {
+          "answer": "CORDIALEMENT",
+          "display": "cordialement",
+          "clue": "formule de fin neutre et respectueuse",
+          "ua": "з повагою (у кінці листа)",
+          "row": 15,
+          "col": 4,
+          "dir": "across",
+          "day": 16
+        }
+      ]
+    }
+  ]
+}

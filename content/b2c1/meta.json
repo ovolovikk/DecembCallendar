@@ -22,7 +22,10 @@
     17,
     18
   ],
-  "preview": [],
+  "preview": [
+    19,
+    20
+  ],
   "days": {
     "1": {
       "title": "Un froid de canard",
@@ -95,6 +98,14 @@
     "18": {
       "title": "Quel type de fêtard es-tu ?",
       "emoji": "🥳"
+    },
+    "19": {
+      "title": "Les mots croisés de Noël",
+      "emoji": "✏️"
+    },
+    "20": {
+      "title": "Le menu du réveillon",
+      "emoji": "🦃"
     }
   }
 }

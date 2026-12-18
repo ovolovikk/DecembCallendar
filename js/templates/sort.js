@@ -1,4 +1,5 @@
 // T19 Tri: put cards into 2–4 baskets. feedback "instant" (each card) or "end" (Vérifier at the end).
+// "one": show the cards one by one; "hint2": message after two misses on the same card.
 // Optional per item "note": one sentence shown when the card lands in the right basket (instant mode).
 import { el, esc, shuffle, flash } from "../lib/util.js";
 import { say } from "../lib/speech.js";
@@ -12,7 +13,7 @@ export default function sort(body, act, api) {
     const placed = new Map(); // k -> basket id (end mode)
     body.innerHTML = api.intro(act.intro);
     const area = el("div"); area.style.cssText = "display:flex;flex-direction:column;gap:14px";
-    const tray = el("div", "tray"); tray.setAttribute("aria-label", "Cartes à trier");
+    const tray = el("div", "tray" + (act.one ? " one" : "")); tray.setAttribute("aria-label", "Cartes à trier");
     const baskets = el("div", "baskets");
     for (const it of shuffle(items)) {
       const b = el("button", "chip dnd-item", (it.emoji ? `<span aria-hidden="true">${esc(it.emoji)}</span> ` : "") + esc(it.text)); b.type = "button"; b.dataset.k = it.k; tray.appendChild(b);
@@ -72,7 +73,8 @@ export default function sort(body, act, api) {
             addTo(it, it.basket, false); say(it.text); api.item(!tries[it.k]); ck.good("✓ Oui !" + (it.note ? " " + it.note : ""));
             if (!tray.children.length) finish(false);
           } else {
-            tries[it.k] = 1; flash(z, "bad"); flash(item); ck.bad();
+            tries[it.k] = (tries[it.k] || 0) + 1; flash(z, "bad"); flash(item);
+            ck.bad(act.hint2 && tries[it.k] >= 2 ? "✗ " + act.hint2 : undefined);
           }
         } else {
           placed.set(it.k, z.dataset.b); addTo(it, z.dataset.b, true); say(it.text);

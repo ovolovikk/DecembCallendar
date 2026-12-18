@@ -1,0 +1,398 @@
+{
+  "day": 20,
+  "level": "a2b1",
+  "title": "Le menu du réveillon",
+  "meme": "13.jpg",
+  "vocab": [
+    "le foie gras",
+    "le saumon fumé",
+    "les huîtres",
+    "la soupe de potiron",
+    "la dinde aux marrons",
+    "le chapon",
+    "le poulet rôti",
+    "les pommes de terre",
+    "les haricots verts",
+    "la salade verte",
+    "la bûche de Noël",
+    "les clémentines",
+    "les chocolats",
+    "le champagne",
+    "le vin rouge",
+    "le jus d'orange",
+    "l'eau",
+    "l'entrée",
+    "le plat",
+    "l'accompagnement",
+    "le dessert",
+    "la boisson",
+    "le budget",
+    "il reste",
+    "il manque"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Prépare ton repas de Noël ! Touche la carte pour voir le plat et la traduction.",
+      "backImage": true,
+      "uaOpen": true,
+      "cards": [
+        {
+          "text": "le foie gras",
+          "image": "🥫",
+          "ua": "фуа-гра"
+        },
+        {
+          "text": "le saumon fumé",
+          "image": "🐟",
+          "ua": "копчений лосось"
+        },
+        {
+          "text": "les huîtres",
+          "image": "🦪",
+          "ua": "устриці"
+        },
+        {
+          "text": "la soupe de potiron",
+          "image": "🎃",
+          "ua": "гарбузовий суп"
+        },
+        {
+          "text": "la dinde aux marrons",
+          "image": "🦃",
+          "ua": "індичка з каштанами"
+        },
+        {
+          "text": "le chapon",
+          "image": "🍗",
+          "ua": "каплун"
+        },
+        {
+          "text": "le poulet rôti",
+          "image": "🐔",
+          "ua": "запечена курка"
+        },
+        {
+          "text": "les pommes de terre",
+          "image": "🥔",
+          "ua": "картопля"
+        },
+        {
+          "text": "les haricots verts",
+          "image": "🫛",
+          "ua": "зелена квасоля"
+        },
+        {
+          "text": "la salade verte",
+          "image": "🥬",
+          "ua": "зелений салат"
+        },
+        {
+          "text": "la bûche de Noël",
+          "image": "🍰",
+          "ua": "різдвяне поліно"
+        },
+        {
+          "text": "les clémentines",
+          "image": "🍊",
+          "ua": "клементини"
+        },
+        {
+          "text": "les chocolats",
+          "image": "🍫",
+          "ua": "шоколадні цукерки"
+        },
+        {
+          "text": "le champagne",
+          "image": "🍾",
+          "ua": "шампанське"
+        },
+        {
+          "text": "le vin rouge",
+          "image": "🍷",
+          "ua": "червоне вино"
+        },
+        {
+          "text": "le jus d'orange",
+          "image": "🧃",
+          "ua": "апельсиновий сік"
+        },
+        {
+          "text": "l'eau",
+          "image": "💧",
+          "ua": "вода"
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "title": "Étape 2 · Classe les plats",
+      "intro": "Où va ce plat ? Fais glisser la carte dans la bonne colonne, ou touche la carte puis la colonne.",
+      "feedback": "instant",
+      "one": true,
+      "hint2": "Qu'est-ce qu'on mange en premier ?",
+      "baskets": [
+        {
+          "id": "entree",
+          "label": "entrée",
+          "emoji": "🥗"
+        },
+        {
+          "id": "plat",
+          "label": "plat",
+          "emoji": "🍽️"
+        },
+        {
+          "id": "accomp",
+          "label": "accompagnement",
+          "emoji": "🥔"
+        },
+        {
+          "id": "dessert",
+          "label": "dessert",
+          "emoji": "🍰"
+        },
+        {
+          "id": "boisson",
+          "label": "boisson",
+          "emoji": "🥤"
+        }
+      ],
+      "items": [
+        {
+          "text": "le foie gras",
+          "emoji": "🥫",
+          "basket": "entree",
+          "note": "Le foie gras est une entrée."
+        },
+        {
+          "text": "le saumon fumé",
+          "emoji": "🐟",
+          "basket": "entree",
+          "note": "Le saumon fumé est une entrée."
+        },
+        {
+          "text": "les huîtres",
+          "emoji": "🦪",
+          "basket": "entree",
+          "note": "Les huîtres sont une entrée."
+        },
+        {
+          "text": "la soupe de potiron",
+          "emoji": "🎃",
+          "basket": "entree",
+          "note": "La soupe de potiron est une entrée."
+        },
+        {
+          "text": "la dinde aux marrons",
+          "emoji": "🦃",
+          "basket": "plat",
+          "note": "La dinde aux marrons est un plat."
+        },
+        {
+          "text": "le chapon",
+          "emoji": "🍗",
+          "basket": "plat",
+          "note": "Le chapon est un plat."
+        },
+        {
+          "text": "le poulet rôti",
+          "emoji": "🐔",
+          "basket": "plat",
+          "note": "Le poulet rôti est un plat."
+        },
+        {
+          "text": "les pommes de terre",
+          "emoji": "🥔",
+          "basket": "accomp",
+          "note": "Les pommes de terre sont un accompagnement."
+        },
+        {
+          "text": "les haricots verts",
+          "emoji": "🫛",
+          "basket": "accomp",
+          "note": "Les haricots verts sont un accompagnement."
+        },
+        {
+          "text": "la salade verte",
+          "emoji": "🥬",
+          "basket": "accomp",
+          "note": "La salade verte est un accompagnement."
+        },
+        {
+          "text": "la bûche de Noël",
+          "emoji": "🍰",
+          "basket": "dessert",
+          "note": "La bûche de Noël est un dessert."
+        },
+        {
+          "text": "les clémentines",
+          "emoji": "🍊",
+          "basket": "dessert",
+          "note": "Les clémentines sont un dessert."
+        },
+        {
+          "text": "les chocolats",
+          "emoji": "🍫",
+          "basket": "dessert",
+          "note": "Les chocolats sont un dessert."
+        },
+        {
+          "text": "le champagne",
+          "emoji": "🍾",
+          "basket": "boisson",
+          "note": "Le champagne est une boisson."
+        },
+        {
+          "text": "le vin rouge",
+          "emoji": "🍷",
+          "basket": "boisson",
+          "note": "Le vin rouge est une boisson."
+        },
+        {
+          "text": "le jus d'orange",
+          "emoji": "🧃",
+          "basket": "boisson",
+          "note": "Le jus d'orange est une boisson."
+        },
+        {
+          "text": "l'eau",
+          "emoji": "💧",
+          "basket": "boisson",
+          "note": "L'eau est une boisson."
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "mode": "budget",
+      "title": "Étape 3 · Mon budget de Noël",
+      "intro": "Tu as 100 € pour ton repas de Noël. Choisis 5 ou 6 plats : au moins une entrée, un plat, un dessert et une boisson.",
+      "budget": 100,
+      "min": 5,
+      "max": 6,
+      "dishes": [
+        {
+          "name": "le foie gras",
+          "ua": "фуа-гра",
+          "cat": "entree",
+          "price": 18,
+          "e": "🥫"
+        },
+        {
+          "name": "le saumon fumé",
+          "ua": "копчений лосось",
+          "cat": "entree",
+          "price": 13,
+          "e": "🐟"
+        },
+        {
+          "name": "les huîtres",
+          "ua": "устриці",
+          "cat": "entree",
+          "price": 20,
+          "e": "🦪"
+        },
+        {
+          "name": "la soupe de potiron",
+          "ua": "гарбузовий суп",
+          "cat": "entree",
+          "price": 6,
+          "e": "🎃"
+        },
+        {
+          "name": "la dinde aux marrons",
+          "ua": "індичка з каштанами",
+          "cat": "plat",
+          "price": 23,
+          "e": "🦃"
+        },
+        {
+          "name": "le chapon",
+          "ua": "каплун",
+          "cat": "plat",
+          "price": 28,
+          "e": "🍗"
+        },
+        {
+          "name": "le poulet rôti",
+          "ua": "запечена курка",
+          "cat": "plat",
+          "price": 15,
+          "e": "🐔"
+        },
+        {
+          "name": "les pommes de terre",
+          "ua": "картопля",
+          "cat": "accomp",
+          "price": 5,
+          "e": "🥔"
+        },
+        {
+          "name": "les haricots verts",
+          "ua": "зелена квасоля",
+          "cat": "accomp",
+          "price": 4,
+          "e": "🫛"
+        },
+        {
+          "name": "la salade verte",
+          "ua": "зелений салат",
+          "cat": "accomp",
+          "price": 3,
+          "e": "🥬"
+        },
+        {
+          "name": "la bûche de Noël",
+          "ua": "різдвяне поліно",
+          "cat": "dessert",
+          "price": 15,
+          "e": "🍰"
+        },
+        {
+          "name": "les clémentines",
+          "ua": "клементини",
+          "cat": "dessert",
+          "price": 4,
+          "e": "🍊"
+        },
+        {
+          "name": "les chocolats",
+          "ua": "шоколадні цукерки",
+          "cat": "dessert",
+          "price": 8,
+          "e": "🍫"
+        },
+        {
+          "name": "le champagne",
+          "ua": "шампанське",
+          "cat": "boisson",
+          "price": 22,
+          "e": "🍾"
+        },
+        {
+          "name": "le vin rouge",
+          "ua": "червоне вино",
+          "cat": "boisson",
+          "price": 12,
+          "e": "🍷"
+        },
+        {
+          "name": "le jus d'orange",
+          "ua": "апельсиновий сік",
+          "cat": "boisson",
+          "price": 5,
+          "e": "🧃"
+        },
+        {
+          "name": "l'eau",
+          "ua": "вода",
+          "cat": "boisson",
+          "price": 2,
+          "e": "💧"
+        }
+      ]
+    }
+  ]
+}

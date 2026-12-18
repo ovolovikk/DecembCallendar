@@ -390,7 +390,16 @@ const play = {
     await press(btn(page, "Continuer"));
   },
   async sort(page, a) {
-    for (const it of a.items) {
+    const items = [];
+    if (a.one) for (let i = 0; i < a.items.length; i++) {
+      const name = (await page.locator(".tray .chip").first().getAttribute("aria-label")) || (await page.locator(".tray .chip").first().innerText()).trim();
+      const it = a.items.find(x => name.endsWith(x.text));
+      const chip = page.locator(".tray").getByRole("button", { name: it.text, exact: true });
+      await dragTo(page, chip, page.locator(`.basket[data-b="${it.basket}"]`));
+      await expect(chip).toHaveCount(0);
+      items.push(it);
+    }
+    for (const it of a.one ? [] : a.items) {
       const chip = page.locator(".tray").getByRole("button", { name: it.text, exact: true });
       const label = a.baskets.find(b => b.id === it.basket).label;
       await dragTo(page, chip, page.locator(`.basket[data-b="${it.basket}"]`));
@@ -405,6 +414,39 @@ const play = {
     await expect(page.locator(".profile h3")).toBeVisible();
     await press(btn(page, "Voir tous les profils"));
     await expect(page.locator(".tp-card:not(.off)")).toHaveCount(1);
+    await press(btn(page, "Continuer"));
+  },
+  async crossword(page, a) {
+    await press(page.locator(".cw-c").first());
+    await page.keyboard.press("Z");
+    await press(btn(page, "Vérifier"));
+    await expect(page.locator(".cw-c.bad")).toHaveCount(1);
+    for (const w of a.words) {
+      await press(page.locator(".cw-clue", { hasText: w.clue }));
+      for (const ch of w.answer) await page.keyboard.press(ch);
+    }
+    await expect(page.locator(".cw-bravo")).toBeVisible();
+    await press(btn(page, "Continuer"));
+  },
+  async menu(page, a) {
+    if (a.mode === "budget") {
+      const pick = n => press(page.locator(".mn-dish", { hasText: n }).first());
+      for (const n of ["le foie gras", "la dinde aux marrons", "la bûche de Noël"]) await pick(n);
+      await press(btn(page, "Valider mon menu"));
+      await expect(page.locator("#err")).toContainText("Il manque une boisson.");
+      for (const n of ["le champagne", "les haricots verts"]) await pick(n);
+      await expect(page.locator("#left")).toHaveText("Il te reste : 18 €");
+      await press(btn(page, "Valider mon menu"));
+      await expect(page.locator(".mn-card")).toContainText("Total : 82 €");
+    } else if (a.mode === "contraintes") {
+      for (const s of a.scenarios) {
+        for (const n of s.solution) await press(page.locator(`.mn-dish[data-n="${n}"]`));
+        await press(btn(page, "Vérifier"));
+        await expect(page.locator(".fb.good")).toBeVisible();
+        await press(btn(page, "Continuer"));
+      }
+      return;
+    } else await expect(page.locator(".mn-card")).toContainText(a.lines[0].label);
     await press(btn(page, "Continuer"));
   },
   async lettre(page, a) {
@@ -486,7 +528,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -569,7 +611,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.

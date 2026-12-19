@@ -736,9 +736,10 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .cw-now{min-height:2.6em; text-align:center; font-weight:700; margin:8px 0}
 .cw-now .cw-ua, .cw-clues .cw-ua{display:block; font-weight:600; font-size:13px; color:#4a5568}
 .cw-kb{display:flex; flex-direction:column; gap:5px; align-items:center; user-select:none}
-.cw-kb div{display:flex; gap:4px}
-.cw-kb button{width:31px; height:42px; border:0; border-radius:6px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); font:800 15px var(--f-body); color:var(--ink); padding:0}
-.cw-kb button.wide{width:52px}
+.cw-kb{width:100%}
+.cw-kb div{display:flex; gap:3px; width:100%; justify-content:center}
+.cw-kb button{flex:1 1 0; min-width:0; max-width:34px; height:42px; border:0; border-radius:6px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); font:800 15px var(--f-body); color:var(--ink); padding:0}
+.cw-kb button.wide{flex:1.6 1 0; max-width:54px}
 .cw-clues{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:12px}
 .cw-clues h4{margin:0 0 4px} .cw-clues ol{list-style:none; margin:0; padding:0}
 .cw-clues li{padding:4px 6px; border-radius:8px} .cw-clues li.on{background:#fdf1cf}

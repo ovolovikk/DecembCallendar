@@ -46,27 +46,27 @@
         {
           "text": "le sucre",
           "ua": "цукор",
-          "img": "img/buche-sucre.svg"
+          "img": "img/buche-sucre.jpg"
         },
         {
           "text": "la farine",
           "ua": "борошно",
-          "img": "img/buche-farine.svg"
+          "img": "img/buche-farine.jpg"
         },
         {
           "text": "le beurre",
           "ua": "масло",
-          "img": "img/buche-beurre.svg"
+          "img": "img/buche-beurre.jpg"
         },
         {
           "text": "le chocolat",
           "ua": "шоколад",
-          "img": "img/menu-chocolats.jpg"
+          "img": "img/buche-chocolat.jpg"
         },
         {
           "text": "la crème",
           "ua": "вершки, крем",
-          "img": "img/buche-creme.svg"
+          "img": "img/buche-creme.jpg"
         },
         {
           "text": "l'eau",
@@ -76,12 +76,12 @@
         {
           "text": "le four",
           "ua": "духовка",
-          "img": "img/buche-four.svg"
+          "img": "img/buche-four.jpg"
         },
         {
           "text": "le fouet",
           "ua": "вінчик",
-          "img": "img/buche-fouet.svg"
+          "img": "img/buche-fouet.jpg"
         },
         {
           "text": "le saladier",
@@ -91,12 +91,12 @@
         {
           "text": "la spatule",
           "ua": "лопатка",
-          "img": "img/buche-spatule.svg"
+          "img": "img/buche-spatule.jpg"
         },
         {
           "text": "le plat",
           "ua": "деко, форма",
-          "img": "img/buche-plat.svg"
+          "img": "img/buche-plat.jpg"
         },
         {
           "text": "la bûche",

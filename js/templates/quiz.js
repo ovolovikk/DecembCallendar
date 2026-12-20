@@ -1,4 +1,6 @@
 // T5 Quiz: one correct option, hint removes a wrong option, solution after 2 mistakes.
+// "mix": questions in random order. A "{gap}" in the text is filled when solved. "rule": { title, lines: { "<answer>": "…" } } =
+// a reminder that stays visible; the line of the right answer lights up after a mistake.
 // Optional per question: "accept" = other options also right (with "acceptNote" shown when one of them is picked).
 import { el, esc, shuffle } from "../lib/util.js";
 import { say } from "../lib/speech.js";
@@ -7,8 +9,8 @@ const secs = t => { const [m, s] = String(t).trim().split(":").map(Number); retu
 
 export default function quiz(body, act, api) {
   return new Promise(done => {
-    const qs = act.questions;
-    let qi = 0;
+    const qs = act.mix ? shuffle(act.questions) : act.questions;
+    let qi = 0, ruleOpen = true;
     const ask = async () => {
       if (qi >= qs.length) { done(); return; }
       const q = qs[qi];
@@ -22,7 +24,14 @@ export default function quiz(body, act, api) {
         w.setAttribute("role", "img"); w.setAttribute("aria-label", "Image de la question");
         body.appendChild(w);
       }
-      if (q.text) body.appendChild(el("p", "q-text", esc(q.text)));
+      if (act.rule) {
+        const r = el("details", "reread rule", `<summary>${esc(act.rule.title || "Rappel")}</summary><ul>${Object.entries(act.rule.lines).map(([k, t]) => `<li data-r="${esc(k)}">${esc(t)}</li>`).join("")}</ul>`);
+        r.open = ruleOpen; r.ontoggle = () => { if (r.isConnected) ruleOpen = r.open; };
+        body.appendChild(r);
+      }
+      // « de l' » + eau: no space after the apostrophe.
+      const full = a => q.text.replace(/\{gap\}( ?)/, (_, sp) => a + (a.endsWith("'") ? "" : sp));
+      if (q.text) body.appendChild(el("p", "q-text", esc(q.text).replace("{gap}", `<span class="gap cur">…</span>`)));
       const opts = el("div", "opts"); body.appendChild(opts);
       const options = act.shuffle === false || q.shuffle === false ? q.options : shuffle(q.options);
       const btns = options.map(o => {
@@ -42,6 +51,8 @@ export default function quiz(body, act, api) {
       ck.row.append(el("span", "spacer"), nx);
       const finish = (asSolution, picked = q.answer) => {
         solved = true;
+        const gap = /\{gap\}/.test(q.text || "");
+        if (gap) body.querySelector(".q-text").innerHTML = esc(full("\u0001" + picked)).replace("\u0001" + esc(picked), `<span class="gap ok">${esc(picked)}</span>`);
         btns.forEach(b => { b.disabled = true; if (b.dataset.o === picked) { b.classList.add("good"); b.lastChild.textContent = "✓"; } });
         const note = picked !== q.answer && q.acceptNote ? q.acceptNote : q.explanation || "";
         ck.good((asSolution ? `Solution : ${q.answer}. ` : "✓ Oui ! ") + note);
@@ -49,12 +60,14 @@ export default function quiz(body, act, api) {
         api.item(!asSolution && ck.wrong === 0, q.cat);
         if (q.time && (act.youtube || act.src)) replay(q.time);
         nx.hidden = false; nx.focus();
-        say(picked);
+        say(gap ? full(picked) : picked);
       };
       const choose = (b, o) => {
         if (solved) return;
         if (o === q.answer || (q.accept || []).includes(o)) { finish(false, o); return; }
         b.classList.add("bad"); b.disabled = true; b.lastChild.textContent = "✗";
+        body.querySelectorAll(".rule li").forEach(li => li.classList.toggle("hl", li.dataset.r === q.answer));
+        if (act.rule) body.querySelector(".rule").open = true;
         ck.bad(q.wrongHint || act.wrongHint ? "✗ " + (q.wrongHint || act.wrongHint) : undefined);
       };
       // Timecode next to the explanation + a button that plays just that part of the video.

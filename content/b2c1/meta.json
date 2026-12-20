@@ -22,7 +22,8 @@
     17,
     18,
     19,
-    20
+    20,
+    21
   ],
   "preview": [],
   "days": {
@@ -105,6 +106,10 @@
     "20": {
       "title": "Le menu du réveillon",
       "emoji": "🦃"
+    },
+    "21": {
+      "title": "La bûche de Noël",
+      "emoji": "🍰"
     }
   }
 }

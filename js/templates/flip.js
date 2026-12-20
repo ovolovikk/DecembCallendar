@@ -3,6 +3,7 @@
 // Idiom cards: optional "def" (French explanation) and "example" on the back, "ua" shown by a button
 // under the card (label "uaLabel", default "UA"; "uaOpen": shown from the start). Without "image" the front shows
 // the text itself; "img" (a photo file) puts the photo and the text on the front; "frontText": emoji + text on the front.
+// "listen": a 🔊 button under the turned card. "backImage": word on the front, picture ("img" or emoji) + ua on the back.
 // "genders": an « il / elle » switch above the card; cards then have "text" (il) and "f" (elle) when the forms differ.
 import { say } from "../lib/speech.js";
 import { reduced, esc, shuffle } from "../lib/util.js";
@@ -22,6 +23,7 @@ export default function flip(body, act, api) {
           <div class="face front"><span class="e" id="fe"></span><span class="hint">Touche pour retourner</span></div>
           <div class="face back" id="fb"><div class="p" id="fp"></div></div>
         </div></button>
+        <button class="link-btn" id="ls" type="button" hidden>🔊 Réécouter</button>
         <button class="link-btn" id="ua" type="button" hidden></button>
         <div class="row center" id="known" hidden>
           <button class="btn ghost" id="no" type="button">Je ne connais pas</button>
@@ -43,13 +45,13 @@ export default function flip(body, act, api) {
         $("#fb").classList.add("photo");
         $("#fp").innerHTML = `<img src="${esc(api.asset(c.photo))}" alt="${esc(c.text)}">`;
       } else if (c.def || c.example || c.ua) {
-        if (c.img) { $("#fe").className = "pic"; $("#fe").innerHTML = `<img src="${esc(api.asset(c.img))}" alt=""><b>${esc(c.text)}</b>`; }
-        else if (c.image && act.backImage) { $("#fe").className = "w"; $("#fe").textContent = word(c); }
+        if (c.img && !act.backImage) { $("#fe").className = "pic"; $("#fe").innerHTML = `<img src="${esc(api.asset(c.img))}" alt=""><b>${esc(c.text)}</b>`; }
+        else if ((c.image || c.img) && act.backImage) { $("#fe").className = "w"; $("#fe").textContent = word(c); }
         else if (c.image && act.frontText) { $("#fe").className = "pic fx"; $("#fe").innerHTML = `<span class="e">${esc(c.image)}</span><b>${esc(word(c))}</b>`; }
         else if (c.image) { $("#fe").className = "e"; $("#fe").textContent = c.image; }
         else { $("#fe").className = "w"; $("#fe").textContent = word(c); }
         $("#fb").classList.remove("photo");
-        $("#fp").innerHTML = (act.backImage && c.image ? `<span class="bimg" aria-hidden="true">${esc(c.image)}</span>` : `<span class="idiom">${esc(word(c))}</span>`) +
+        $("#fp").innerHTML = (act.backImage && c.img ? `<img class="bpic" src="${esc(api.asset(c.img))}" alt="">` : act.backImage && c.image ? `<span class="bimg" aria-hidden="true">${esc(c.image)}</span>` : `<span class="idiom">${esc(word(c))}</span>`) +
           (c.def ? `<span class="def">${esc(c.def)}</span>` : "") +
           (c.example ? `<span class="ex">${esc(c.example)}</span>` : "") +
           (c.ua ? `<span class="ua"${act.uaOpen ? "" : " hidden"}>${esc(c.ua)}</span>` : "");
@@ -59,7 +61,7 @@ export default function flip(body, act, api) {
         $("#fp").textContent = c.text;
       }
       $("#fb").classList.toggle("rich", !c.photo && !!(c.def || c.example || c.ua));
-      $("#ua").hidden = true;
+      $("#ua").hidden = true; $("#ls").hidden = true;
       card.setAttribute("aria-label", c.photo ? `${c.text} — retourner la carte` : "Retourner la carte");
       if (c.photo) say(c.text);
       $("#fc").textContent = `${Math.min(seen + 1, cards.length)} / ${cards.length}` + (again ? " · on révise" : "");
@@ -71,6 +73,7 @@ export default function flip(body, act, api) {
       card.classList.add("on"); card.setAttribute("aria-label", text);
       if (!queue[pos].c.photo) say(text);
       $("#known").hidden = false;
+      $("#ls").hidden = !act.listen; $("#ls").onclick = () => say(text, true);
       if (queue[pos].c.ua) { $("#ua").hidden = false; $("#ua").textContent = $("#fp .ua")?.hidden === false ? "Masquer" : act.uaLabel || "UA"; }
     };
     $("#ua").onclick = () => {

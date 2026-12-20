@@ -41,87 +41,104 @@
         {
           "text": "le foie gras",
           "image": "🥫",
-          "ua": "фуа-гра"
+          "ua": "фуа-гра",
+          "img": "img/menu-foie-gras.jpg"
         },
         {
           "text": "le saumon fumé",
           "image": "🐟",
-          "ua": "копчений лосось"
+          "ua": "копчений лосось",
+          "img": "img/menu-saumon.jpg"
         },
         {
           "text": "les huîtres",
           "image": "🦪",
-          "ua": "устриці"
+          "ua": "устриці",
+          "img": "img/menu-huitres.jpg"
         },
         {
           "text": "la soupe de potiron",
           "image": "🎃",
-          "ua": "гарбузовий суп"
+          "ua": "гарбузовий суп",
+          "img": "img/menu-soupe.svg"
         },
         {
           "text": "la dinde aux marrons",
           "image": "🦃",
-          "ua": "індичка з каштанами"
+          "ua": "індичка з каштанами",
+          "img": "img/menu-dinde.jpg"
         },
         {
           "text": "le chapon",
           "image": "🍗",
-          "ua": "каплун"
+          "ua": "каплун",
+          "img": "img/menu-chapon.svg"
         },
         {
           "text": "le poulet rôti",
           "image": "🐔",
-          "ua": "запечена курка"
+          "ua": "запечена курка",
+          "img": "img/menu-poulet.svg"
         },
         {
           "text": "les pommes de terre",
           "image": "🥔",
-          "ua": "картопля"
+          "ua": "картопля",
+          "img": "img/menu-pommes-de-terre.jpg"
         },
         {
           "text": "les haricots verts",
           "image": "🫛",
-          "ua": "зелена квасоля"
+          "ua": "зелена квасоля",
+          "img": "img/menu-haricots.svg"
         },
         {
           "text": "la salade verte",
           "image": "🥬",
-          "ua": "зелений салат"
+          "ua": "зелений салат",
+          "img": "img/menu-salade.svg"
         },
         {
           "text": "la bûche de Noël",
           "image": "🍰",
-          "ua": "різдвяне поліно"
+          "ua": "різдвяне поліно",
+          "img": "img/menu-buche.jpg"
         },
         {
           "text": "les clémentines",
           "image": "🍊",
-          "ua": "клементини"
+          "ua": "клементини",
+          "img": "img/menu-clementines.jpg"
         },
         {
           "text": "les chocolats",
           "image": "🍫",
-          "ua": "шоколадні цукерки"
+          "ua": "шоколадні цукерки",
+          "img": "img/menu-chocolats.jpg"
         },
         {
           "text": "le champagne",
           "image": "🍾",
-          "ua": "шампанське"
+          "ua": "шампанське",
+          "img": "img/menu-champagne.jpg"
         },
         {
           "text": "le vin rouge",
           "image": "🍷",
-          "ua": "червоне вино"
+          "ua": "червоне вино",
+          "img": "img/menu-vin-rouge.svg"
         },
         {
           "text": "le jus d'orange",
           "image": "🧃",
-          "ua": "апельсиновий сік"
+          "ua": "апельсиновий сік",
+          "img": "img/menu-jus-orange.jpg"
         },
         {
           "text": "l'eau",
           "image": "💧",
-          "ua": "вода"
+          "ua": "вода",
+          "img": "img/menu-eau.jpg"
         }
       ]
     },
@@ -164,103 +181,120 @@
           "text": "le foie gras",
           "emoji": "🥫",
           "basket": "entree",
-          "note": "Le foie gras est une entrée."
+          "note": "Le foie gras est une entrée.",
+          "img": "img/menu-foie-gras.jpg"
         },
         {
           "text": "le saumon fumé",
           "emoji": "🐟",
           "basket": "entree",
-          "note": "Le saumon fumé est une entrée."
+          "note": "Le saumon fumé est une entrée.",
+          "img": "img/menu-saumon.jpg"
         },
         {
           "text": "les huîtres",
           "emoji": "🦪",
           "basket": "entree",
-          "note": "Les huîtres sont une entrée."
+          "note": "Les huîtres sont une entrée.",
+          "img": "img/menu-huitres.jpg"
         },
         {
           "text": "la soupe de potiron",
           "emoji": "🎃",
           "basket": "entree",
-          "note": "La soupe de potiron est une entrée."
+          "note": "La soupe de potiron est une entrée.",
+          "img": "img/menu-soupe.svg"
         },
         {
           "text": "la dinde aux marrons",
           "emoji": "🦃",
           "basket": "plat",
-          "note": "La dinde aux marrons est un plat."
+          "note": "La dinde aux marrons est un plat.",
+          "img": "img/menu-dinde.jpg"
         },
         {
           "text": "le chapon",
           "emoji": "🍗",
           "basket": "plat",
-          "note": "Le chapon est un plat."
+          "note": "Le chapon est un plat.",
+          "img": "img/menu-chapon.svg"
         },
         {
           "text": "le poulet rôti",
           "emoji": "🐔",
           "basket": "plat",
-          "note": "Le poulet rôti est un plat."
+          "note": "Le poulet rôti est un plat.",
+          "img": "img/menu-poulet.svg"
         },
         {
           "text": "les pommes de terre",
           "emoji": "🥔",
           "basket": "accomp",
-          "note": "Les pommes de terre sont un accompagnement."
+          "note": "Les pommes de terre sont un accompagnement.",
+          "img": "img/menu-pommes-de-terre.jpg"
         },
         {
           "text": "les haricots verts",
           "emoji": "🫛",
           "basket": "accomp",
-          "note": "Les haricots verts sont un accompagnement."
+          "note": "Les haricots verts sont un accompagnement.",
+          "img": "img/menu-haricots.svg"
         },
         {
           "text": "la salade verte",
           "emoji": "🥬",
           "basket": "accomp",
-          "note": "La salade verte est un accompagnement."
+          "note": "La salade verte est un accompagnement.",
+          "img": "img/menu-salade.svg"
         },
         {
           "text": "la bûche de Noël",
           "emoji": "🍰",
           "basket": "dessert",
-          "note": "La bûche de Noël est un dessert."
+          "note": "La bûche de Noël est un dessert.",
+          "img": "img/menu-buche.jpg"
         },
         {
           "text": "les clémentines",
           "emoji": "🍊",
           "basket": "dessert",
-          "note": "Les clémentines sont un dessert."
+          "note": "Les clémentines sont un dessert.",
+          "img": "img/menu-clementines.jpg"
         },
         {
           "text": "les chocolats",
           "emoji": "🍫",
           "basket": "dessert",
-          "note": "Les chocolats sont un dessert."
+          "note": "Les chocolats sont un dessert.",
+          "img": "img/menu-chocolats.jpg"
         },
         {
           "text": "le champagne",
           "emoji": "🍾",
           "basket": "boisson",
-          "note": "Le champagne est une boisson."
+          "note": "Le champagne est une boisson.",
+          "img": "img/menu-champagne.jpg"
         },
         {
           "text": "le vin rouge",
           "emoji": "🍷",
           "basket": "boisson",
-          "note": "Le vin rouge est une boisson."
+          "note": "Le vin rouge est une boisson.",
+          "img": "img/menu-vin-rouge.svg"
         },
         {
           "text": "le jus d'orange",
           "emoji": "🧃",
           "basket": "boisson",
-          "note": "Le jus d'orange est une boisson."
+          "note": "Le jus d'orange est une boisson.",
+          "img": "img/menu-jus-orange.jpg"
         },
         {
           "text": "l'eau",
           "emoji": "💧",
           "basket": "boisson",
-          "note": "L'eau est une boisson."
+          "note": "L'eau est une boisson.",
+          "img": "img/menu-eau.jpg"
         }
       ]
     },
@@ -278,119 +312,136 @@
           "ua": "фуа-гра",
           "cat": "entree",
           "price": 18,
-          "e": "🥫"
+          "e": "🥫",
+          "img": "img/menu-foie-gras.jpg"
         },
         {
           "name": "le saumon fumé",
           "ua": "копчений лосось",
           "cat": "entree",
           "price": 13,
-          "e": "🐟"
+          "e": "🐟",
+          "img": "img/menu-saumon.jpg"
         },
         {
           "name": "les huîtres",
           "ua": "устриці",
           "cat": "entree",
           "price": 20,
-          "e": "🦪"
+          "e": "🦪",
+          "img": "img/menu-huitres.jpg"
         },
         {
           "name": "la soupe de potiron",
           "ua": "гарбузовий суп",
           "cat": "entree",
           "price": 6,
-          "e": "🎃"
+          "e": "🎃",
+          "img": "img/menu-soupe.svg"
         },
         {
           "name": "la dinde aux marrons",
           "ua": "індичка з каштанами",
           "cat": "plat",
           "price": 23,
-          "e": "🦃"
+          "e": "🦃",
+          "img": "img/menu-dinde.jpg"
         },
         {
           "name": "le chapon",
           "ua": "каплун",
           "cat": "plat",
           "price": 28,
-          "e": "🍗"
+          "e": "🍗",
+          "img": "img/menu-chapon.svg"
         },
         {
           "name": "le poulet rôti",
           "ua": "запечена курка",
           "cat": "plat",
           "price": 15,
-          "e": "🐔"
+          "e": "🐔",
+          "img": "img/menu-poulet.svg"
         },
         {
           "name": "les pommes de terre",
           "ua": "картопля",
           "cat": "accomp",
           "price": 5,
-          "e": "🥔"
+          "e": "🥔",
+          "img": "img/menu-pommes-de-terre.jpg"
         },
         {
           "name": "les haricots verts",
           "ua": "зелена квасоля",
           "cat": "accomp",
           "price": 4,
-          "e": "🫛"
+          "e": "🫛",
+          "img": "img/menu-haricots.svg"
         },
         {
           "name": "la salade verte",
           "ua": "зелений салат",
           "cat": "accomp",
           "price": 3,
-          "e": "🥬"
+          "e": "🥬",
+          "img": "img/menu-salade.svg"
         },
         {
           "name": "la bûche de Noël",
           "ua": "різдвяне поліно",
           "cat": "dessert",
           "price": 15,
-          "e": "🍰"
+          "e": "🍰",
+          "img": "img/menu-buche.jpg"
         },
         {
           "name": "les clémentines",
           "ua": "клементини",
           "cat": "dessert",
           "price": 4,
-          "e": "🍊"
+          "e": "🍊",
+          "img": "img/menu-clementines.jpg"
         },
         {
           "name": "les chocolats",
           "ua": "шоколадні цукерки",
           "cat": "dessert",
           "price": 8,
-          "e": "🍫"
+          "e": "🍫",
+          "img": "img/menu-chocolats.jpg"
         },
         {
           "name": "le champagne",
           "ua": "шампанське",
           "cat": "boisson",
           "price": 22,
-          "e": "🍾"
+          "e": "🍾",
+          "img": "img/menu-champagne.jpg"
         },
         {
           "name": "le vin rouge",
           "ua": "червоне вино",
           "cat": "boisson",
           "price": 12,
-          "e": "🍷"
+          "e": "🍷",
+          "img": "img/menu-vin-rouge.svg"
         },
         {
           "name": "le jus d'orange",
           "ua": "апельсиновий сік",
           "cat": "boisson",
           "price": 5,
-          "e": "🧃"
+          "e": "🧃",
+          "img": "img/menu-jus-orange.jpg"
         },
         {
           "name": "l'eau",
           "ua": "вода",
           "cat": "boisson",
           "price": 2,
-          "e": "💧"
+          "e": "💧",
+          "img": "img/menu-eau.jpg"
         }
       ]
     }

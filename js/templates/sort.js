@@ -10,13 +10,15 @@ export default function sort(body, act, api) {
     const instant = act.feedback !== "end";
     const items = act.items.map((x, k) => ({ ...x, k: String(k) }));
     const tries = {};
+    // "img" (picture file) wins over "emoji".
+    const face = it => (it.img ? `<img class="chip-img" src="${esc(api.asset(it.img))}" alt="" draggable="false">` : it.emoji ? `<span aria-hidden="true">${esc(it.emoji)}</span> ` : "") + esc(it.text);
     const placed = new Map(); // k -> basket id (end mode)
     body.innerHTML = api.intro(act.intro);
     const area = el("div"); area.style.cssText = "display:flex;flex-direction:column;gap:14px";
     const tray = el("div", "tray" + (act.one ? " one" : "")); tray.setAttribute("aria-label", "Cartes à trier");
     const baskets = el("div", "baskets");
     for (const it of shuffle(items)) {
-      const b = el("button", "chip dnd-item", (it.emoji ? `<span aria-hidden="true">${esc(it.emoji)}</span> ` : "") + esc(it.text)); b.type = "button"; b.dataset.k = it.k; tray.appendChild(b);
+      const b = el("button", "chip dnd-item", face(it)); b.type = "button"; b.dataset.k = it.k; tray.appendChild(b);
     }
     for (const bk of act.baskets) {
       const z = el("button", "basket dnd-zone", `<span class="bh"><span class="e" aria-hidden="true">${esc(bk.emoji || "")}</span>${esc(bk.label)}</span><span class="in"></span>`);
@@ -57,7 +59,7 @@ export default function sort(body, act, api) {
         if (id === it.basket) { s.classList.remove("pending"); api.item(!tries[k]); placed.delete(k); }
         else {
           wrong++; tries[k] = 1; s.remove(); placed.delete(k);
-          const b = el("button", "chip dnd-item", (it.emoji ? `<span aria-hidden="true">${esc(it.emoji)}</span> ` : "") + esc(it.text)); b.type = "button"; b.dataset.k = k; tray.appendChild(b);
+          const b = el("button", "chip dnd-item", face(it)); b.type = "button"; b.dataset.k = k; tray.appendChild(b);
         }
       }
       check.hidden = true;

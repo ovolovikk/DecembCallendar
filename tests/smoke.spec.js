@@ -128,8 +128,11 @@ const play = {
   async quiz(page, a) {
     for (let i = 0; i < a.questions.length; i++) {
       await expect(page.locator(".intro .k").first()).toContainText(`${i + 1} / ${a.questions.length}`);
+      // Mixed questions: find the one on screen by its text.
+      const shown = a.mix ? (await page.locator(".q-text").textContent()).trim() : "";
+      const q = a.mix ? a.questions.find(x => x.text.replace("{gap}", "…") === shown) : a.questions[i];
       await noHorizontalScroll(page);
-      await press(page.locator(".opt", { has: page.getByText(a.questions[i].answer, { exact: true }) }));
+      await press(page.locator(".opt", { has: page.getByText(q.answer, { exact: true }) }));
       await press(btn(page, i === a.questions.length - 1 ? "Continuer" : "Question suivante"));
     }
   },
@@ -198,7 +201,7 @@ const play = {
     }
     for (const [i, r] of a.rounds.entries()) {
       const slots = page.locator(r.zones.map(z => `.sal-slot[data-zone="${z}"]`).join(", "));
-      for (let k = 0; k < (r.count || 1); k++) {
+      for (let k = 0; k < (r.count || r.atLeast || 1); k++) {
         await press(page.locator(`.sal .sticker[data-key="${r.item}"]`));
         await press(slots.nth(k));
         await expect(slots.nth(k)).toHaveClass(/full/);
@@ -528,7 +531,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -611,7 +614,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.

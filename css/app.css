@@ -771,3 +771,23 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .mn-line{display:block; margin:4px 0}
 .tray.one .chip:not(:first-child){display:none}
 .face.back .bimg{font-size:84px; line-height:1}
+.face.back .bpic{display:block; width:min(100%, 170px); aspect-ratio:1; object-fit:cover; border-radius:12px; margin:0 auto}
+
+/* ---------- la bûche (day 21) ---------- */
+.sal-slot.target{border:3px solid var(--gold); background:rgba(255,212,71,.45); box-shadow:0 0 0 4px rgba(255,212,71,.35)}
+.rule ul{list-style:none; margin:0; padding:2px 14px 12px; display:grid; gap:4px}
+.rule li{padding:3px 8px; border-radius:8px; font-weight:700; font-size:15px}
+.rule li.hl{background:#fdf0c9; outline:2px solid var(--gold)}
+.q-text .gap{font-weight:800}
+.lis{display:flex; align-items:center; gap:6px; max-width:100%}
+.lis .chip, .lis .ord-slot{flex:1; min-width:0; text-align:left}
+.ear{flex:none; width:44px; height:44px; border:0; border-radius:50%; background:transparent; font-size:18px; cursor:pointer}
+.ord-area .dnd-item{touch-action:manipulation}
+
+/* pictures instead of emoji (day 20) */
+.chip-img{width:150px; height:150px; object-fit:cover; border-radius:12px; display:block; margin:2px auto 6px; pointer-events:none}
+.mn-dish .mn-img.e{width:100%; max-width:110px; aspect-ratio:1; object-fit:cover; border-radius:9px; margin-bottom:4px}
+#mine .mn-img{width:30px; height:30px; object-fit:cover; border-radius:6px; vertical-align:middle}
+.mn-table .mn-img{width:72px; height:72px; object-fit:cover; border-radius:50%; border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tray.one .chip:has(.chip-img):first-child{display:flex; align-items:center; flex-direction:column; border-radius:16px; padding:10px 14px}
+.baskets .bh{font-size:clamp(13px, 3.8vw, 16px)}

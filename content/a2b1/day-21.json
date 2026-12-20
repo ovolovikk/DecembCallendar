@@ -1,0 +1,219 @@
+{
+  "day": 21,
+  "level": "a2b1",
+  "title": "La bûche de Noël",
+  "meme": "14.jpg",
+  "vocab": [
+    "les œufs",
+    "le sucre",
+    "la farine",
+    "le beurre",
+    "le chocolat",
+    "la crème",
+    "l'eau",
+    "le four",
+    "le fouet",
+    "le saladier",
+    "la spatule",
+    "le plat",
+    "la bûche",
+    "du",
+    "de la",
+    "de l'",
+    "des",
+    "il faut",
+    "mélanger",
+    "ajouter",
+    "cuire",
+    "étaler",
+    "rouler",
+    "décorer"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "Prépare une bûche de Noël ! Touche la carte pour voir l'image et la traduction.",
+      "backImage": true,
+      "uaOpen": true,
+      "listen": true,
+      "cards": [
+        {
+          "text": "les œufs",
+          "ua": "яйця",
+          "img": "img/buche-oeufs.jpg"
+        },
+        {
+          "text": "le sucre",
+          "ua": "цукор",
+          "img": "img/buche-sucre.svg"
+        },
+        {
+          "text": "la farine",
+          "ua": "борошно",
+          "img": "img/buche-farine.svg"
+        },
+        {
+          "text": "le beurre",
+          "ua": "масло",
+          "img": "img/buche-beurre.svg"
+        },
+        {
+          "text": "le chocolat",
+          "ua": "шоколад",
+          "img": "img/menu-chocolats.jpg"
+        },
+        {
+          "text": "la crème",
+          "ua": "вершки, крем",
+          "img": "img/buche-creme.svg"
+        },
+        {
+          "text": "l'eau",
+          "ua": "вода",
+          "img": "img/menu-eau.jpg"
+        },
+        {
+          "text": "le four",
+          "ua": "духовка",
+          "img": "img/buche-four.svg"
+        },
+        {
+          "text": "le fouet",
+          "ua": "вінчик",
+          "img": "img/buche-fouet.svg"
+        },
+        {
+          "text": "le saladier",
+          "ua": "велика миска",
+          "img": "img/buche-saladier.jpg"
+        },
+        {
+          "text": "la spatule",
+          "ua": "лопатка",
+          "img": "img/buche-spatule.svg"
+        },
+        {
+          "text": "le plat",
+          "ua": "деко, форма",
+          "img": "img/buche-plat.svg"
+        },
+        {
+          "text": "la bûche",
+          "ua": "різдвяне поліно",
+          "img": "img/menu-buche.jpg"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 2 · Du, de la, de l' ou des ?",
+      "intro": "Qu'est-ce qu'il faut pour la bûche ? Choisis le bon article.",
+      "mix": true,
+      "shuffle": false,
+      "rule": {
+        "title": "Rappel",
+        "lines": {
+          "du": "masculin → du",
+          "de la": "féminin → de la",
+          "de l'": "devant une voyelle → de l'",
+          "des": "pluriel → des"
+        }
+      },
+      "questions": [
+        {
+          "text": "Il faut {gap} sucre.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "du",
+          "explanation": "« Sucre » est masculin."
+        },
+        {
+          "text": "Il faut {gap} farine.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "de la",
+          "explanation": "« Farine » est féminin."
+        },
+        {
+          "text": "Il faut {gap} beurre.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "du",
+          "explanation": "« Beurre » est masculin."
+        },
+        {
+          "text": "Il faut {gap} œufs.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "des",
+          "explanation": "« Œufs » est pluriel."
+        },
+        {
+          "text": "Il faut {gap} chocolat.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "du",
+          "explanation": "« Chocolat » est masculin."
+        },
+        {
+          "text": "Il faut {gap} crème.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "de la",
+          "explanation": "« Crème » est féminin."
+        },
+        {
+          "text": "Il faut {gap} eau.",
+          "options": [
+            "du",
+            "de la",
+            "de l'",
+            "des"
+          ],
+          "answer": "de l'",
+          "explanation": "« Eau » commence par une voyelle."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Étape 3 · La recette dans l'ordre",
+      "intro": "Mets la recette dans l'ordre.",
+      "listen": true,
+      "doneText": "✓ Bravo, ta bûche est prête !",
+      "items": [
+        "Mélange les œufs avec du sucre.",
+        "Ajoute de la farine.",
+        "Cuis le gâteau au four pendant dix minutes.",
+        "Étale de la crème au chocolat sur le gâteau.",
+        "Roule le gâteau.",
+        "Décore la bûche."
+      ]
+    }
+  ]
+}

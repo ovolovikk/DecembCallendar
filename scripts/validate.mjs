@@ -44,7 +44,7 @@ function checkPieces(f, where, pieces) {
 // Photos live next to the day file: content/<level>/img/…
 let curDir = "";
 function checkPhoto(f, where, p) {
-  if (!/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(p)) return err(f, `${where}: photo « ${p} » doit être img/nom.jpg`);
+  if (!/^img\/[\w.-]+\.(jpe?g|png|webp|svg)$/.test(p)) return err(f, `${where}: photo « ${p} » doit être img/nom.jpg`);
   if (!existsSync(join(curDir, p))) err(f, `${where}: photo introuvable « ${p} »`);
 }
 
@@ -251,7 +251,7 @@ const checkers = {
     markGaps(text, a.gaps).found.forEach((m, i) => { if (!m) err(f, `${w}.gaps[${i}]: « ${a.gaps[i].word} » absent des paroles`); });
   },
   async salon(f, a, w) {
-    const { KINDS, ZONES } = await import("../js/lib/salon.js");
+    const { KINDS, ZONES } = await import(a.scene === "buche" ? "../js/lib/buche.js" : "../js/lib/salon.js");
     if (!arr(a.stickers)) return err(f, `${w}: "stickers" vide`);
     a.stickers.forEach((s, i) => { if (!KINDS.includes(s.kind) || !str(s.word)) err(f, `${w}.stickers[${i}]: "kind" (${KINDS.join(", ")}) et "word" requis`); });
     if (!uniq(a.stickers.map(s => s.kind))) err(f, `${w}: décorations en double`);
@@ -261,7 +261,7 @@ const checkers = {
       if (!str(r.instruction)) err(f, `${rw}: "instruction" requis`);
       if (!a.stickers.some(s => s.kind === r.item)) err(f, `${rw}: « ${r.item} » n'est pas dans les décorations`);
       if (!arr(r.zones) || r.zones.some(z => !ZONES[z])) err(f, `${rw}: "zones" parmi ${Object.keys(ZONES).join(", ")}`);
-      else if (r.count && r.count > r.zones.reduce((n, z) => n + ZONES[z].slots.length, 0)) err(f, `${rw}: pas assez de places pour "count" = ${r.count}`);
+      else if ((r.count || r.atLeast) > r.zones.reduce((n, z) => n + ZONES[z].slots.length, 0)) err(f, `${rw}: pas assez de places pour "count" = ${r.count}`);
       if (r.min) err(f, `${rw}: "min" remplacé par "count" (nombre exact)`);
     });
   },

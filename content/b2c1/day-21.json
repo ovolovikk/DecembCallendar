@@ -1,0 +1,255 @@
+{
+  "day": 21,
+  "level": "b2c1",
+  "title": "La bûche de Noël",
+  "meme": "14.jpg",
+  "vocab": [
+    "fouetter",
+    "blanchir",
+    "incorporer",
+    "tamiser",
+    "étaler",
+    "enfourner",
+    "garnir",
+    "napper",
+    "saupoudrer",
+    "disposer",
+    "répartir",
+    "la plaque",
+    "le glaçage",
+    "le biscuit"
+  ],
+  "activities": [
+    {
+      "type": "read",
+      "title": "Étape 1 · Lis et découvre",
+      "intro": "Réussis ta bûche pas à pas. Lis le texte et touche les mots en couleur.",
+      "heading": "La bûche roulée",
+      "translate": "Traduire",
+      "text": "Pour réussir une bûche roulée, il faut d'abord **fouetter** énergiquement les œufs avec du sucre jusqu'à ce que le mélange **blanchisse**. On **incorpore** ensuite délicatement de la farine **tamisée**. La pâte est **étalée** sur une plaque, puis **enfournée** une dizaine de minutes. Une fois refroidi, le biscuit est **garni** de crème au chocolat et roulé fermement. Il ne reste plus qu'à le **napper** de glaçage et à le décorer.",
+      "words": [
+        {
+          "word": "fouetter",
+          "key": "fouetter",
+          "def": "battre vivement pour mélanger ou faire monter",
+          "ua": "збивати",
+          "example": "Fouettez la crème bien froide."
+        },
+        {
+          "word": "blanchir",
+          "key": "blanchisse",
+          "def": "devenir plus clair et plus épais",
+          "ua": "біліти, світлішати",
+          "example": "Les œufs et le sucre blanchissent en trois minutes."
+        },
+        {
+          "word": "incorporer",
+          "key": "incorpore",
+          "def": "ajouter en mélangeant doucement",
+          "ua": "обережно вмішувати",
+          "example": "Incorporez les blancs en neige à la pâte."
+        },
+        {
+          "word": "tamiser",
+          "key": "tamisée",
+          "def": "passer une poudre au tamis pour la rendre fine",
+          "ua": "просіювати",
+          "example": "Il faut tamiser la farine pour éviter les grumeaux."
+        },
+        {
+          "word": "étaler",
+          "key": "étalée",
+          "def": "répartir en couche fine",
+          "ua": "розподіляти тонким шаром",
+          "example": "Étalez la pâte avec une spatule."
+        },
+        {
+          "word": "enfourner",
+          "key": "enfournée",
+          "def": "mettre au four",
+          "ua": "ставити в духовку",
+          "example": "Enfournez le gâteau à 180 °C."
+        },
+        {
+          "word": "garnir",
+          "key": "garni",
+          "def": "remplir ou recouvrir d'une préparation",
+          "ua": "начиняти, покривати начинкою",
+          "example": "On garnit le biscuit de confiture."
+        },
+        {
+          "word": "napper",
+          "key": "napper",
+          "def": "recouvrir d'une couche de sauce ou de glaçage",
+          "ua": "покривати глазур'ю або соусом",
+          "example": "Nappez le gâteau de chocolat fondu."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Étape 2 · Le bon verbe",
+      "intro": "Choisis le bon verbe.",
+      "mix": true,
+      "questions": [
+        {
+          "text": "{gap} énergiquement les œufs avec du sucre.",
+          "options": [
+            "Fouetter",
+            "Incorporer",
+            "Napper"
+          ],
+          "answer": "Fouetter"
+        },
+        {
+          "text": "{gap} délicatement de la farine tamisée.",
+          "options": [
+            "Incorporer",
+            "Enfourner",
+            "Garnir"
+          ],
+          "answer": "Incorporer"
+        },
+        {
+          "text": "{gap} la pâte sur une plaque.",
+          "options": [
+            "Étaler",
+            "Tamiser",
+            "Blanchir"
+          ],
+          "answer": "Étaler"
+        },
+        {
+          "text": "{gap} le biscuit pendant dix minutes.",
+          "options": [
+            "Enfourner",
+            "Napper",
+            "Fouetter"
+          ],
+          "answer": "Enfourner"
+        },
+        {
+          "text": "{gap} le biscuit de crème au chocolat.",
+          "options": [
+            "Garnir",
+            "Tamiser",
+            "Enfourner"
+          ],
+          "answer": "Garnir"
+        },
+        {
+          "text": "{gap} la bûche d'un glaçage brillant.",
+          "options": [
+            "Napper",
+            "Incorporer",
+            "Étaler"
+          ],
+          "answer": "Napper"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Étape 3 · La recette dans l'ordre",
+      "intro": "Remets les étapes de la recette dans l'ordre.",
+      "listen": true,
+      "items": [
+        "Fouetter les œufs avec du sucre jusqu'à ce que le mélange blanchisse.",
+        "Incorporer délicatement de la farine tamisée.",
+        "Étaler la pâte sur une plaque.",
+        "Enfourner le biscuit pendant dix minutes.",
+        "Laisser refroidir le biscuit.",
+        "Garnir de crème au chocolat.",
+        "Rouler fermement, puis réfrigérer une heure.",
+        "Napper de glaçage et décorer."
+      ]
+    },
+    {
+      "type": "salon",
+      "scene": "buche",
+      "free": false,
+      "title": "Étape 4 · Décore selon les consignes",
+      "intro": "Lis la consigne, choisis une décoration, puis touche un rond sur la bûche.",
+      "keepLabel": "Garde ta bûche",
+      "file": "ma-buche.png",
+      "stickers": [
+        {
+          "kind": "houx",
+          "word": "le houx"
+        },
+        {
+          "kind": "champignon",
+          "word": "les champignons en meringue"
+        },
+        {
+          "kind": "sucre",
+          "word": "le sucre glace"
+        },
+        {
+          "kind": "framboise",
+          "word": "les framboises"
+        },
+        {
+          "kind": "pepite",
+          "word": "les pépites de chocolat"
+        },
+        {
+          "kind": "bougie",
+          "word": "la bougie"
+        },
+        {
+          "kind": "etoile",
+          "word": "l'étoile en sucre"
+        }
+      ],
+      "rounds": [
+        {
+          "instruction": "Saupoudrez du sucre glace sur toute la longueur de la bûche.",
+          "item": "sucre",
+          "zones": [
+            "sucre"
+          ],
+          "count": 3,
+          "partial": "Sur toute la longueur : il reste des endroits sans sucre."
+        },
+        {
+          "instruction": "Disposez trois champignons en meringue sur le dessus.",
+          "item": "champignon",
+          "zones": [
+            "dessus",
+            "centre",
+            "dessus-droite"
+          ],
+          "count": 3
+        },
+        {
+          "instruction": "Placez le houx à l'extrémité droite.",
+          "item": "houx",
+          "zones": [
+            "droite",
+            "dessus-droite"
+          ]
+        },
+        {
+          "instruction": "Répartissez les framboises le long de la bûche.",
+          "item": "framboise",
+          "zones": [
+            "devant",
+            "dessus",
+            "centre",
+            "dessus-droite"
+          ],
+          "atLeast": 3,
+          "partial": "Répartis-en plusieurs, tout le long de la bûche."
+        },
+        {
+          "instruction": "Plantez la bougie au centre.",
+          "item": "bougie",
+          "zones": [
+            "centre"
+          ]
+        }
+      ]
+    }
+  ]
+}

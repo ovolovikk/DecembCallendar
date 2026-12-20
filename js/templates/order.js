@@ -2,9 +2,11 @@
 // "items": in the right order; an array entry is a group whose cards may go in any order among themselves.
 // Optional "scale": { "top": "+5 °C", "bottom": "−25 °C" } draws a thermometer beside the slots.
 // Optional "youtube" (or our own "src"): the video stays available above the task.
+// "listen": a 🔊 button beside every card. Cards can also be dragged to a slot with the mouse.
 import { el, esc, shuffle, flash } from "../lib/util.js";
 import { videoPanel } from "../lib/clip.js";
 import { say } from "../lib/speech.js";
+import { dnd } from "../lib/dnd.js";
 
 export default function order(body, act, api) {
   return new Promise(done => {
@@ -39,6 +41,7 @@ export default function order(body, act, api) {
       b.type = "button"; b.dataset.i = i; b.setAttribute("aria-label", `Place ${i + 1}, vide`);
       b.onclick = () => takeBack(i);
       li.appendChild(b);
+      if (act.listen) { li.classList.add("lis"); const v = ear(() => slots[i]?.text); v.hidden = true; li.appendChild(v); }
       (it.to > it.from ? box.lastChild : list).appendChild(li);
       slotEls.push(b);
     });
@@ -57,21 +60,36 @@ export default function order(body, act, api) {
     const ck = api.checker(body, { hint: act.hint, onSolution: () => solve() });
     ck.row.append(el("span", "spacer"), check);
 
-    function chip(it) {
-      const b = el("button", "chip", esc(it.text)); b.type = "button"; b.dataset.k = it.k;
-      b.onclick = () => place(it, b);
-      return b;
+    function ear(text) {
+      const v = el("button", "ear", "🔊"); v.type = "button"; v.setAttribute("aria-label", "Écouter la carte");
+      v.onclick = () => say(text(), true);
+      return v;
     }
+    function chip(it) {
+      const b = el("button", "chip dnd-item", esc(it.text)); b.type = "button"; b.dataset.k = it.k;
+      const box = act.listen ? el("span", "lis") : b;
+      if (act.listen) box.append(b, ear(() => it.text));
+      b.onclick = () => { if (!b.dataset.dragged) place(it, box); };
+      return box;
+    }
+    dnd(area, {
+      signal: api.signal, select: false, zone: ".ord-slot",
+      onDrop: (b, z) => {
+        const i = +z.dataset.i;
+        if (locked.has(i)) return;
+        takeBack(i); place(items.find(it => it.k === b.dataset.k), act.listen ? b.parentNode : b, i);
+      },
+    });
     function draw(i) {
       const it = slots[i], b = slotEls[i];
       b.querySelector(".t").textContent = it ? it.text : "";
       b.classList.toggle("filled", !!it);
+      if (act.listen) b.nextSibling.hidden = !it;
       b.classList.toggle("ok", locked.has(i));
       b.disabled = locked.has(i);
       b.setAttribute("aria-label", `Place ${i + 1}, ${it ? it.text : "vide"}`);
     }
-    function place(it, chipEl) {
-      const i = slots.indexOf(null);
+    function place(it, chipEl, i = slots.indexOf(null)) {
       if (i < 0) return;
       slots[i] = it; chipEl.remove(); draw(i); say(it.text);
       check.hidden = slots.includes(null);
@@ -113,11 +131,11 @@ export default function order(body, act, api) {
   });
 }
 
-/** Shuffle so that no card sits in a place it could legally take (the tray must not hint the order). */
+/** Shuffle so that no card sits in a place it could legally take, nor right after the one before it (the tray must not hint the order). */
 function mixed(items) {
   let best = items, bestHits = Infinity;
   for (let t = 0; t < 200 && bestHits; t++) {
-    const s = shuffle(items), hits = s.filter((it, i) => i >= it.from && i <= it.to).length;
+    const s = shuffle(items), hits = s.filter((it, i) => i >= it.from && i <= it.to).length * 10 + s.filter((it, i) => i && +it.k === +s[i - 1].k + 1).length;
     if (hits < bestHits) { best = s; bestHits = hits; }
   }
   return best;

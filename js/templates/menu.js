@@ -12,6 +12,9 @@ const CATS = { entree: ["Entrée", "Entrées"], plat: ["Plat", "Plats"], accomp:
 const MISS = { entree: "une entrée", plat: "un plat", accomp: "un accompagnement", dessert: "un dessert", boisson: "une boisson" };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
+// A dish: its picture ("img") or its emoji ("e").
+const pic = (api, d, cls = "") => d.img ? `<img class="mn-img ${cls}" src="${esc(api.asset(d.img))}" alt="">` : `<span class="${cls}" aria-hidden="true">${esc(d.e)}</span>`;
+
 export default function menu(body, act, api) {
   return ({ budget, contraintes, carte })[act.mode || "budget"](body, act, api);
 }
@@ -35,7 +38,7 @@ function budget(body, act, api) {
       const grid = body.querySelector("#grid");
       for (const d of dishes) {
         if (filter !== "all" && d.cat !== filter) continue;
-        const b = el("button", "mn-dish", `<span class="e" aria-hidden="true">${esc(d.e)}</span><span>${esc(d.name)}</span><b>${d.price} €</b>`);
+        const b = el("button", "mn-dish", `${pic(api, d, "e")}<span>${esc(d.name)}</span><b>${d.price} €</b>`);
         b.type = "button"; b.setAttribute("aria-pressed", picked.includes(d.name));
         b.onclick = () => {
           const i = picked.indexOf(d.name);
@@ -60,7 +63,7 @@ function budget(body, act, api) {
     const calc = () => {
       try { localStorage.setItem(key, JSON.stringify(picked)); } catch (e) { /* private mode */ }
       const t = sum(), $ = s => body.querySelector(s);
-      $("#mine").innerHTML = picked.length ? picked.map(n => { const d = dishes.find(x => x.name === n); return `<li><span aria-hidden="true">${esc(d.e)}</span> ${esc(d.name)} <b>${d.price} €</b></li>`; }).join("") : `<li class="small">Touche un plat pour l'ajouter.</li>`;
+      $("#mine").innerHTML = picked.length ? picked.map(n => { const d = dishes.find(x => x.name === n); return `<li>${pic(api, d)} ${esc(d.name)} <b>${d.price} €</b></li>`; }).join("") : `<li class="small">Touche un plat pour l'ajouter.</li>`;
       $("#tot").textContent = `Total : ${t} €`;
       const left = $("#left");
       left.textContent = t <= B ? `Il te reste : ${B - t} €` : `Il te manque ${t - B} €.`;
@@ -83,7 +86,7 @@ function budget(body, act, api) {
       const lines = list.map(d => `${CATS[d.cat][0]} : ${d.name} (${d.price} €)`);
       const text = ["Mon menu du réveillon", ...lines, `Total : ${t} € — il te reste ${left} €.`].join("\n");
       body.innerHTML = api.intro(msg, "Mon menu") +
-        `<div class="mn-table" aria-hidden="true">${list.map(d => `<span>${esc(d.e)}</span>`).join("")}</div>
+        `<div class="mn-table" aria-hidden="true">${list.map(d => pic(api, d)).join("")}</div>
          <div class="mn-card"><h4>Mon menu du réveillon</h4>${lines.map(l => `<p>${esc(l)}</p>`).join("")}<p class="tot">Total : ${t} € — il te reste ${left} €.</p></div>
          <div class="row"><button class="btn ghost" id="cp" type="button">Copier</button>
            <button class="btn ghost" id="png" type="button">Télécharger l'image</button>
@@ -112,7 +115,7 @@ function contraintes(body, act, api) {
       body.innerHTML = api.intro(act.intro, `Menu ${si + 1} / ${act.scenarios.length}`) +
         `<div class="mn-scn"><h4>${esc(sc.title)}</h4><p>${esc(sc.rule)}</p><p class="small">Budget : ${sc.budget} € par personne.</p></div>
          ${cats.map(c => `<div class="mn-cat"><p class="lt-q">${CATS[c][0]}</p><div class="mn-row" data-c="${c}">${shuffle(act.dishes.filter(d => d.cat === c)).map(d =>
-           `<button type="button" class="mn-dish small-d" data-n="${esc(d.name)}" aria-pressed="false"><span class="e" aria-hidden="true">${esc(d.e)}</span><span>${esc(d.name)}</span><b>${d.price} €</b></button>`).join("")}</div></div>`).join("")}
+           `<button type="button" class="mn-dish small-d" data-n="${esc(d.name)}" aria-pressed="false">${pic(api, d, "e")}<span>${esc(d.name)}</span><b>${d.price} €</b></button>`).join("")}</div></div>`).join("")}
          <p class="mn-calc"><span id="tot">Total : 0 €</span></p>`;
       const ck = api.checker(body, { onSolution: () => solution() });
       const total = () => Object.values(pick).reduce((s, n) => s + act.dishes.find(d => d.name === n).price, 0);

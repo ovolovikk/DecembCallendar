@@ -16,7 +16,7 @@ export default function flip(body, act, api) {
     let pos = 0, seen = 0, ready = true, fem = false;
     const word = c => (fem && c.f) || c.text;
     body.innerHTML = api.intro(act.intro) + `
-      <div class="flip-stage">
+      <div class="flip-stage${act.backImage && act.cards.some(c => c.example) ? " tall" : ""}">
         ${act.genders ? `<div class="gsw" role="group" aria-label="il ou elle"><button type="button" class="on" data-g="m">il</button><button type="button" data-g="f">elle</button></div>` : ""}
         <div class="counter" id="fc"></div>
         <button class="flip" id="card" type="button" aria-label="Retourner la carte"><div class="flip-in">
@@ -73,7 +73,7 @@ export default function flip(body, act, api) {
       card.classList.add("on"); card.setAttribute("aria-label", text);
       if (!queue[pos].c.photo) say(text);
       $("#known").hidden = false;
-      $("#ls").hidden = !act.listen; $("#ls").onclick = () => say(text, true);
+      $("#ls").hidden = !act.listen; { const ex = queue[pos].c.example; $("#ls").onclick = () => say(ex ? `${text}. ${ex}` : text, true); }
       if (queue[pos].c.ua) { $("#ua").hidden = false; $("#ua").textContent = $("#fp .ua")?.hidden === false ? "Masquer" : act.uaLabel || "UA"; }
     };
     $("#ua").onclick = () => {

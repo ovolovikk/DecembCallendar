@@ -1,0 +1,163 @@
+{
+  "day": 22,
+  "level": "b2c1",
+  "title": "Les traditions en France",
+  "vocab": [
+    "le calendrier de l'Avent",
+    "le sapin",
+    "le réveillon",
+    "la messe de minuit",
+    "le Père Noël",
+    "les cadeaux",
+    "la Saint-Sylvestre",
+    "la galette des Rois",
+    "la fève",
+    "la couronne"
+  ],
+  "activities": [
+    {
+      "type": "flip",
+      "title": "Étape 1 · Découvre",
+      "intro": "De décembre à janvier, on fête beaucoup de choses ! Touche la carte pour voir l'image et la traduction.",
+      "backImage": true,
+      "uaOpen": true,
+      "listen": true,
+      "cards": [
+        {
+          "text": "le calendrier de l'Avent",
+          "ua": "адвент-календар",
+          "example": "On ouvre une case chaque jour en décembre.",
+          "img": "img/trad-calendrier.jpg"
+        },
+        {
+          "text": "le sapin",
+          "ua": "ялинка",
+          "example": "On décore le sapin.",
+          "img": "img/trad-sapin.jpg"
+        },
+        {
+          "text": "le réveillon",
+          "ua": "святкова вечеря в ніч на 25-те",
+          "example": "Le réveillon est un grand repas de fête.",
+          "img": "img/trad-reveillon.jpg"
+        },
+        {
+          "text": "la messe de minuit",
+          "ua": "меса опівночі",
+          "example": "Certaines familles vont à la messe de minuit.",
+          "img": "img/trad-messe.jpg"
+        },
+        {
+          "text": "le Père Noël",
+          "ua": "Père Noël",
+          "example": "Le Père Noël apporte les cadeaux.",
+          "img": "img/trad-pere-noel.jpg"
+        },
+        {
+          "text": "les cadeaux",
+          "ua": "подарунки",
+          "example": "On ouvre les cadeaux à Noël.",
+          "img": "img/trad-cadeaux.jpg"
+        },
+        {
+          "text": "la Saint-Sylvestre",
+          "ua": "Святий Сильвестр, 31 грудня",
+          "example": "La Saint-Sylvestre est le 31 décembre.",
+          "img": "img/trad-sylvestre.jpg"
+        },
+        {
+          "text": "la galette des Rois",
+          "ua": "пиріг трьох королів",
+          "example": "On mange la galette des Rois en janvier.",
+          "img": "img/trad-galette.jpg"
+        },
+        {
+          "text": "la fève",
+          "ua": "боб (фігурка в пирозі)",
+          "example": "La fève est cachée dans la galette.",
+          "img": "img/trad-feve.jpg"
+        },
+        {
+          "text": "la couronne",
+          "ua": "корона",
+          "example": "Le roi ou la reine porte une couronne.",
+          "img": "img/trad-couronne.jpg"
+        }
+      ]
+    },
+    {
+      "type": "drag",
+      "title": "Étape 2 · Quelle date ?",
+      "intro": "Associe chaque événement à sa date. Fais glisser la carte, ou touche la carte puis la date.",
+      "dates": true,
+      "hint2": "Pense au calendrier !",
+      "pairs": [
+        {
+          "def": "le 1er décembre",
+          "text": "On ouvre la première case du calendrier de l'Avent."
+        },
+        {
+          "def": "début décembre",
+          "text": "On décore le sapin."
+        },
+        {
+          "def": "le 24 décembre",
+          "text": "C'est le réveillon de Noël."
+        },
+        {
+          "def": "le 25 décembre",
+          "text": "On ouvre les cadeaux."
+        },
+        {
+          "def": "le 31 décembre",
+          "text": "C'est la Saint-Sylvestre."
+        },
+        {
+          "def": "le 6 janvier",
+          "text": "On mange la galette des Rois."
+        }
+      ]
+    },
+    {
+      "type": "swipe",
+      "title": "Étape 3 · Vrai ou faux ?",
+      "intro": "Glisse la carte à droite (vrai) ou à gauche (faux), ou utilise les boutons.",
+      "labels": {
+        "left": "Faux",
+        "right": "Vrai"
+      },
+      "cards": [
+        {
+          "text": "Le réveillon de Noël est le 24 décembre.",
+          "answer": true,
+          "explanation": "C'est la nuit avant Noël."
+        },
+        {
+          "text": "La galette des Rois est un gâteau de janvier.",
+          "answer": true,
+          "explanation": "On la mange vers le 6 janvier."
+        },
+        {
+          "text": "La fève est cachée dans la galette.",
+          "answer": true,
+          "explanation": "Celui qui la trouve est roi ou reine."
+        },
+        {
+          "text": "La Saint-Sylvestre est le 25 décembre.",
+          "answer": false,
+          "explanation": "C'est le 31 décembre."
+        },
+        {
+          "text": "On ouvre le calendrier de l'Avent en janvier.",
+          "answer": false,
+          "explanation": "On l'ouvre en décembre."
+        },
+        {
+          "text": "Le roi ou la reine porte une couronne.",
+          "answer": true,
+          "explanation": "La couronne est souvent en papier."
+        }
+      ]
+    }
+  ]
+}

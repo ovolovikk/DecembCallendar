@@ -531,7 +531,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -614,7 +614,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.

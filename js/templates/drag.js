@@ -1,4 +1,5 @@
 // T3 Glisser-déposer: put each text under its picture (emoji "target" or "photo"). Drag, or tap text then tap picture.
+// "dates": the "def" targets are dates (narrow label, wide slot). "hint2": message after two misses on the same card.
 // Optional: per pair "tag" (e.g. "familier · tu", shown on the match) and "note" (explanation); act "wrongHint".
 import { el, esc, shuffle, flash } from "../lib/util.js";
 import { say } from "../lib/speech.js";
@@ -18,9 +19,10 @@ export default function drag(body, act, api) {
     }
     for (const p of shuffle(pairs)) {
       const z = el("button", "zone dnd-zone", (p.photo ? `<img class="ph" src="${esc(api.asset(p.photo))}" alt="">` : p.def ? `<span class="d">${esc(p.def)}</span>` : `<span class="pic" aria-hidden="true">${esc(p.target)}</span>`) + `<span class="slot">?</span>`);
-      z.type = "button"; z.dataset.k = p.k; z.setAttribute("aria-label", p.photo ? `Photo ${+p.k + 1}` : p.def ? `Définition : ${p.def}` : `Case ${p.targetLabel || p.target}`);
+      z.type = "button"; z.dataset.k = p.k; z.setAttribute("aria-label", p.photo ? `Photo ${+p.k + 1}` : p.def ? `${act.dates ? "Date" : "Définition"} : ${p.def}` : `Case ${p.targetLabel || p.target}`);
       if (p.photo) z.classList.add("photo");
       if (p.def) z.classList.add("def");
+      if (act.dates) z.classList.add("date");
       zones.appendChild(z);
     }
     const area = el("div"); area.style.cssText = "display:flex;flex-direction:column;gap:14px";
@@ -67,7 +69,7 @@ export default function drag(body, act, api) {
         } else {
           tries[p.k] = (tries[p.k] || 0) + 1;
           flash(z, "bad"); flash(item);
-          ck.bad(act.wrongHint ? "✗ " + act.wrongHint : undefined);
+          ck.bad(act.hint2 && tries[p.k] >= 2 ? "✗ " + act.hint2 : act.wrongHint ? "✗ " + act.wrongHint : undefined);
         }
       },
     });

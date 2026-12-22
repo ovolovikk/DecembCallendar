@@ -36,6 +36,13 @@ export const SPECIAL = {
       "Нагадую, що попередні дні можна також пройти або перепройти 🤫",
     linkText: "комірочку",
   },
+  23: {
+    head: "Jour 23 : Es-tu prêt(e) pour Noël ?",
+    body: "Не можу повірити, що це вже передостанній день нашого адвенту!\n\n" +
+      "Перевіримо сьогодні, наскільки ви готові до святкування Різдва 🥹\n\n" +
+      "{calendar}",
+    linkText: "Не пропустіть!",
+  },
 };
 
 /** Advent day (1–24) for this instant in the teacher's time zone, or null outside 1–24 December. */

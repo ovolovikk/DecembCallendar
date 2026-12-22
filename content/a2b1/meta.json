@@ -24,7 +24,9 @@
     19,
     20,
     21,
-    22
+    22,
+    23,
+    24
   ],
   "preview": [],
   "days": {
@@ -121,8 +123,8 @@
       "emoji": "✅"
     },
     "24": {
-      "title": "Cinq défis de Noël",
-      "emoji": "🌟"
+      "title": "Mon décembre, mon hiver",
+      "emoji": "❄️"
     }
   }
 }

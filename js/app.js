@@ -137,6 +137,7 @@ async function openDay(d) {
   session = runDay(data, {
     body: $("#body"), steps: $("#steps"), sheet: $("#sheet"),
     teacher, now, year: meta.year, store, close: closeModal,
+    openCarnet: () => { session?.abort(); session = null; stop(); openCarnet(); },
     onFinish: () => flush(store),
     connectUrl: () => (syncEnabled() && !teacher && !linkedName() ? linkUrl() : null),
   });

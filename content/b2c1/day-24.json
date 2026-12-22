@@ -1,0 +1,463 @@
+{
+  "day": 24,
+  "level": "b2c1",
+  "title": "Mon décembre, mon hiver",
+  "stars": [
+    4,
+    6
+  ],
+  "meme": "15.jpg",
+  "vocab": [
+    "m'essayer au patin à glace",
+    "dévaler les pistes",
+    "me plonger dans un roman",
+    "savourer un chocolat chaud",
+    "retrouver mes proches",
+    "me faire un marathon de films",
+    "flâner sous la neige",
+    "mijoter de bons petits plats",
+    "recharger mes batteries"
+  ],
+  "activities": [
+    {
+      "type": "hiver",
+      "mode": "portes",
+      "title": "Étape 1 · Mes portes préférées",
+      "shuffle": false,
+      "pick": 3,
+      "intro": "Voici vos 23 portes. Choisissez vos trois jours préférés.",
+      "why": "Pourquoi ce jour vous a-t-il plu ? Choisissez une raison.",
+      "full": "Trois jours maximum : enlevez d'abord un jour.",
+      "uaLabel": "Traduire",
+      "reasons": [
+        {
+          "text": "Je me suis bien amusé(e).",
+          "ua": "Було весело."
+        },
+        {
+          "text": "Ça m'a été utile.",
+          "ua": "Було корисно."
+        },
+        {
+          "text": "J'ai trouvé ça charmant.",
+          "ua": "Було гарно."
+        },
+        {
+          "text": "Ça m'a donné du fil à retordre.",
+          "ua": "Це був виклик."
+        }
+      ],
+      "items": [
+        {
+          "day": 1,
+          "text": "Un froid de canard",
+          "ua": "Собачий холод",
+          "img": "img/hiver-meteo.svg"
+        },
+        {
+          "day": 2,
+          "text": "Paré pour le grand froid",
+          "ua": "У всеозброєнні проти морозу",
+          "img": "img/hiver-vetements.svg"
+        },
+        {
+          "day": 3,
+          "text": "Le marché de Noël",
+          "ua": "Різдвяний ярмарок",
+          "img": "img/porte-03.jpg"
+        },
+        {
+          "day": 4,
+          "text": "D'où vient le marché de Noël ?",
+          "ua": "Звідки взявся різдвяний ярмарок?",
+          "img": "img/porte-04.jpg"
+        },
+        {
+          "day": 5,
+          "text": "Le sapin de Noël",
+          "ua": "Різдвяна ялинка",
+          "img": "img/porte-05.jpg"
+        },
+        {
+          "day": 6,
+          "text": "Saint-Nicolas",
+          "ua": "Святий Миколай",
+          "img": "img/sn-ane.svg"
+        },
+        {
+          "day": 7,
+          "text": "Les chansons de Noël",
+          "ua": "Різдвяні пісні",
+          "img": "img/pret-chante.svg"
+        },
+        {
+          "day": 8,
+          "text": "La maison en fête",
+          "ua": "Святковий дім",
+          "img": "img/porte-08.jpg"
+        },
+        {
+          "day": 9,
+          "text": "Les films de Noël",
+          "ua": "Різдвяні фільми",
+          "img": "img/porte-09.jpg"
+        },
+        {
+          "day": 10,
+          "text": "Faire du ski ou jouer aux cartes ?",
+          "ua": "Лижі чи карти?",
+          "img": "img/porte-10.jpg"
+        },
+        {
+          "day": 11,
+          "text": "Cadeaux : à chacun ses goûts",
+          "ua": "Подарунки: кожному своє",
+          "img": "img/porte-11.jpg"
+        },
+        {
+          "day": 12,
+          "text": "Les idiomes de l'hiver",
+          "ua": "Зимові ідіоми",
+          "img": "img/hiver-idiomes.svg"
+        },
+        {
+          "day": 13,
+          "text": "Les pubs de Noël",
+          "ua": "Різдвяна реклама",
+          "img": "img/porte-13.jpg"
+        },
+        {
+          "day": 14,
+          "text": "Les vacances sans écran",
+          "ua": "Канікули без екрана",
+          "img": "img/porte-14.jpg"
+        },
+        {
+          "day": 15,
+          "text": "L'ambiance de Noël",
+          "ua": "Різдвяна атмосфера",
+          "img": "img/porte-15.jpg"
+        },
+        {
+          "day": 16,
+          "text": "Les vœux, tout un art",
+          "ua": "Побажання — ціле мистецтво",
+          "img": "img/porte-16.jpg"
+        },
+        {
+          "day": 17,
+          "text": "Une lettre au Père Noël",
+          "ua": "Лист до Пер-Ноеля",
+          "img": "img/porte-17.jpg"
+        },
+        {
+          "day": 18,
+          "text": "Quel type de fêtard es-tu ?",
+          "ua": "Який ти тусовщик?",
+          "img": "img/porte-18.jpg"
+        },
+        {
+          "day": 19,
+          "text": "Les mots croisés de Noël",
+          "ua": "Різдвяний кросворд",
+          "img": "img/porte-19.jpg"
+        },
+        {
+          "day": 20,
+          "text": "Le menu du réveillon",
+          "ua": "Святкове меню",
+          "img": "img/porte-20.jpg"
+        },
+        {
+          "day": 21,
+          "text": "La bûche de Noël",
+          "ua": "Різдвяне поліно",
+          "img": "img/porte-21.jpg"
+        },
+        {
+          "day": 22,
+          "text": "Les traditions en France",
+          "ua": "Традиції у Франції",
+          "img": "img/porte-22.jpg"
+        },
+        {
+          "day": 23,
+          "text": "Es-tu prêt(e) pour Noël ?",
+          "ua": "Чи готовий(-а) ти до Різдва?",
+          "img": "img/porte-23.jpg"
+        }
+      ]
+    },
+    {
+      "type": "hiver",
+      "mode": "decembre",
+      "title": "Étape 2 · Mon décembre",
+      "intro": "Choisissez une carte dans chaque ligne.",
+      "uaLabel": "Traduire",
+      "rows": [
+        {
+          "label": "Mon mois était…",
+          "say": "Mon mois était",
+          "options": [
+            {
+              "text": "paisible",
+              "ua": "мирний",
+              "img": "img/hiver-calme.svg"
+            },
+            {
+              "text": "mouvementé",
+              "ua": "бурхливий",
+              "img": "img/hiver-charge.svg"
+            },
+            {
+              "text": "lumineux",
+              "ua": "світлий",
+              "img": "img/hiver-joyeux.svg"
+            },
+            {
+              "text": "éprouvant",
+              "ua": "виснажливий",
+              "img": "img/hiver-difficile.svg"
+            }
+          ]
+        },
+        {
+          "label": "Mon meilleur moment",
+          "say": "Mon meilleur moment :",
+          "options": [
+            {
+              "text": "des retrouvailles en famille",
+              "ua": "тепла зустріч із родиною",
+              "img": "img/hiver-famille.svg"
+            },
+            {
+              "text": "une virée entre amis",
+              "ua": "вилазка з друзями",
+              "img": "img/hiver-amis.svg"
+            },
+            {
+              "text": "une soirée cocooning",
+              "ua": "затишний вечір удома",
+              "img": "img/hiver-films.svg"
+            },
+            {
+              "text": "une balade hivernale",
+              "ua": "зимова прогулянка",
+              "img": "img/hiver-parc.svg"
+            }
+          ]
+        },
+        {
+          "label": "Je me sens…",
+          "say": "Je me sens",
+          "options": [
+            {
+              "text": "comblé(e)",
+              "ua": "цілком щасливий(-а)",
+              "img": "img/hiver-content.svg"
+            },
+            {
+              "text": "épuisé(e)",
+              "ua": "виснажений(-а)",
+              "img": "img/hiver-fatigue.svg"
+            },
+            {
+              "text": "serein(e)",
+              "ua": "умиротворений(-а)",
+              "img": "img/hiver-serein.svg"
+            },
+            {
+              "text": "ressourcé(e)",
+              "ua": "відновлений(-а)",
+              "img": "img/hiver-energie.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hiver",
+      "mode": "retour",
+      "title": "Étape 3 · Retour en arrière",
+      "intro": "Choisissez la bonne forme. Vous avez deux essais.",
+      "items": [
+        {
+          "text": "Au début, je ne ___ pas ce qui m'attendait.",
+          "good": "savais",
+          "bad": [
+            "saurai",
+            "sache"
+          ]
+        },
+        {
+          "text": "J'ai appris des expressions que je ne ___ pas.",
+          "good": "connaissais",
+          "bad": [
+            "connaîtrai",
+            "connaisse"
+          ]
+        },
+        {
+          "text": "Si j'avais eu plus de temps, j'___ refait les quiz.",
+          "good": "aurais",
+          "bad": [
+            "avais",
+            "aurai"
+          ]
+        },
+        {
+          "text": "C'est le calendrier le plus original que j'___ ouvert.",
+          "good": "aie",
+          "bad": [
+            "aurai",
+            "aurais"
+          ]
+        },
+        {
+          "text": "Bien que le mois ___ été chargé, j'ai tenu jusqu'au bout.",
+          "good": "ait",
+          "bad": [
+            "a",
+            "aura"
+          ]
+        },
+        {
+          "text": "Après ___ toutes ces portes, je peux souffler.",
+          "good": "avoir ouvert",
+          "bad": [
+            "ouvrir",
+            "ouvrant"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hiver",
+      "mode": "plans",
+      "title": "Étape 4 · Mon hiver",
+      "pick": 3,
+      "intro": "De quoi avez-vous envie cet hiver ? Choisissez trois projets.",
+      "build": "Remettez les blocs dans l'ordre pour former votre phrase.",
+      "full": "Trois projets maximum : enlevez d'abord un projet.",
+      "uaLabel": "Traduire",
+      "items": [
+        {
+          "text": "m'essayer au patin à glace",
+          "ua": "спробувати себе на ковзанах",
+          "img": "img/patinoire.jpg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "m'essayer",
+            "au patin à glace."
+          ]
+        },
+        {
+          "text": "dévaler les pistes",
+          "ua": "мчати схилами на лижах",
+          "img": "img/hiver-ski.svg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "dévaler",
+            "les pistes."
+          ]
+        },
+        {
+          "text": "me plonger dans un roman",
+          "ua": "зануритися в роман",
+          "img": "img/hobby-livre.jpg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "me plonger",
+            "dans un roman."
+          ]
+        },
+        {
+          "text": "savourer un chocolat chaud",
+          "ua": "смакувати гарячий шоколад",
+          "img": "img/chocolat-chaud.jpg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "savourer",
+            "un chocolat chaud."
+          ]
+        },
+        {
+          "text": "retrouver mes proches",
+          "ua": "зустрітися з близькими",
+          "img": "img/hiver-amis.svg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "retrouver",
+            "mes proches."
+          ]
+        },
+        {
+          "text": "me faire un marathon de films",
+          "ua": "влаштувати кіномарафон",
+          "img": "img/hiver-films.svg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "me faire",
+            "un marathon de films."
+          ]
+        },
+        {
+          "text": "flâner sous la neige",
+          "ua": "блукати під снігом",
+          "img": "img/hiver-parc.svg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "flâner",
+            "sous la neige."
+          ]
+        },
+        {
+          "text": "mijoter de bons petits plats",
+          "ua": "готувати смачні страви",
+          "img": "img/hiver-casserole.svg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "mijoter",
+            "de bons petits plats."
+          ]
+        },
+        {
+          "text": "recharger mes batteries",
+          "ua": "відновити сили",
+          "img": "img/hiver-lit.svg",
+          "blocks": [
+            "Cet hiver,",
+            "j'aimerais",
+            "recharger",
+            "mes batteries."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hiver",
+      "mode": "carte",
+      "title": "Ma carte d'hiver",
+      "intro": "Voici votre carte. Vous pouvez y ajouter un mot.",
+      "heads": [
+        "Mes trois jours préférés",
+        "Mon décembre",
+        "Mes envies d'hiver"
+      ],
+      "word": {
+        "title": "Votre mot coup de cœur de décembre",
+        "ph": "Un mot ou une courte expression…",
+        "ex": "la féerie, les retrouvailles, le cocooning"
+      },
+      "bravo": "Toutes les portes sont ouvertes. Que l'hiver vous soit doux !"
+    }
+  ]
+}

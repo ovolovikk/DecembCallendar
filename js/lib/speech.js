@@ -79,6 +79,22 @@ export function say(text, force = false, rate = 0.9) {
   }
 }
 
+/** Reads several short sentences one after the other (long texts are cut by Chrome after ~15 s). */
+let queue = [];
+export function sayAll(parts) {
+  if (!canSpeak()) return;
+  stop();
+  setTimeout(() => {
+    if (!voice) pickVoice();
+    queue = parts.filter(Boolean).map(t => {
+      const u = new SpeechSynthesisUtterance(String(t).replace(/[«»]/g, "").trim());
+      u.lang = voice?.lang || "fr-FR"; u.rate = 0.9; if (voice) u.voice = voice;
+      return u;
+    });
+    queue.forEach(u => speechSynthesis.speak(u));
+  }, 100);
+}
+
 export function stop() {
   current = null;
   try { speechSynthesis.cancel(); } catch (e) { /* ignore */ }

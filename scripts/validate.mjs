@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
-const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre", "crossword", "menu"];
+const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre", "crossword", "menu", "pret", "hiver"];
 const PIECES = ["bonnet", "chapeau", "echarpe", "gants", "manteau", "pull", "bottes", "nez", "boutons", "sourire", "cailloux", "bras"];
 const KINDS = ["etoile", "boule", "guirlande", "lumieres", "noeud", "pomme", "clochette", "sucre", "biscuit", "ange", "flocon", "faitmain", "tapis"];
 const BALLS = ["rouge", "bleu", "or", "argent", "vert", "violet", "rose"];
@@ -347,6 +347,32 @@ const checkers = {
       if (bad) err(f, `${w}: la solution de « ${s.title} » contient ${bad.name}`);
       if (sol.reduce((x, d) => x + d.price, 0) > s.budget) err(f, `${w}: la solution de « ${s.title} » dépasse le budget`);
     }
+  },
+  hiver(f, a, w) {
+    const imgs = (list, k) => list.forEach((x, i) => { if (!str(x.text)) err(f, `${w} ${k}[${i}]: "text" requis`); if (x.img) checkPhoto(f, `${w} ${k}[${i}]`, x.img); });
+    if (a.mode === "portes" || a.mode === "plans") {
+      if (!arr(a.items, a.pick || 3)) return err(f, `${w}: "items" requis`);
+      imgs(a.items, "items");
+      if (a.mode === "portes" && !arr(a.reasons, 2)) err(f, `${w}: "reasons" requis`);
+      if (a.mode === "plans") a.items.forEach((x, i) => { if (!arr(x.blocks, 2)) err(f, `${w}[${i}]: "blocks" requis`); });
+    } else if (a.mode === "decembre") {
+      if (!arr(a.rows)) return err(f, `${w}: "rows" requis`);
+      a.rows.forEach((r, k) => imgs(r.options || [], `rows[${k}]`));
+    } else if (a.mode === "retour") {
+      (a.items || []).forEach((x, i) => { if ((x.text || "").split("___").length !== 2 || !str(x.good) || !arr(x.bad) || x.bad.includes(x.good)) err(f, `${w}[${i}]: "text" avec un seul ___, "good" et "bad" requis`); });
+    } else if (a.mode !== "carte") err(f, `${w}: "mode" inconnu`);
+  },
+  pret(f, a, w) {
+    if (!["faire", "paniers", "situations", "resultat"].includes(a.mode)) return err(f, `${w}: "mode" inconnu`);
+    const list = a.mode === "resultat" ? a.profiles : a.items;
+    if (!arr(list)) return err(f, `${w}: liste vide`);
+    list.forEach((x, i) => {
+      if (!str(x.text)) err(f, `${w}[${i}]: "text" requis`);
+      if (x.img) checkPhoto(f, `${w}[${i}]`, x.img);
+      if (a.mode === "paniers" && !(a.baskets || []).some(b => b.id === x.basket)) err(f, `${w}[${i}]: panier « ${x.basket} » inconnu`);
+      if (a.mode === "situations" && !arr(x.options, 2)) err(f, `${w}[${i}]: "options" requis (la bonne en premier)`);
+    });
+    if (a.mode === "resultat" && (!(a.max > 0) || a.profiles[0].from !== 0)) err(f, `${w}: "max" requis et premier profil "from": 0`);
   },
   lettre(f, a, w) {
     for (const k of ["hello", "behave", "wishes", "thanks", "byes"]) {

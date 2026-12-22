@@ -25,11 +25,22 @@ export function createStore(level, teacher) {
       prog.done[d] = Math.max(prog.done[d] || 0, stars);
       delete prog.opened[d];
       if (info.vocab?.length) prog.vocab[d] = info.vocab;
+      if (prog.mot?.day === d && prog.mot.inCarnet) prog.vocab[d] = [...(prog.vocab[d] || []).filter(w => w !== prog.mot.word), prog.mot.word];
       // Queued for a future results sync.
       prog.outbox.push({ level, day: d, stars, errors: info.errors ?? null, late: !!info.late, answers: info.answers?.length ? info.answers : null, at: new Date().toISOString() });
       if (prog.outbox.length > 200) prog.outbox = prog.outbox.slice(-200);
       save();
       return prog.done[d];
+    },
+    /** The student's own word on the winter card. Stays in this browser, never sent. */
+    setMot(d, word, inCarnet) {
+      const old = prog.mot;
+      prog.mot = { day: d, word, inCarnet: !!(inCarnet && word) };
+      if (prog.vocab[d]) {
+        if (old?.inCarnet) prog.vocab[d] = prog.vocab[d].filter(w => w !== old.word);
+        if (prog.mot.inCarnet && !prog.vocab[d].includes(word)) prog.vocab[d] = [...prog.vocab[d], word];
+      }
+      save();
     },
     openedCount: () => new Set([...Object.keys(prog.done), ...Object.keys(prog.opened)]).size,
     doneCount: () => Object.keys(prog.done).length,

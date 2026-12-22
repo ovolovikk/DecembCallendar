@@ -5,7 +5,7 @@ import { say } from "./lib/speech.js";
 import { isOnTime, starsFor } from "./lib/dates.js";
 import { confetti } from "./lib/confetti.js";
 
-export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre", "crossword", "menu"];
+export const TYPES = ["flip", "memory", "quiz", "poll", "drag", "points", "decor", "video", "swipe", "highlight", "sort", "tree", "read", "gaps", "order", "catch", "sapin", "voyage", "compare", "song", "salon", "sentence", "opinions", "pourqui", "write", "sudoku", "ambiance", "lettre", "crossword", "menu", "pret", "hiver"];
 // Shown on the Bravo screen, one at random.
 const MEMES = ["content/memes/1.jpg", "content/memes/2.jpg", "content/memes/3.jpg"];
 
@@ -40,7 +40,7 @@ export function runDay(data, env) {
       try { mod = await import(`./templates/${act.type}.js`); }
       catch (e) { fail("Impossible de charger cette activité. Vérifie ta connexion.", e); return; }
       if (signal.aborted) return;
-      const api = makeApi({ env, ctx, signal, i, n: acts.length, act, data, base: `content/${data.level}/` });
+      const api = makeApi({ env, ctx, signal, i, n: acts.length, act, data, base: `content/${data.level}/`, replay: play, finish: () => save(ctx) });
       try { await mod.default(env.body, act, api); }
       catch (e) { if (!signal.aborted) fail("Cette activité a un problème.", e); return; }
     }
@@ -49,20 +49,29 @@ export function runDay(data, env) {
     bravo(ctx);
   }
 
-  function bravo(ctx) {
-    const raw = starsFor(ctx.right, ctx.total);
+  /** Counts the stars and saves the day (once per play). A last step may call it early with api.finish(). */
+  function save(ctx) {
+    if (ctx.result) return ctx.result;
+    // "stars": [n2, n3] in the day file = right answers needed for 2 ★ and 3 ★ (instead of 60 % / 80 %).
+    const raw = data.stars ? 1 + data.stars.filter(n => ctx.right >= n).length : starsFor(ctx.right, ctx.total);
     const late = !isOnTime(env.now(), env.year, data.day);
     const stars = late ? Math.min(2, raw) : raw;
     if (!env.teacher) {
       env.store.finish(data.day, stars, { errors: ctx.errors, late, vocab: data.vocab || [], answers: ctx.answers });
       env.onFinish?.();
     }
+    const s = env.store, before = s.stars(data.day);
+    return ctx.result = { stars, late, opened: s.openedCount() + (s.isOpened(data.day) ? 0 : 1), total: s.starTotal() - before + Math.max(before, stars) };
+  }
+
+  function bravo(ctx) {
+    const { stars, late } = save(ctx);
     const best = env.teacher ? stars : env.store.stars(data.day);
     const errTxt = ctx.errors === 0 ? "Aucune erreur, parfait !" : `${ctx.errors} ${ctx.errors > 1 ? "erreurs" : "erreur"}.`;
     env.body.innerHTML = `<div class="bravo">
         <h3>Bravo !</h3>
         <div class="big-stars" role="img" aria-label="${stars} étoiles sur 3">${starStr(stars)}</div>
-        ${ctx.total ? `<div class="score">${ctx.right} / ${ctx.total} du premier coup</div>` : ""}
+        ${ctx.total ? `<div class="score">${ctx.right} / ${ctx.total} ${data.stars ? "bonnes réponses" : "du premier coup"}</div>` : ""}
         ${Object.keys(ctx.cats).length ? `<ul class="cats">${Object.entries(ctx.cats).map(([k, c]) => `<li><strong>${esc(k)}</strong> : ${c.right} / ${c.total}</li>`).join("")}</ul>` : ""}
         <p class="small">${errTxt}${late ? " Case terminée après la date : 2 ★ maximum." : ""}${best > stars ? ` Ton meilleur score reste ${best} ★.` : ""}</p>
         <img class="meme" src="${esc(data.meme ? "content/memes/" + data.meme : MEMES[Math.random() * MEMES.length | 0])}" alt="" loading="lazy">
@@ -82,7 +91,7 @@ export function runDay(data, env) {
   return { abort: () => ctrl?.abort() };
 }
 
-function makeApi({ env, ctx, signal, i, n, act, data, base }) {
+function makeApi({ env, ctx, signal, i, n, act, data, base, replay, finish }) {
   const api = {
     teacher: env.teacher,
     signal,
@@ -93,6 +102,14 @@ function makeApi({ env, ctx, signal, i, n, act, data, base }) {
     day: data,
     /** State shared by the steps of one play (e.g. the opinions shown again on the final card). */
     shared: ctx.shared,
+    /** Starts the day again from the first step. */
+    replay,
+    /** Saves the day before the last step is over. Returns { stars, opened, total }. */
+    finish,
+    /** The student's own word (kept in this browser only). */
+    mot: () => env.store.prog.mot,
+    setMot: (word, inCarnet) => { if (!env.teacher) env.store.setMot(data.day, word, inCarnet); },
+    openCarnet: () => env.openCarnet(),
     scrollTop() { env.sheet.scrollTop = 0; },
     /** URL of a file next to the day JSON (photos: "img/…"). */
     asset: p => base + p,

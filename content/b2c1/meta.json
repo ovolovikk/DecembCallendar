@@ -24,7 +24,9 @@
     19,
     20,
     21,
-    22
+    22,
+    23,
+    24
   ],
   "preview": [],
   "days": {
@@ -115,6 +117,14 @@
     "22": {
       "title": "Les traditions en France",
       "emoji": "🕯️"
+    },
+    "23": {
+      "title": "Es-tu prêt(e) pour Noël ?",
+      "emoji": "✅"
+    },
+    "24": {
+      "title": "Mon décembre, mon hiver",
+      "emoji": "❄️"
     }
   }
 }

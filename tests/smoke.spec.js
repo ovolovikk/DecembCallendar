@@ -478,6 +478,95 @@ const play = {
     if (a.words) await expect(page.locator(".read-text .wd")).toHaveCount(a.words.length);
     await press(btn(page, a.button || "J'ai lu le texte"));
   },
+  async hiver(page, a) {
+    const pick = async its => { for (const it of its) await press(page.locator(".hv-tile", { has: page.getByText(it.text, { exact: true }) })); };
+    if (a.mode === "portes") {
+      await pick([a.items[2], a.items[8], a.items[19]]);
+      await expect(page.locator(".hv-tile.lit")).toHaveCount(3);
+      await pick([a.items[4]]); // a fourth choice is refused
+      await expect(page.locator(".hv-tile.lit")).toHaveCount(3);
+      await press(btn(page, "Continuer"));
+      for (let i = 0; i < 3; i++) {
+        await expect(page.locator(".intro .k")).toContainText(`${i + 1} / 3`);
+        await press(page.locator(".opt", { hasText: a.reasons[i].text }));
+        await press(btn(page, "Suivant"));
+      }
+    } else if (a.mode === "decembre") {
+      await expect(btn(page, "Continuer")).toBeDisabled();
+      for (const [k, r] of a.rows.entries()) await press(page.locator(".hv-grid").nth(k).locator(".hv-tile", { has: page.getByText(r.options[k].text, { exact: true }) }));
+      await press(btn(page, "Continuer"));
+    } else if (a.mode === "retour") {
+      for (let i = 0; i < a.items.length; i++) {
+        await expect(page.locator(".intro .k")).toContainText(`${i + 1} / ${a.items.length}`);
+        const q = await page.locator(".hv-q").textContent();
+        const it = a.items.find(x => x.text.replace("___", "…") === q);
+        if (i === 0) await press(page.locator(`.opt[data-o="${it.bad[0]}"]`)); // the second try still counts
+        await press(page.locator(`.opt[data-o="${it.good}"]`));
+        await press(btn(page, i === a.items.length - 1 ? "Continuer" : "Suivant"));
+      }
+    } else if (a.mode === "plans") {
+      const its = [a.items[0], a.items[3], a.items[6]];
+      await pick(its);
+      await press(btn(page, "Continuer"));
+      for (const [i, it] of its.entries()) { await buildIt(page, it.blocks); await press(btn(page, i === 2 ? "Voir ma carte" : "Plan suivant")); }
+    } else {
+      await expect(page.locator(".hv-days li")).toHaveCount(3);
+      await expect(page.locator("#mot-box")).toBeHidden();
+      await page.locator("#mot").fill("la fe");
+      await press(page.locator(".hv-key", { hasText: "é" }));
+      await expect(page.locator("#mot")).toHaveValue("la feé");
+      await page.locator("#mot").fill("<b>l’été</b>");
+      await press(btn(page, "Ajouter à ma carte"));
+      await expect(page.locator("#mot-out")).toHaveText("<B>L’ÉTÉ</B>");
+      await expect(page.locator("#mot-out b")).toHaveCount(0);
+      await press(btn(page, "Terminer ma carte"));
+      await expect(page.locator("#end h3")).toHaveText(a.bravo);
+      await expect(page.locator(".hv-tot")).toContainText("cases ouvertes 1 / 24");
+      await expect(page.locator(".hv-tot")).toContainText("3 / 72");
+      await press(btn(page, "Continuer"));
+    }
+  },
+  async pret(page, a) {
+    if (a.mode === "faire") {
+      for (let i = 0; i < a.items.length; i++) {
+        await expect(page.locator(".pr .counter")).toHaveText(`${i + 1} / ${a.items.length}`);
+        if (i === 0 && mode() !== "tap") {
+          // The first card is swiped, the others use the button.
+          const c = center(await page.locator(".pr-card").boundingBox());
+          if (mode() === "mouse") {
+            await page.mouse.move(c.x, c.y); await page.mouse.down();
+            for (let s = 1; s <= 10; s++) await page.mouse.move(c.x + 16 * s, c.y);
+            await page.mouse.up();
+          } else await touchPath(page, c, { x: c.x + 150, y: c.y });
+        } else {
+          await press(btn(page, "C'est fait ! →"));
+          if (i === 1) await expect(page.locator(".pr-card.lit .pr-img")).toHaveCSS("opacity", "1");
+        }
+      }
+    } else if (a.mode === "paniers") {
+      for (let i = 0; i < a.items.length; i++) {
+        await expect(page.locator(".pr .counter")).toHaveText(`${i + 1} / ${a.items.length}`);
+        const word = await page.locator(".pr-item b").textContent();
+        const it = a.items.find(x => x.text === word), bin = b => page.locator(`.pr-bin[data-b="${b}"]`);
+        // One mistake still gives the point; the first card is dragged.
+        if (i === 1) await press(bin(a.baskets.find(b => b.id !== it.basket).id));
+        if (i === 0) await dragTo(page, page.locator(".pr-item"), bin(it.basket)); else await press(bin(it.basket));
+      }
+      await expect(page.locator(".pr-mini.lit")).toHaveCount(a.items.length);
+      await press(btn(page, "Continuer"));
+    } else if (a.mode === "situations") {
+      for (let i = 0; i < a.items.length; i++) {
+        const q = await page.locator(".pr-sit .q-text").textContent();
+        await press(page.locator(`.opt[data-o="${a.items.find(x => x.text === q).options[0].t}"]`));
+        await expect(page.locator(".pr-sit")).toHaveClass(/lit/);
+        await press(btn(page, i === a.items.length - 1 ? "Voir mon résultat" : "Suivant"));
+      }
+    } else {
+      await expect(page.locator(".pr-pct")).toHaveText("100 %");
+      await expect(page.locator(".pr-res h3")).toHaveText(a.profiles.at(-1).name);
+      await press(btn(page, "Continuer"));
+    }
+  },
   async order(page, a) {
     if (a.youtube) await expect(page.locator(".video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\//);
     for (const t of a.items.flat()) await press(page.locator(".tray").getByRole("button", { name: t, exact: true }));
@@ -531,7 +620,7 @@ test("box: past days open, future days locked", async ({ page }) => {
   await expect(page.locator("#modal")).toBeHidden();
 });
 
-for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
+for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) {
   test(`day ${d}: full play on time gives 3★ and is saved`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     await page.goto(`/?date=${date(d)}&preview=1`);
@@ -614,7 +703,7 @@ test("the level from the first link is remembered", async ({ page }) => {
   await expect(page.locator("#level-label")).toContainText("Niveau A2–B1");
 });
 
-for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
+for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) {
   test(`b2c1 day ${d}: full play gives 3★`, async ({ page }) => {
     test.setTimeout(180_000); // a whole day on emulated WebKit in CI can take ~1.5 min
     // Day 5 is the same content as A2 day 5, which already runs on iPhone; on CI WebKit a second long run starves the other tests.
@@ -625,6 +714,26 @@ for (const d of [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
     await expect(page.locator(".big-stars")).toHaveAttribute("aria-label", "3 étoiles sur 3");
   });
 }
+
+test("day 24 card: the word can be changed, goes to the carnet and is never sent", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto(`/?date=${date(24)}`);
+  const data = load("a2b1", 24);
+  await openDay(page, 24);
+  for (const a of data.activities.slice(0, -1)) await play.hiver(page, a);
+  const add = async w => { await page.locator("#mot").fill(w); await press(btn(page, "Ajouter à ma carte")); };
+  await add("la joie");
+  await press(btn(page, "Ajouter au carnet"));
+  await press(btn(page, "Terminer ma carte"));
+  await add("la neige");
+  await press(btn(page, "Revoir mon Carnet"));
+  const words = page.locator(".carnet .vw button");
+  await expect(words).toHaveCount(data.vocab.length + 1);
+  await expect(words.last()).toHaveText("la neige");
+  const prog = await page.evaluate(() => JSON.parse(localStorage.getItem("avent-a2b1-v1")));
+  expect(prog.done[24]).toBe(3);
+  expect(JSON.stringify(prog.outbox)).not.toContain("neige");
+});
 
 test("b2c1 day 4: catch the words, then the quiz with replay and two scores", async ({ page }) => {
   await page.goto(`/advanced/?teacher=1&date=${date(4)}`);

@@ -1,0 +1,257 @@
+{
+  "day": 23,
+  "level": "b2c1",
+  "title": "Es-tu prêt(e) pour Noël ?",
+  "stars": [
+    6,
+    9
+  ],
+  "vocab": [
+    "une couronne de l'Avent",
+    "du houx",
+    "un lampion",
+    "une nappe",
+    "des couverts",
+    "une flûte",
+    "un emballage",
+    "un nœud",
+    "un bon cadeau"
+  ],
+  "activities": [
+    {
+      "type": "pret",
+      "mode": "faire",
+      "title": "Étape 1 · Où en es-tu ?",
+      "intro": "Glisse la carte à droite si c'est fait, à gauche si ce n'est pas encore fait. Tu peux aussi utiliser les boutons.",
+      "uaLabel": "Traduire",
+      "items": [
+        {
+          "text": "J'ai déniché tous mes cadeaux.",
+          "ua": "Я купив(-ла) подарунки.",
+          "img": "img/trad-cadeaux.jpg"
+        },
+        {
+          "text": "Mes paquets sont prêts.",
+          "ua": "Я запакував(-ла) подарунки.",
+          "img": "img/pret-paquet.svg"
+        },
+        {
+          "text": "Le sapin trône dans le salon.",
+          "ua": "Я прикрасив(-ла) ялинку.",
+          "img": "img/trad-sapin.jpg"
+        },
+        {
+          "text": "Le menu du réveillon est arrêté.",
+          "ua": "Я обрав(-ла) меню.",
+          "img": "img/pret-menu.svg"
+        },
+        {
+          "text": "J'ai réservé mes billets.",
+          "ua": "Я купив(-ла) квиток на потяг.",
+          "img": "img/pret-billet.svg"
+        },
+        {
+          "text": "J'ai rédigé mes vœux.",
+          "ua": "Я написав(-ла) листівки.",
+          "img": "img/hobby-carte-postale.jpg"
+        },
+        {
+          "text": "J'ai fait le plein de provisions.",
+          "ua": "Я купив(-ла) продукти.",
+          "img": "img/pret-courses.svg"
+        },
+        {
+          "text": "Ma tenue de fête est prête.",
+          "ua": "Я обрав(-ла) вбрання.",
+          "img": "img/pret-tenue.svg"
+        },
+        {
+          "text": "J'ai lancé les invitations.",
+          "ua": "Я запросив(-ла) друзів.",
+          "img": "img/pret-invitation.svg"
+        }
+      ]
+    },
+    {
+      "type": "pret",
+      "mode": "paniers",
+      "title": "Étape 2 · Où est-ce que ça va ?",
+      "intro": "Fais glisser chaque image dans le bon panier, ou touche le panier.",
+      "uaLabel": "Traduire",
+      "baskets": [
+        {
+          "id": "deco",
+          "label": "La déco"
+        },
+        {
+          "id": "table",
+          "label": "La table"
+        },
+        {
+          "id": "cadeaux",
+          "label": "Les cadeaux"
+        }
+      ],
+      "items": [
+        {
+          "text": "une couronne de l'Avent",
+          "ua": "адвент-вінок",
+          "basket": "deco",
+          "img": "img/pret-couronne-avent.svg"
+        },
+        {
+          "text": "du houx",
+          "ua": "гостролист",
+          "basket": "deco",
+          "img": "img/pret-houx.svg"
+        },
+        {
+          "text": "un lampion",
+          "ua": "паперовий ліхтарик",
+          "basket": "deco",
+          "img": "img/pret-lampion.svg"
+        },
+        {
+          "text": "une nappe",
+          "ua": "скатертина",
+          "basket": "table",
+          "img": "img/pret-nappe.svg"
+        },
+        {
+          "text": "des couverts",
+          "ua": "столові прибори",
+          "basket": "table",
+          "img": "img/pret-couverts.svg"
+        },
+        {
+          "text": "une flûte",
+          "ua": "келих для шампанського",
+          "basket": "table",
+          "img": "img/pret-flute.svg"
+        },
+        {
+          "text": "un emballage",
+          "ua": "упаковка",
+          "basket": "cadeaux",
+          "img": "img/pret-paquet.svg"
+        },
+        {
+          "text": "un nœud",
+          "ua": "бант",
+          "basket": "cadeaux",
+          "img": "img/pret-noeud.svg"
+        },
+        {
+          "text": "un bon cadeau",
+          "ua": "подарунковий сертифікат",
+          "basket": "cadeaux",
+          "img": "img/pret-bon.svg"
+        }
+      ]
+    },
+    {
+      "type": "pret",
+      "mode": "situations",
+      "title": "Étape 3 · Que fais-tu ?",
+      "intro": "Choisis ta réaction. Un seul choix !",
+      "uaLabel": "Traduire",
+      "items": [
+        {
+          "text": "On est le 24, il manque un cadeau.",
+          "ua": "Сьогодні 24-те, бракує одного подарунка.",
+          "img": "img/pret-paquet.svg",
+          "options": [
+            {
+              "t": "Pas de panique, j'en ai un en réserve.",
+              "ua": "Без паніки, у мене є запасний."
+            },
+            {
+              "t": "Je cours au magasin.",
+              "ua": "Біжу в магазин."
+            },
+            {
+              "t": "Quel cadeau ?",
+              "ua": "Який подарунок?"
+            }
+          ]
+        },
+        {
+          "text": "Des amis arrivent à l'improviste.",
+          "ua": "Друзі приходять без попередження.",
+          "img": "img/pret-frigo.svg",
+          "options": [
+            {
+              "t": "Le frigo est plein.",
+              "ua": "Холодильник повний."
+            },
+            {
+              "t": "Je commande des pizzas.",
+              "ua": "Замовляю піцу."
+            },
+            {
+              "t": "J'éteins la lumière.",
+              "ua": "Вимикаю світло."
+            }
+          ]
+        },
+        {
+          "text": "Quelqu'un met « Vive le vent ».",
+          "ua": "Хтось вмикає «Vive le vent».",
+          "img": "img/pret-chante.svg",
+          "options": [
+            {
+              "t": "Je chante.",
+              "ua": "Я співаю."
+            },
+            {
+              "t": "Je souris.",
+              "ua": "Я усміхаюся."
+            },
+            {
+              "t": "Je change de chanson.",
+              "ua": "Я перемикаю пісню."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pret",
+      "mode": "resultat",
+      "title": "Ton résultat",
+      "intro": "Es-tu prêt(e) pour Noël ?",
+      "max": 21,
+      "uaLabel": "Traduire",
+      "profiles": [
+        {
+          "from": 0,
+          "name": "Le Grinch en vacances",
+          "text": "Noël ? C'est quand, déjà ?",
+          "ua": "Різдво? А коли воно?",
+          "img": "img/pret-grinch.jpg"
+        },
+        {
+          "from": 6,
+          "name": "Le spécialiste de la dernière minute",
+          "text": "Tu as encore le temps… un peu !",
+          "ua": "Ще є час… трохи!",
+          "img": "img/pret-minute.jpg"
+        },
+        {
+          "from": 11,
+          "name": "Presque prêt(e)",
+          "text": "Encore un petit effort !",
+          "ua": "Ще трішки!",
+          "img": "img/pret-presque.jpg"
+        },
+        {
+          "from": 16,
+          "name": "Chef des lutins",
+          "text": "Le Père Noël peut t'embaucher.",
+          "ua": "Père Noël може взяти тебе на роботу.",
+          "img": "img/pret-lutins.jpg"
+        }
+      ]
+    }
+  ]
+}

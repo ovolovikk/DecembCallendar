@@ -11,6 +11,7 @@ const BATCH = 40;
 // One-off lines for single days (only in that day's reminder):
 // ps = P.S. at the end; head = own title line; body = own text instead of "Відкривай календар",
 // {calendar} = the link, its text is linkText (default "календарі"); noContact drops the "Якщо будуть питання" line;
+// noLuck drops the closing "Bonne chance 🎄" (when the text already says it);
 // off = no reminder at all that day; hour = send at that Kyiv hour (10, 16 or 18, see the cron) instead.
 export const SPECIAL = {
   3: { ps: "P.S. Ти можеш перепроходити минулі дні, щоб отримати більше зірочок ⭐" },
@@ -43,6 +44,17 @@ export const SPECIAL = {
       "{calendar}",
     linkText: "Не пропустіть!",
   },
+  24: {
+    head: "Jour 24 : Mon décembre, mon hiver 🎅",
+    body: "{calendar} Bonne chance !\n\n" +
+      "Хочу подякувати всім, хто підтримав цей проєкт і був поруч увесь цей грудень. " +
+      "Дякую, що відкривали дверцята, вчили нові слова, пробували, помилялися й пробували знову.\n\n" +
+      "Також буду рада отримати ваш фідбек в особистих @missvolovik ❤️\n\n" +
+      "Merci d’avoir été là. Joyeuses fêtes et à très bientôt ! ✨",
+    linkText: "Остання комірочка!",
+    noContact: true,
+    noLuck: true,
+  },
 };
 
 /** Advent day (1–24) for this instant in the teacher's time zone, or null outside 1–24 December. */
@@ -71,7 +83,7 @@ export function reminderText(env, day, level, info, code) {
     : `\nВідкривай календар 👉 <a href="${link}">тиць</a>`;
   return `<b>${esc(head)}</b>${body}` +
     (contact && !sp.noContact ? `\n\nЯкщо будуть питання — пиши @${esc(contact)} ✍🏻` : "") +
-    "\n\nBonne chance 🎄" +
+    (sp.noLuck ? "" : "\n\nBonne chance 🎄") +
     (sp.ps ? `\n\n${esc(sp.ps)}` : "");
 }
 

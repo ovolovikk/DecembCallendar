@@ -790,6 +790,11 @@ test("day 6 compare: one try per card, mistakes listed, keys → ← ↓ work", 
 });
 
 test("b2c1 day without content says Bientôt", async ({ page }) => {
+  // Every day has content now, so take day 12 out of the served meta.json.
+  await page.route("**/content/b2c1/meta.json*", async r => {
+    const res = await r.fetch(), meta = await res.json();
+    await r.fulfill({ response: res, json: { ...meta, available: meta.available.filter(d => d !== 12) } });
+  });
   await page.goto(`/?level=b2c1&date=${date(12)}`);
   await openDay(page, 12);
   await expect(page.locator("#body")).toContainText("Bientôt");
